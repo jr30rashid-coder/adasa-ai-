@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "campaign": "مساعدو البرمجة — الدفعة الأولى",
+  "platform": "telegram",
+  "language": "ar",
+  "source_snapshot": {
+    "file_name": "data/file1_processed_UPDATED_2026-12-13_R8.csv",
+    "sha256": "461d48fb2f5e459d7a09444931b094ad709192663771908f03abd3933c97e73a",
+    "audit_date": "2026-12-12"
+  },
+  "posts": [
+    {
+      "post_id": "telegram-tool-199",
+      "tool_id": 199,
+      "tool_name": "Tabnine",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://www.tabnine.com/",
+      "source_urls": [
+        "https://www.tabnine.com/",
+        "https://www.tabnine.com/pricing",
+        "https://www.tricentis.com/news/tricentis-acquires-tabnine",
+        "https://docs.tabnine.com/main/administering-tabnine/release-notes"
+      ],
+      "review_notes": [
+        "لم يظهر سعر عام في لقطة التحقق بتاريخ 2026-12-12؛ أعد التحقق من التسعير قبل النشر.",
+        "لا تستنتج توقف المنتج من خبر الاستحواذ؛ سجّل التدقيق تحديثات للتثبيت الخاص بتاريخ 2026-12-03."
+      ],
+      "text": "💻 Tabnine\n\nمساعد برمجي يعمل داخل بيئة التطوير، ويوفر إكمالًا متعدد الأسطر ومحادثة ووكلاء برمجيين، مع تركيز على الخصوصية والتحكم المؤسسي.\n\nللتسعير، يطلب الموقع التواصل مع المبيعات وفق لقطة التحقق بتاريخ 12-12-2026؛ راجع الصفحة الرسمية لأي تحديث.\n\n🔗 الموقع الرسمي: https://www.tabnine.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    },
+    {
+      "post_id": "telegram-tool-709",
+      "tool_id": 709,
+      "tool_name": "Grok Build (formerly Cursor)",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://grok.com/",
+      "source_urls": [
+        "https://grok.com/",
+        "https://grok.com/news/cursor-is-now-grok-build",
+        "https://grok.com/pricing"
+      ],
+      "review_notes": [
+        "ميزات Cursor السابقة في سجل القاعدة لم تُراجع من جديد؛ لا تنقلها إلى المنشور.",
+        "تفاصيل Grok العامة لا تثبت شروط حسابات Cursor القديمة."
+      ],
+      "text": "💻 Grok Build (كان Cursor)\n\nبيئة تطوير برمجية مدعومة بالذكاء الاصطناعي. أعلنت الشركة انتقال علامة Cursor إلى Grok Build في 30 نوفمبر 2026.\n\nتنبيه: ميزات وشروط حسابات Cursor القديمة تحتاج تحققًا منفصلًا؛ لا تُسقط خطط Grok الحالية عليها تلقائيًا.\n\n🔗 الموقع الرسمي: https://grok.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    },
+    {
+      "post_id": "telegram-tool-1263",
+      "tool_id": 1263,
+      "tool_name": "Warp",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://www.warp.dev/",
+      "source_urls": [
+        "https://www.warp.dev/",
+        "https://www.warp.dev/pricing?product=warp"
+      ],
+      "review_notes": [
+        "لا تذكر توفر Warp على Windows؛ ملاحظة التوافق القديمة لم تُعَد مراجعتها.",
+        "كلفة استخدام الوكيل تتغير بحسب النموذج والعمل؛ أعد التحقق من حدود الخطط قبل النشر."
+      ],
+      "text": "🖥️ Warp\n\nطرفية تطوير تضم Warp Agent لاقتراح الأوامر وشرح الأخطاء وأتمتة سير العمل. تختلف كلفة استخدام الوكيل بحسب النموذج والعمل؛ راجع حدود الخطة قبل الاشتراك.\n\n🔗 الموقع الرسمي: https://www.warp.dev/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    },
+    {
+      "post_id": "telegram-tool-1567",
+      "tool_id": 1567,
+      "tool_name": "CodeGeeX",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex",
+      "source_urls": [
+        "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex"
+      ],
+      "review_notes": [
+        "الإضافة مدرجة مجانًا في لقطة Marketplace بتاريخ 2026-12-12؛ تحقق من السعر الحالي عند النشر.",
+        "لا يوجد متوسط تقييم رقمي موثوق في سجل القاعدة؛ لا تعرض تقييمًا أو تحوّل عدد التثبيتات إلى تقييم."
+      ],
+      "text": "🧩 CodeGeeX\n\nإضافة لمحرر VS Code تساعد على إكمال الشيفرة، والمحادثة، وشرح الكود ومراجعته، والمساعدة في الاختبارات.\n\n🔗 رابط الإضافة: https://marketplace.visualstudio.com/items?itemName=aminer.codegeex\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    },
+    {
+      "post_id": "telegram-tool-2390",
+      "tool_id": 2390,
+      "tool_name": "Amazon Q Developer",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://aws.amazon.com/q/developer",
+      "source_urls": [
+        "https://aws.amazon.com/q/developer",
+        "https://aws.amazon.com/q/developer/pricing/",
+        "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
+        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html"
+      ],
+      "review_notes": [
+        "تنبيه الحالة أساسي: التسجيلات الجديدة متوقفة وفق تدقيق 2026-12-12.",
+        "أعد التحقق من الموعد والتفاصيل قبل النشر؛ سجل القاعدة يذكر انتهاء دعم إضافات IDE والاشتراكات المدفوعة في 2027-04-30."
+      ],
+      "text": "⚠️ Amazon Q Developer\n\nمساعد برمجة من AWS للتطوير والمهام السحابية.\n\nتنبيه مهم وفق تدقيق القاعدة بتاريخ 12-12-2026: التسجيلات الجديدة متوقفة، ومن المقرر أن ينتهي دعم إضافات IDE والاشتراكات المدفوعة في 30 أبريل 2027. تحقق من أحدث إعلان AWS قبل الاعتماد على الحالة.\n\n🔗 الموقع الرسمي: https://aws.amazon.com/q/developer\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    },
+    {
+      "post_id": "telegram-tool-1880",
+      "tool_id": 1880,
+      "tool_name": "Replit",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://replit.com/",
+      "source_urls": [
+        "https://replit.com/",
+        "https://replit.com/pricing"
+      ],
+      "review_notes": [
+        "لم تُدرج أسعار الخطط المتغيرة في نص المنشور؛ راجع الصفحة الرسمية عند الحاجة إلى ذكرها.",
+        "سجل القاعدة يتضمن وصفًا عامًا؛ لا تضف وعودًا عن الأداء أو جودة المخرجات."
+      ],
+      "text": "🌐 Replit\n\nمنصة تطوير سحابية تجمع كتابة البرامج والتعاون على المشاريع وإمكانية نشرها.\n\n🔗 الموقع الرسمي: https://replit.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    },
+    {
+      "post_id": "telegram-tool-1583",
+      "tool_id": 1583,
+      "tool_name": "Factory",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://factory.com/",
+      "source_urls": [
+        "https://factory.com/",
+        "https://factory.com/pricing"
+      ],
+      "review_notes": [
+        "الخطة المجانية تتطلب BYO inference وفق لقطة 2026-12-12؛ أعد التحقق من المصطلح والشرط قبل النشر.",
+        "Business وEnterprise بأسعار مخصصة في لقطة قاعدة البيانات."
+      ],
+      "text": "🤖 Factory\n\nمنصة لوكلاء برمجيين مستقلين لبناء البرمجيات وصيانتها، مع مهام تشمل كتابة الشيفرة والاختبارات والتوثيق.\n\n🔗 الموقع الرسمي: https://factory.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    },
+    {
+      "post_id": "telegram-tool-1723",
+      "tool_id": 1723,
+      "tool_name": "TRAE",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://www.trae.ai/",
+      "source_urls": [
+        "https://www.trae.ai/",
+        "https://docs.trae.ai/ide/new-plans-and-billing"
+      ],
+      "review_notes": [
+        "توفّر الخطط المدفوعة مقيد جغرافيًا وفق سجل القاعدة؛ تحقق من البلد/المنطقة المستهدفة قبل النشر.",
+        "لا تصف الخطة المجانية بأنها تجربة مجانية لخطة Pro."
+      ],
+      "text": "💻 TRAE\n\nبيئة تطوير للمساعدة في أعمال البرمجة.\n\nتنبيه: توفر الخطط المدفوعة يختلف حسب البلد أو المنطقة؛ تحقّق من الإتاحة محليًا قبل الاشتراك.\n\n🔗 الموقع الرسمي: https://www.trae.ai/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    },
+    {
+      "post_id": "telegram-tool-1502",
+      "tool_id": 1502,
+      "tool_name": "Augment Code",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://www.augmentcode.com/",
+      "source_urls": [
+        "https://www.augmentcode.com/",
+        "https://www.augmentcode.com/pricing",
+        "https://www.augmentcode.com/blog/augment-code-next-chapter",
+        "https://www.harness.io/press-and-news/harness-acquires-augment-code"
+      ],
+      "review_notes": [
+        "سجل قاعدة البيانات يذكر انتقال أصول محددة إلى Harness؛ لا تصف الشركة كلها بأنها انتقلت أو المنتج بأنه متوقف.",
+        "أعد التحقق من الخطط والفريق/المقعد والاستهلاك قبل ذكر الأسعار."
+      ],
+      "text": "🧠 Augment Code\n\nمساعد برمجي يركّز على فهم سياق المستودع. وتشير البيانات المتاحة إلى وكلاء داخل VS Code وJetBrains يحوّلون تعليمات اللغة الطبيعية إلى تعديلات ومسارات عمل متعددة الخطوات.\n\n🔗 الموقع الرسمي: https://www.augmentcode.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    },
+    {
+      "post_id": "telegram-tool-2180",
+      "tool_id": 2180,
+      "tool_name": "Qoder",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://qoder.com/",
+      "source_urls": [
+        "https://qoder.com/",
+        "https://qoder.com/pricing",
+        "https://docs.qoder.com/account/pricing"
+      ],
+      "review_notes": [
+        "التجربة والأسعار والعروض التمهيدية مؤرخة في لقطة 2026-12-12؛ لا تذكرها دون تحقق حديث.",
+        "تقييم Product Hunt الظاهر في قاعدة البيانات مبني على عينة صغيرة، لذا استُبعد من النص."
+      ],
+      "text": "🧩 Qoder\n\nبيئة تطوير ذكية للمبرمجين، تتضمن اقتراحات للشيفرة وأدوات للتعاون والاختبارات الآلية. للتحقق من الخطط والعروض الحالية، راجع صفحة الأسعار الرسمية.\n\n🔗 الموقع الرسمي: https://qoder.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    }
+  ]
+}
