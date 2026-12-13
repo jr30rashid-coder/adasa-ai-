@@ -15,16 +15,16 @@ class EducationalTemplateTests(unittest.TestCase):
     def test_text_template_teaches_a_concept_and_process_without_promo_cta(self) -> None:
         body = example_block(TEMPLATE_DIR / "telegram_text_only.md")
         self.assertIn("ما هي {اسم الأداة}؟", body)
-        self.assertIn("كيف تعمل في هذا المثال؟", body)
-        self.assertIn("مثال توضيحي:", body)
-        self.assertIn("ما الذي ينبغي الانتباه إليه؟", body)
+        self.assertIn("كيف تعمل؟", body)
+        self.assertIn("مثال تطبيقي (توضيحي):", body)
+        self.assertIn("التكلفة والحدود (عند الحاجة):", body)
         for promotional_phrase in ("اشترك", "جرّبها", "الأفضل", "شارك تجربتك"):
             self.assertNotIn(promotional_phrase, body)
 
     def test_photo_template_explains_the_visual_without_promo_cta(self) -> None:
         body = example_block(TEMPLATE_DIR / "telegram_photo_caption.md")
-        self.assertIn("المفهوم أو الخطوة التي تشرحها الصورة", body)
-        self.assertIn("المعلومة التعليمية:", body)
+        self.assertIn("عنوان يوضح المفهوم أو الخطوة الظاهرة", body)
+        self.assertIn("ما الفكرة التعليمية؟", body)
         for promotional_phrase in ("اشترك", "جرّبها", "الأفضل", "شارك تجربتك"):
             self.assertNotIn(promotional_phrase, body)
 
