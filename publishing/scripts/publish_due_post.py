@@ -26,10 +26,12 @@ class PublishError(Exception):
 def select_due_post(queue: dict[str, Any], now: datetime) -> dict[str, Any] | None:
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
-    slot = now.astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    utc_now = now.astimezone(timezone.utc)
+    slot_minute = 0 if utc_now.minute < 30 else 30
+    slot = utc_now.replace(minute=slot_minute, second=0, microsecond=0)
     matches = [post for post in queue["posts"] if parse_utc_datetime(post["publish_at"]) == slot]
     if len(matches) > 1:
-        raise ValueError("more than one approved post is scheduled for this UTC hour")
+        raise ValueError("more than one approved post is scheduled for this UTC half-hour")
     return matches[0] if matches else None
 
 
@@ -98,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--queue", type=Path, default=DEFAULT_QUEUE)
     parser.add_argument(
         "--now",
-        help="UTC timestamp for dry-run selection only (e.g. 2026-12-12T10:00:00Z).",
+        help="UTC timestamp for dry-run selection only (e.g. 2026-12-12T10:30:00Z).",
     )
     parser.add_argument(
         "--post-id",
@@ -141,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.post_id:
             print("ERROR: the requested post_id is not present in the approved queue.", file=sys.stderr)
             return 1
-        print("No approved post is scheduled for this UTC hour; no Telegram request was made.")
+        print("No approved post is scheduled for this UTC half-hour; no Telegram request was made.")
         return 0
 
     if not args.live:

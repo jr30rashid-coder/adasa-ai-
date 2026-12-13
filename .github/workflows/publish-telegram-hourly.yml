@@ -1,9 +1,9 @@
-name: Publish approved Telegram posts hourly
+name: Publish approved Telegram posts every 30 minutes
 
 on:
   schedule:
     # GitHub Actions schedule uses UTC and is evaluated from the default branch.
-    - cron: '0 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
     inputs:
       post_id:
@@ -31,7 +31,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: telegram-hourly-publisher
+  group: telegram-half-hour-publisher
   cancel-in-progress: false
 
 jobs:
@@ -51,7 +51,7 @@ jobs:
       - name: Validate approved queue
         run: python publishing/scripts/validate_publish_queue.py
 
-      - name: Publish the post scheduled for this UTC hour
+      - name: Publish the post scheduled for this UTC half-hour
         if: github.event_name == 'schedule'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
