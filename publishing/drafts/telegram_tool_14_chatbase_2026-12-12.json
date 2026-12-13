@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "campaign": "أدوات الذكاء الاصطناعي — R8",
+  "platform": "telegram",
+  "language": "ar",
+  "expected_tool_ids": [14],
+  "source_snapshot": {
+    "file_name": "google_drive/file1_processed_UPDATED_2026-12-13_R8.csv",
+    "sha256": "f19329b2ee7e0002b9fb703f8b21c79796fd1d254c357e483a9e89632418ff40",
+    "audit_date": "2026-12-12"
+  },
+  "posts": [
+    {
+      "post_id": "telegram-tool-14-chatbase",
+      "tool_id": 14,
+      "tool_name": "Chatbase",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://www.chatbase.co/",
+      "research_ref": "publishing/research/chatbase-tool-14-2026-12-12.md",
+      "comparison_ref": "publishing/research/comparisons/tool-14-chatbase-alternatives-2026-12-12.md",
+      "source_urls": [
+        "https://www.chatbase.co/",
+        "https://www.chatbase.co/pricing",
+        "https://www.chatbase.co/docs/user-guides/quick-start/introduction",
+        "https://www.chatbase.co/docs/user-guides/chatbot/data-sources"
+      ],
+      "review_notes": [
+        "السجل R8 يطابق chatbase.co؛ تمت مراجعة صفحة الأسعار والوثائق الرسمية بتاريخ 2026-12-12.",
+        "Hobby $40 شهريًا أو ما يعادل $32 شهريًا سنويًا؛ Basic $150/$120 وBusiness $500/$400؛ Enterprise مخصص. حدود الرسائل والإضافات قد تغيّر التكلفة.",
+        "توجد تجربة 7 أيام وفق صفحة الأسعار؛ لا تصفها كخطة مجانية دائمة.",
+        "أنشئت مقارنة مستقلة بخمسة بدائل في المسار المسجل أعلاه."
+      ],
+      "text": "🤖 Chatbase\n\nأنشئ وكيل دعم أو مبيعات من محتوى موقعك وملفاتك ومصادر معرفة مثل Notion، ثم أضف إجراءات وتكاملات أو حوّل المحادثة إلى موظف عند الحاجة. يفيد الفرق التي تريد إجابات مرتبطة بمعلوماتها بدل بوت ثابت الأسئلة.\n\nالخطط المدفوعة: Hobby بـ40 دولارًا شهريًا (أو ما يعادل 32 دولارًا شهريًا مع الدفع السنوي)، وBasic بـ150 دولارًا شهريًا (120 مع السنوي)، وBusiness بـ500 (400 مع السنوي)؛ Enterprise بتسعير مخصص. تتوفر تجربة 7 أيام، وقد تزيد التكلفة مع الرسائل أو الإضافات؛ راجع حدود الخطة وجودة مصادر المعرفة.\n\n🔗 الموقع الرسمي: https://www.chatbase.co/\n#خدمة_العملاء #وكلاء_الذكاء_الاصطناعي #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    }
+  ]
+}

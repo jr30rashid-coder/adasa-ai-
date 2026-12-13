@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "campaign": "أدوات الذكاء الاصطناعي — R8",
+  "platform": "telegram",
+  "language": "ar",
+  "expected_tool_ids": [144],
+  "source_snapshot": {
+    "file_name": "google_drive/file1_processed_UPDATED_2026-12-13_R8.csv",
+    "sha256": "f19329b2ee7e0002b9fb703f8b21c79796fd1d254c357e483a9e89632418ff40",
+    "audit_date": "2026-12-12"
+  },
+  "posts": [
+    {
+      "post_id": "telegram-tool-144-davinci-resolve",
+      "tool_id": 144,
+      "tool_name": "DaVinci Resolve",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "research_ref": "publishing/research/davinci-resolve-tool-144-2026-12-12.md",
+      "comparison_ref": "publishing/research/comparisons/tool-144-davinci-resolve-alternatives-2026-12-12.md",
+      "source_urls": [
+        "https://www.blackmagicdesign.com/products/davinciresolve",
+        "https://www.blackmagicdesign.com/products/davinciresolve/studio"
+      ],
+      "review_notes": [
+        "تم التحقق من صفحات Blackmagic Design الرسمية للإصدار المجاني وStudio؛ لم يُنقل رقم إصدار متغير إلى المسودة.",
+        "Studio مدرج بسعر 295 دولارًا أمريكيًا شراءً لمرة واحدة؛ تحقق من السعر الإقليمي قبل النشر.",
+        "مزايا AI/Neural Engine المحددة تختلف بين المجاني وStudio؛ لا توحّد مزايا النسختين.",
+        "أنشئت مقارنة مستقلة بخمسة بدائل في المسار المسجل أعلاه."
+      ],
+      "text": "🎬 DaVinci Resolve\n\nتطبيق واحد يجمع تحرير الفيديو وتصحيح الألوان والمؤثرات البصرية والصوت، مع مساحات عمل متخصصة لكل مرحلة. يفيد صانعي الأفلام ومقاطع YouTube والفرق التي تريد إنجاز المونتاج وما بعد الإنتاج في برنامج متكامل.\n\nالنسخة الأساسية مجانية؛ وStudio بسعر 295 دولارًا أمريكيًا دفعة واحدة، وتضيف أدوات AI ومزايا احترافية مثل تقليل الضجيج وHDR. قد يحتاج التعلم وقتًا وجهازًا مناسبًا للمشاريع الثقيلة؛ تحقق من السعر المحلي ومتطلبات النظام.\n\n🔗 الموقع الرسمي: https://www.blackmagicdesign.com/products/davinciresolve\n#تحرير_الفيديو #صناعة_المحتوى #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    }
+  ]
+}

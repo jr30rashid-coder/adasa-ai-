@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "campaign": "أدوات الذكاء الاصطناعي — R8",
+  "platform": "telegram",
+  "language": "ar",
+  "expected_tool_ids": [155],
+  "source_snapshot": {
+    "file_name": "google_drive/file1_processed_UPDATED_2026-12-13_R8.csv",
+    "sha256": "f19329b2ee7e0002b9fb703f8b21c79796fd1d254c357e483a9e89632418ff40",
+    "audit_date": "2026-12-12"
+  },
+  "posts": [
+    {
+      "post_id": "telegram-tool-155-sibyl-ai",
+      "tool_id": 155,
+      "tool_name": "Sibyl AI",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://sibyl.ist/",
+      "research_ref": "publishing/research/sibyl-ai-tool-155-2026-12-12.md",
+      "comparison_ref": "publishing/research/comparisons/tool-155-sibyl-ai-alternatives-2026-12-12.md",
+      "source_urls": [
+        "https://sibyl.ist/",
+        "https://github.com/hyperb1iss/sibyl/releases/latest"
+      ],
+      "review_notes": [
+        "أكد المستخدم أن المقصود هو أداة الذاكرة الحالية لوكلاء البرمجة على sibyl.ist؛ جرى اعتماد الاسم والرابط/المستودع الرسميين لهذا المنتج.",
+        "حقل features في صف R8 يصف مساعدًا روحانيًا ومقاييس Metametrics، خلافًا لوصف الذاكرة والرابط الرسمي. لم يُستخدم في المسودة، ولم تُعدّل قاعدة R8؛ صحّحه في دورة تحديث البيانات.",
+        "الصفحة تذكر Apache-2.0 واستضافة ذاتية مجانية. لم يُجر اختبار تثبيت أو مراجعة أمنية للمنتج؛ المسودة غير معتمدة للنشر.",
+        "أنشئت مقارنة مستقلة بخمسة بدائل في المسار المسجل أعلاه."
+      ],
+      "text": "🧠 Sibyl AI\n\nطبقة ذاكرة مشتركة لوكلاء البرمجة مثل Claude Code وCodex وCursor؛ تساعد على حفظ سياق المشروع وقراراته واسترجاعها عبر الجلسات والأدوات. تعمل محليًا عبر CLI أو MCP أو واجهة ويب، فتناسب المطورين الذين يريدون تقليل إعادة شرح المشروع لكل مساعد.\n\nالمشروع مفتوح المصدر بترخيص Apache-2.0، والاستضافة الذاتية مجانية، لكنك تدير التثبيت ومفاتيح النماذج والبنية المطلوبة. راجع الإعدادات والبيانات التي تحفظها قبل ربطه بمشاريع حساسة.\n\n🔗 الموقع الرسمي: https://sibyl.ist/\n#أدوات_المطورين #وكلاء_البرمجة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    }
+  ]
+}

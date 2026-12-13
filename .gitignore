@@ -1,0 +1,21 @@
+# Local database exports and Google Drive backup files; not required by the publishing kit
+/data/
+/google_drive/
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+/pipeline/config.json
+*.pem
+*.key
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Locally generated transport/output files
+/outbox/
+*.log
