@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "campaign": "أدوات الذكاء الاصطناعي — R8",
+  "platform": "telegram",
+  "language": "ar",
+  "expected_tool_ids": [55],
+  "source_snapshot": {
+    "file_name": "google_drive/file1_processed_UPDATED_2026-12-13_R8.csv",
+    "sha256": "f19329b2ee7e0002b9fb703f8b21c79796fd1d254c357e483a9e89632418ff40",
+    "audit_date": "2026-12-12"
+  },
+  "posts": [
+    {
+      "post_id": "telegram-tool-55-seo-gpt",
+      "tool_id": 55,
+      "tool_name": "SEO GPT",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://seovendor.co/SEO-gpt/",
+      "research_ref": "publishing/research/seo-gpt-tool-55-2026-12-12.md",
+      "comparison_ref": "publishing/research/comparisons/tool-55-seo-gpt-alternatives-2026-12-12.md",
+      "source_urls": [
+        "https://seovendor.co/SEO-gpt/"
+      ],
+      "review_notes": [
+        "تنبيه مطابقة: official_url القديم في صف R8 يحيل إلى صفحة أسعار خدمة SEO Vendor المُدارة، لا إلى صفحة أداة SEO GPT؛ استُخدمت صفحة المنتج الرسمية SEO-gpt.",
+        "صفحة SEO GPT تعرض أداة مجانية للبدء وأكثر من 300 نوع محتوى وCanvas؛ لم تؤكد سعر اشتراك عام مستقل للأداة.",
+        "لا تنسب أسعار i-SERIES/AI SEO ($99–$399) إلى SEO GPT، ولا تستخدم أسعار الطرف الثالث $5/$19 التي لم تُؤكد رسميًا.",
+        "أنشئت مقارنة مستقلة بخمسة بدائل في المسار المسجل أعلاه."
+      ],
+      "text": "✍️ SEO GPT\n\nأداة كتابة من SEO Vendor تساعدك على توليد عناوين ووصف وموضوعات ومحتوى للصفحات والمنتجات والحملات. أدخل كلمة مفتاحية أو رابط صفحة أو معلومات العلامة، ثم عدّل النتيجة في Canvas لتوحيد أجزاء الصفحة. مناسبة للمسوقين وصنّاع المحتوى الذين يريدون مسودات مرتبطة بسياق صفحة محددة.\n\nتتيح الصفحة الرسمية البدء مجانًا، وتذكر أكثر من 300 نوع محتوى؛ لم أجد سعر اشتراك عام مستقلًا موثقًا للأداة. أسعار خدمة SEO المُدارة على موقع الشركة ليست أسعار SEO GPT. راجع المحتوى والدقة قبل النشر.\n\n🔗 صفحة المنتج الرسمية: https://seovendor.co/SEO-gpt/\n#تحسين_محركات_البحث #كتابة_المحتوى #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    }
+  ]
+}

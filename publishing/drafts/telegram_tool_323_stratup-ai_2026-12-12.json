@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "campaign": "أدوات الذكاء الاصطناعي — R8",
+  "platform": "telegram",
+  "language": "ar",
+  "expected_tool_ids": [323],
+  "source_snapshot": {
+    "file_name": "google_drive/file1_processed_UPDATED_2026-12-13_R8.csv",
+    "sha256": "f19329b2ee7e0002b9fb703f8b21c79796fd1d254c357e483a9e89632418ff40",
+    "audit_date": "2026-12-12"
+  },
+  "posts": [
+    {
+      "post_id": "telegram-tool-323-stratup-ai",
+      "tool_id": 323,
+      "tool_name": "Stratup.ai",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://stratup.ai/",
+      "research_ref": "publishing/research/stratup-ai-tool-323-2026-12-12.md",
+      "comparison_ref": "publishing/research/comparisons/tool-323-stratup-ai-alternatives-2026-12-12.md",
+      "source_urls": [
+        "https://stratup.ai/",
+        "https://stratup.ai/en/pricing"
+      ],
+      "review_notes": [
+        "تمت مطابقة الاسم والنطاق والأسعار مع الموقع الرسمي؛ راجع الخطط والحصص يوم النشر لأنها قد تتغير.",
+        "Free: 10 أفكار و10 حلول وتقرير؛ Pro $15 شهريًا وPro Plus $49 شهريًا؛ lifetime $250 دفعة واحدة. تظهر كذلك حزم أرصدة إضافية.",
+        "لا تعتمد تقييم 5.0/3 من السجل؛ لم يُعثر على مصدر تقييم موثوق حديث في هذا الفحص.",
+        "أنشئت مقارنة مستقلة بخمسة بدائل في المسار المسجل أعلاه."
+      ],
+      "text": "💡 Stratup.ai\n\nأداة لاستكشاف أفكار الشركات الناشئة وتحويل الفكرة إلى حلول وتقارير أولية تساعدك على التفكير في المشكلة والسوق قبل التنفيذ. تفيد رواد الأعمال في جلسة العصف الذهني الأولى، لكنها لا تغني عن مقابلة العملاء أو اختبار الطلب الحقيقي.\n\nالخطة المجانية تعرض 10 أفكار و10 حلول وتقريرًا. Pro بـ15 دولارًا شهريًا وPro Plus بـ49 دولارًا شهريًا، مع خيار Lifetime بـ250 دولارًا دفعة واحدة؛ قد تختلف حدود الأرصدة والإضافات حسب الخطة.\n\n🔗 الموقع الرسمي: https://stratup.ai/\n#ريادة_الأعمال #الشركات_الناشئة #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    }
+  ]
+}

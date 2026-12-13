@@ -1,0 +1,205 @@
+from __future__ import annotations
+
+import copy
+import io
+import json
+import sys
+import tempfile
+import unittest
+import urllib.error
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest import mock
+
+SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPT_DIR))
+
+from publish_due_post import main, select_due_post, send_telegram  # noqa: E402
+from validate_publish_queue import DEFAULT_QUEUE, validate_queue  # noqa: E402
+
+
+BASE_QUEUE = {
+    "schema_version": 1,
+    "campaign": "Test queue",
+    "platform": "telegram",
+    "timezone": "UTC",
+    "source_snapshot": {
+        "file_name": "test.csv",
+        "sha256": "a" * 64,
+        "audit_date": "2026-12-12",
+    },
+    "posts": [],
+}
+
+
+def approved_post(post_id: str = "telegram-tool-12", publish_at: str = "2026-12-12T10:00:00Z") -> dict[str, object]:
+    return {
+        "post_id": post_id,
+        "tool_id": 12,
+        "tool_name": "AutoGPT",
+        "status": "approved",
+        "approved_for_publication": True,
+        "verified_at": "2026-12-12",
+        "publish_at": publish_at,
+        "approval": {
+            "approved_by": "owner",
+            "approved_at": "2026-12-12T09:00:00Z",
+            "approval_ref": "manual-review-2026-12-12",
+        },
+        "research_ref": "publishing/research/auto-gpt-tool-12-2026-12-12.md",
+        "official_url": "https://agpt.co/",
+        "source_urls": [
+            "https://agpt.co/pricing/",
+            "https://agpt.co/docs/platform",
+        ],
+        "text": "مسودة تعليمية عن AutoGPT. الرابط الرسمي: https://agpt.co/",
+    }
+
+
+class PublishQueueValidationTests(unittest.TestCase):
+    def test_default_queue_has_ten_approved_r8_posts_on_distinct_hourly_slots(self) -> None:
+        document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
+        posts = document["posts"]
+        self.assertEqual(
+            [post["tool_id"] for post in posts],
+            [12, 14, 55, 62, 144, 155, 186, 317, 323, 328],
+        )
+        self.assertTrue(
+            all(post["status"] == "approved" and post["approved_for_publication"] is True for post in posts)
+        )
+        slots = [post["publish_at"] for post in posts]
+        self.assertEqual(len(slots), len(set(slots)))
+        self.assertEqual(validate_queue(document), [])
+
+    def test_approved_fresh_official_post_is_valid(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        document["posts"] = [approved_post()]
+        self.assertEqual(validate_queue(document), [])
+
+    def test_draft_cannot_enter_publish_queue(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_post()
+        post["status"] = "draft"
+        post["approved_for_publication"] = False
+        document["posts"] = [post]
+        errors = validate_queue(document)
+        self.assertTrue(any("status must be 'approved'" in error for error in errors))
+        self.assertTrue(any("approved_for_publication must be true" in error for error in errors))
+
+    def test_external_link_in_post_is_rejected(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_post()
+        post["text"] += " https://example.org/"
+        document["posts"] = [post]
+        errors = validate_queue(document)
+        self.assertTrue(any("non-official link" in error for error in errors))
+
+    def test_non_official_source_domain_is_rejected(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_post()
+        post["source_urls"] = ["https://not-agpt.co/pricing/"]
+        document["posts"] = [post]
+        errors = validate_queue(document)
+        self.assertTrue(any("official site domain" in error for error in errors))
+
+    def test_verification_older_than_30_days_is_rejected(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_post(publish_at="2027-02-01T10:00:00Z")
+        post["approval"]["approved_at"] = "2027-01-31T09:00:00Z"
+        document["posts"] = [post]
+        errors = validate_queue(document)
+        self.assertTrue(any("more than 30 days" in error for error in errors))
+
+    def test_only_one_post_may_use_a_utc_hour_slot(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        first = approved_post("telegram-tool-12")
+        second = approved_post("telegram-tool-14")
+        second["tool_id"] = 14
+        second["tool_name"] = "Chatbase"
+        document["posts"] = [first, second]
+        errors = validate_queue(document)
+        self.assertTrue(any("duplicates an existing hourly slot" in error for error in errors))
+
+    def test_publish_time_must_be_on_the_hour(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_post(publish_at="2026-12-12T10:01:00Z")
+        post["approval"]["approved_at"] = "2026-12-12T09:00:00Z"
+        document["posts"] = [post]
+        errors = validate_queue(document)
+        self.assertTrue(any("exactly on a UTC hour" in error for error in errors))
+
+
+class DuePostSelectionTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.queue = copy.deepcopy(BASE_QUEUE)
+        self.queue["posts"] = [approved_post()]
+
+    def test_selects_only_the_matching_utc_hour(self) -> None:
+        now = datetime(2026, 12, 12, 10, 12, tzinfo=timezone.utc)
+        self.assertEqual(select_due_post(self.queue, now)["post_id"], "telegram-tool-12")
+
+    def test_does_not_catch_up_a_missed_slot(self) -> None:
+        now = datetime(2026, 12, 12, 11, 0, tzinfo=timezone.utc)
+        self.assertIsNone(select_due_post(self.queue, now))
+
+    def test_dry_run_never_calls_telegram(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            queue_path = Path(temp_dir) / "queue.json"
+            queue_path.write_text(json.dumps(self.queue, ensure_ascii=False), encoding="utf-8")
+            output = io.StringIO()
+            with mock.patch("publish_due_post.send_telegram", side_effect=AssertionError("must not send")) as send:
+                with redirect_stdout(output):
+                    result = main(
+                        ["--queue", str(queue_path), "--now", "2026-12-12T10:15:00Z"]
+                    )
+            self.assertEqual(result, 0)
+            send.assert_not_called()
+            self.assertIn("DRY RUN", output.getvalue())
+            self.assertIn("no Telegram request was made", output.getvalue())
+
+    def test_live_mode_cannot_use_an_injected_test_time(self) -> None:
+        error_output = io.StringIO()
+        with mock.patch("publish_due_post.send_telegram") as send:
+            with redirect_stderr(error_output):
+                result = main(["--live", "--now", "2026-12-12T10:00:00Z"])
+        self.assertEqual(result, 2)
+        send.assert_not_called()
+
+
+class TelegramApiTests(unittest.TestCase):
+    class FakeResponse:
+        def __init__(self, body: bytes) -> None:
+            self.body = body
+
+        def __enter__(self) -> "TelegramApiTests.FakeResponse":
+            return self
+
+        def __exit__(self, exc_type: object, exc: object, traceback: object) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return self.body
+
+    def test_send_telegram_uses_api_response_but_is_mocked(self) -> None:
+        response = self.FakeResponse(b'{"ok":true,"result":{"message_id":41}}')
+        with mock.patch("urllib.request.urlopen", return_value=response) as open_url:
+            message_id = send_telegram("hello", "TEST_BOT_TOKEN", "@test-channel")
+        self.assertEqual(message_id, 41)
+        request = open_url.call_args.args[0]
+        self.assertIn("TEST_BOT_TOKEN", request.full_url)
+        self.assertEqual(json.loads(request.data.decode("utf-8"))["chat_id"], "@test-channel")
+
+    def test_network_failure_does_not_echo_token(self) -> None:
+        token = "DO_NOT_PRINT_THIS_TEST_TOKEN"
+        with mock.patch(
+            "urllib.request.urlopen",
+            side_effect=urllib.error.URLError(f"https://api.telegram.org/bot{token}/sendMessage"),
+        ):
+            with self.assertRaises(Exception) as raised:
+                send_telegram("hello", token, "@test-channel")
+        self.assertNotIn(token, str(raised.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Validate the scheduled Telegram queue without sending anything."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from validate_drafts import MAX_TEXT_CHARS, is_https_url, telegram_lengths
+
+DEFAULT_QUEUE = Path(__file__).resolve().parents[1] / "queue" / "telegram_hourly_queue.json"
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+URL_RE = re.compile(r"https?://[^\s<>]+")
+MAX_VERIFICATION_AGE_DAYS = 30
+TRAILING_URL_PUNCTUATION = ".,!?;:)]}»،؛؟"
+
+
+def parse_utc_datetime(value: object) -> datetime | None:
+    if not isinstance(value, str) or not value.endswith("Z"):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value[:-1] + "+00:00")
+    except ValueError:
+        return None
+    if parsed.utcoffset() != timedelta(0):
+        return None
+    return parsed.astimezone(timezone.utc)
+
+
+def _valid_date(value: object) -> date | None:
+    if not isinstance(value, str) or not DATE_RE.fullmatch(value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _host(value: str) -> str | None:
+    try:
+        host = urlsplit(value).hostname
+    except ValueError:
+        return None
+    return host.lower().rstrip(".") if host else None
+
+
+def _same_official_site(candidate_url: str, official_url: str) -> bool:
+    candidate_host = _host(candidate_url)
+    official_host = _host(official_url)
+    if not candidate_host or not official_host:
+        return False
+    return candidate_host == official_host or candidate_host.endswith("." + official_host)
+
+
+def validate_queue(document: object) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(document, dict):
+        return ["Top-level JSON value must be an object."]
+
+    if document.get("schema_version") != 1:
+        errors.append("schema_version must be 1.")
+    if document.get("platform") != "telegram":
+        errors.append("platform must be 'telegram'.")
+    if document.get("timezone") != "UTC":
+        errors.append("timezone must be 'UTC'.")
+
+    snapshot = document.get("source_snapshot")
+    if not isinstance(snapshot, dict):
+        errors.append("source_snapshot must be an object.")
+    else:
+        digest = snapshot.get("sha256")
+        if not isinstance(digest, str) or not SHA256_RE.fullmatch(digest):
+            errors.append("source_snapshot.sha256 must be a lowercase SHA-256 digest.")
+        if not isinstance(snapshot.get("file_name"), str) or not snapshot["file_name"].strip():
+            errors.append("source_snapshot.file_name is required.")
+        if _valid_date(snapshot.get("audit_date")) is None:
+            errors.append("source_snapshot.audit_date must use YYYY-MM-DD.")
+
+    posts = document.get("posts")
+    if not isinstance(posts, list):
+        return errors + ["posts must be an array."]
+
+    seen_post_ids: set[str] = set()
+    seen_tool_ids: set[int] = set()
+    seen_slots: set[datetime] = set()
+
+    for index, post in enumerate(posts, start=1):
+        prefix = f"posts[{index}]"
+        if not isinstance(post, dict):
+            errors.append(f"{prefix} must be an object.")
+            continue
+
+        post_id = post.get("post_id")
+        if not isinstance(post_id, str) or not post_id.strip():
+            errors.append(f"{prefix}.post_id is required.")
+        elif post_id in seen_post_ids:
+            errors.append(f"{prefix}.post_id is duplicated: {post_id}.")
+        else:
+            seen_post_ids.add(post_id)
+
+        tool_id = post.get("tool_id")
+        if isinstance(tool_id, bool) or not isinstance(tool_id, int):
+            errors.append(f"{prefix}.tool_id must be an integer.")
+        elif tool_id in seen_tool_ids:
+            errors.append(f"{prefix}.tool_id is duplicated: {tool_id}.")
+        else:
+            seen_tool_ids.add(tool_id)
+
+        if not isinstance(post.get("tool_name"), str) or not post["tool_name"].strip():
+            errors.append(f"{prefix}.tool_name is required.")
+
+        if post.get("status") != "approved":
+            errors.append(f"{prefix}.status must be 'approved'; drafts cannot be placed in the publish queue.")
+        if post.get("approved_for_publication") is not True:
+            errors.append(f"{prefix}.approved_for_publication must be true for a queue entry.")
+
+        verification_date = _valid_date(post.get("verified_at"))
+        if verification_date is None:
+            errors.append(f"{prefix}.verified_at must use YYYY-MM-DD.")
+
+        scheduled_at = parse_utc_datetime(post.get("publish_at"))
+        if scheduled_at is None:
+            errors.append(f"{prefix}.publish_at must be a UTC ISO timestamp ending in Z.")
+        else:
+            if scheduled_at.minute != 0 or scheduled_at.second != 0 or scheduled_at.microsecond != 0:
+                errors.append(f"{prefix}.publish_at must be exactly on a UTC hour (HH:00:00Z).")
+            if scheduled_at in seen_slots:
+                errors.append(f"{prefix}.publish_at duplicates an existing hourly slot: {post.get('publish_at')}.")
+            seen_slots.add(scheduled_at)
+            if verification_date is not None:
+                days_old = (scheduled_at.date() - verification_date).days
+                if days_old < 0:
+                    errors.append(f"{prefix}.verified_at cannot be later than publish_at.")
+                elif days_old > MAX_VERIFICATION_AGE_DAYS:
+                    errors.append(
+                        f"{prefix}.verified_at is more than {MAX_VERIFICATION_AGE_DAYS} days before publish_at; re-verify first."
+                    )
+
+        approval = post.get("approval")
+        if not isinstance(approval, dict):
+            errors.append(f"{prefix}.approval must be an object with reviewer, time, and reference.")
+        else:
+            if not isinstance(approval.get("approved_by"), str) or not approval["approved_by"].strip():
+                errors.append(f"{prefix}.approval.approved_by is required.")
+            approved_at = parse_utc_datetime(approval.get("approved_at"))
+            if approved_at is None:
+                errors.append(f"{prefix}.approval.approved_at must be a UTC ISO timestamp ending in Z.")
+            elif scheduled_at is not None and approved_at > scheduled_at:
+                errors.append(f"{prefix}.approval.approved_at cannot be later than publish_at.")
+            if not isinstance(approval.get("approval_ref"), str) or not approval["approval_ref"].strip():
+                errors.append(f"{prefix}.approval.approval_ref is required.")
+
+        if not isinstance(post.get("research_ref"), str) or not post["research_ref"].strip():
+            errors.append(f"{prefix}.research_ref is required.")
+
+        official_url = post.get("official_url")
+        if not is_https_url(official_url):
+            errors.append(f"{prefix}.official_url must be a valid HTTPS URL.")
+
+        source_urls = post.get("source_urls")
+        if not isinstance(source_urls, list) or not source_urls:
+            errors.append(f"{prefix}.source_urls must be a non-empty array of official HTTPS sources.")
+        else:
+            for source_index, source_url in enumerate(source_urls, start=1):
+                if not is_https_url(source_url):
+                    errors.append(f"{prefix}.source_urls[{source_index}] must be a valid HTTPS URL.")
+                elif isinstance(official_url, str) and is_https_url(official_url) and not _same_official_site(
+                    source_url, official_url
+                ):
+                    errors.append(f"{prefix}.source_urls[{source_index}] must use the tool's official site domain.")
+
+        text = post.get("text")
+        if not isinstance(text, str) or not text.strip():
+            errors.append(f"{prefix}.text must be a non-empty string.")
+        else:
+            code_points, utf16_units = telegram_lengths(text)
+            if code_points > MAX_TEXT_CHARS or utf16_units > MAX_TEXT_CHARS:
+                errors.append(
+                    f"{prefix}.text exceeds {MAX_TEXT_CHARS} characters "
+                    f"(Unicode code points={code_points}, UTF-16 units={utf16_units})."
+                )
+
+            if isinstance(official_url, str) and is_https_url(official_url) and official_url not in text:
+                errors.append(f"{prefix}.text must include its official_url.")
+            for raw_url in URL_RE.findall(text):
+                text_url = raw_url.rstrip(TRAILING_URL_PUNCTUATION)
+                if not is_https_url(text_url):
+                    errors.append(f"{prefix}.text may contain only HTTPS links.")
+                elif isinstance(official_url, str) and is_https_url(official_url) and not _same_official_site(
+                    text_url, official_url
+                ):
+                    errors.append(f"{prefix}.text contains a non-official link: {text_url}.")
+
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("queue", nargs="?", type=Path, default=DEFAULT_QUEUE)
+    args = parser.parse_args(argv)
+
+    try:
+        document = json.loads(args.queue.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"ERROR: cannot read queue {args.queue}: {exc}", file=sys.stderr)
+        return 2
+
+    errors = validate_queue(document)
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+
+    posts = document["posts"]
+    print(f"Validated hourly Telegram queue ({len(posts)} approved post(s)); no publication was performed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

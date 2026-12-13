@@ -1,0 +1,36 @@
+name: Publish approved Telegram posts hourly
+
+on:
+  schedule:
+    # GitHub Actions schedule uses UTC and is evaluated from the default branch.
+    - cron: '0 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram-hourly-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Send at most one approved post for this UTC hour
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Validate approved queue
+        run: python publishing/scripts/validate_publish_queue.py
+
+      - name: Publish the post scheduled for this UTC hour
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python publishing/scripts/publish_due_post.py --live

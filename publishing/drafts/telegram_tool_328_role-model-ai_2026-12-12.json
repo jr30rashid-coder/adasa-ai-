@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "campaign": "أدوات الذكاء الاصطناعي — R8",
+  "platform": "telegram",
+  "language": "ar",
+  "expected_tool_ids": [328],
+  "source_snapshot": {
+    "file_name": "google_drive/file1_processed_UPDATED_2026-12-13_R8.csv",
+    "sha256": "f19329b2ee7e0002b9fb703f8b21c79796fd1d254c357e483a9e89632418ff40",
+    "audit_date": "2026-12-12"
+  },
+  "posts": [
+    {
+      "post_id": "telegram-tool-328-role-model-ai",
+      "tool_id": 328,
+      "tool_name": "Role Model AI",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://rolemodel.ai/",
+      "research_ref": "publishing/research/role-model-ai-tool-328-2026-12-12.md",
+      "comparison_ref": "publishing/research/comparisons/tool-328-role-model-ai-alternatives-2026-12-12.md",
+      "source_urls": [
+        "https://rolemodel.ai/",
+        "https://concierge.rolemodel.ai/"
+      ],
+      "review_notes": [
+        "تم التحقق من المنتج Role Model 2.5 وKairo وسوق الشخصيات على المواقع الرسمية؛ Concierge يعيد إلى تسجيل الدخول.",
+        "لم يُعثر على سعر عام رسمي في الصفحات المفتوحة؛ لا تستخدم الأسعار القديمة $20/$99 أو استهلاك 3 credits/min دون مصدر رسمي مباشر.",
+        "أنشئت مقارنة مستقلة بخمسة بدائل في المسار المسجل أعلاه."
+      ],
+      "text": "🧑‍💻 Role Model AI\n\nمنصة لشخصيات رقمية تفاعلية ووكلاء قادرين على تنفيذ مهام ومسارات عمل عبر Kairo، مع سوق لاختيار شخصيات جاهزة. قد تفيد صناع المحتوى والعلامات التجارية والفرق التي تريد واجهة رقمية أو مساعدًا ينفذ خطوات، لا مجرد صورة رمزية.\n\nالصفحات الرسمية تعرض ميزات المنتج الحالي، لكن لم يظهر فيها سعر عام لخطة Role Model أو Concierge؛ تحقق من تفاصيل الحساب وحدود الاستخدام قبل الاشتراك.\n\n🔗 الموقع الرسمي: https://rolemodel.ai/\n#شخصيات_رقمية #وكلاء_الذكاء_الاصطناعي #أدوات_الذكاء_الاصطناعي",
+      "photo_caption": null
+    }
+  ]
+}

@@ -5,6 +5,7 @@ on:
     paths:
       - 'publishing/**'
       - '.github/workflows/validate-publishing-drafts.yml'
+      - '.github/workflows/publish-telegram-hourly.yml'
   push:
     branches:
       - main
@@ -12,6 +13,7 @@ on:
     paths:
       - 'publishing/**'
       - '.github/workflows/validate-publishing-drafts.yml'
+      - '.github/workflows/publish-telegram-hourly.yml'
   workflow_dispatch:
 
 permissions:
@@ -19,7 +21,7 @@ permissions:
 
 jobs:
   validate:
-    name: Check Arabic Telegram drafts
+    name: Check Arabic Telegram drafts and queue
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -30,5 +32,7 @@ jobs:
           python-version: '3.12'
       - name: Run unit tests
         run: python -m unittest discover -s publishing/tests -v
-      - name: Validate draft bundle
+      - name: Validate draft bundles
         run: python publishing/scripts/validate_drafts.py
+      - name: Validate publishing queue without sending
+        run: python publishing/scripts/validate_publish_queue.py
