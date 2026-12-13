@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Send at most one explicitly approved Telegram post for the current UTC hour.
+"""Send one explicitly approved Telegram post, scheduled or manually selected.
 
 Dry-run is the default. The script never sends unless called with --live.
 """
@@ -30,6 +30,13 @@ def select_due_post(queue: dict[str, Any], now: datetime) -> dict[str, Any] | No
     matches = [post for post in queue["posts"] if parse_utc_datetime(post["publish_at"]) == slot]
     if len(matches) > 1:
         raise ValueError("more than one approved post is scheduled for this UTC hour")
+    return matches[0] if matches else None
+
+
+def select_approved_post(queue: dict[str, Any], post_id: str) -> dict[str, Any] | None:
+    matches = [post for post in queue["posts"] if post["post_id"] == post_id]
+    if len(matches) > 1:
+        raise ValueError("post_id matches more than one queue entry")
     return matches[0] if matches else None
 
 
@@ -94,6 +101,10 @@ def main(argv: list[str] | None = None) -> int:
         help="UTC timestamp for dry-run selection only (e.g. 2026-12-12T10:00:00Z).",
     )
     parser.add_argument(
+        "--post-id",
+        help="Select this approved queue entry for a manual run; live send still requires --live.",
+    )
+    parser.add_argument(
         "--live",
         action="store_true",
         help="Send the selected post through Telegram Bot API. Omit for a no-network dry run.",
@@ -102,6 +113,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.live and args.now:
         print("ERROR: --now is only allowed in dry-run mode.", file=sys.stderr)
+        return 2
+    if args.post_id and args.now:
+        print("ERROR: --now cannot be combined with --post-id.", file=sys.stderr)
         return 2
 
     now = datetime.now(timezone.utc)
@@ -114,18 +128,26 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         queue = _load_queue(args.queue)
-        post = select_due_post(queue, now)
+        post = (
+            select_approved_post(queue, args.post_id)
+            if args.post_id
+            else select_due_post(queue, now)
+        )
     except (PublishError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
     if post is None:
+        if args.post_id:
+            print("ERROR: the requested post_id is not present in the approved queue.", file=sys.stderr)
+            return 1
         print("No approved post is scheduled for this UTC hour; no Telegram request was made.")
         return 0
 
     if not args.live:
+        selection = "selected for manual dispatch" if args.post_id else "due"
         print(
-            f"DRY RUN: {post['post_id']} ({post['tool_name']}) is due; "
+            f"DRY RUN: {post['post_id']} ({post['tool_name']}) is {selection}; "
             "no Telegram request was made."
         )
         return 0

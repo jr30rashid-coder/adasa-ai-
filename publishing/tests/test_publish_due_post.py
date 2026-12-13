@@ -187,6 +187,68 @@ class DuePostSelectionTests(unittest.TestCase):
             self.assertIn("DRY RUN", output.getvalue())
             self.assertIn("no Telegram request was made", output.getvalue())
 
+    def test_manual_post_id_dry_run_never_calls_telegram(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            queue_path = Path(temp_dir) / "queue.json"
+            queue_path.write_text(json.dumps(self.queue, ensure_ascii=False), encoding="utf-8")
+            output = io.StringIO()
+            with mock.patch("publish_due_post.send_telegram", side_effect=AssertionError("must not send")) as send:
+                with redirect_stdout(output):
+                    result = main(["--queue", str(queue_path), "--post-id", "telegram-tool-12"])
+            self.assertEqual(result, 0)
+            send.assert_not_called()
+            self.assertIn("telegram-tool-12", output.getvalue())
+            self.assertIn("no Telegram request was made", output.getvalue())
+
+    def test_live_manual_post_id_sends_the_selected_approved_text(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            queue_path = Path(temp_dir) / "queue.json"
+            queue_path.write_text(json.dumps(self.queue, ensure_ascii=False), encoding="utf-8")
+            output = io.StringIO()
+            with (
+                mock.patch.dict(
+                    "os.environ",
+                    {"TELEGRAM_BOT_TOKEN": "TEST_TOKEN", "TELEGRAM_CHANNEL_ID": "@test"},
+                ),
+                mock.patch("publish_due_post.send_telegram", return_value=41) as send,
+                redirect_stdout(output),
+            ):
+                result = main(
+                    ["--queue", str(queue_path), "--live", "--post-id", "telegram-tool-12"]
+                )
+            self.assertEqual(result, 0)
+            send.assert_called_once_with(self.queue["posts"][0]["text"], "TEST_TOKEN", "@test")
+            self.assertIn("Published telegram-tool-12", output.getvalue())
+
+    def test_unknown_manual_post_id_is_rejected_without_sending(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            queue_path = Path(temp_dir) / "queue.json"
+            queue_path.write_text(json.dumps(self.queue, ensure_ascii=False), encoding="utf-8")
+            error_output = io.StringIO()
+            with mock.patch("publish_due_post.send_telegram") as send:
+                with redirect_stderr(error_output):
+                    result = main(
+                        ["--queue", str(queue_path), "--live", "--post-id", "unapproved-post"]
+                    )
+            self.assertEqual(result, 1)
+            send.assert_not_called()
+            self.assertIn("not present in the approved queue", error_output.getvalue())
+
+    def test_post_id_cannot_be_combined_with_injected_test_time(self) -> None:
+        error_output = io.StringIO()
+        with mock.patch("publish_due_post.send_telegram") as send:
+            with redirect_stderr(error_output):
+                result = main(
+                    [
+                        "--post-id",
+                        "telegram-tool-12",
+                        "--now",
+                        "2026-12-12T10:00:00Z",
+                    ]
+                )
+        self.assertEqual(result, 2)
+        send.assert_not_called()
+
     def test_live_mode_with_empty_queue_never_calls_telegram(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             queue_path = Path(temp_dir) / "queue.json"
