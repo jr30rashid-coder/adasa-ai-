@@ -4,6 +4,28 @@ on:
   schedule:
     # GitHub Actions schedule uses UTC and is evaluated from the default branch.
     - cron: '0 * * * *'
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: Approved queue post to select for a one-time run
+        required: true
+        type: choice
+        options:
+          - telegram-tool-12-autogpt
+          - telegram-tool-14-chatbase
+          - telegram-tool-55-seo-gpt
+          - telegram-tool-62-machined
+          - telegram-tool-144-davinci-resolve
+          - telegram-tool-155-sibyl-ai
+          - telegram-tool-186-luma-ai
+          - telegram-tool-317-yuma
+          - telegram-tool-323-stratup-ai
+          - telegram-tool-328-role-model-ai
+      send:
+        description: Actually send the selected post (false runs a dry-run only)
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -14,7 +36,7 @@ concurrency:
 
 jobs:
   publish:
-    name: Send at most one approved post for this UTC hour
+    name: Send at most one approved post
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -30,7 +52,22 @@ jobs:
         run: python publishing/scripts/validate_publish_queue.py
 
       - name: Publish the post scheduled for this UTC hour
+        if: github.event_name == 'schedule'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: python publishing/scripts/publish_due_post.py --live
+
+      - name: Dry-run manually selected post by default
+        if: github.event_name == 'workflow_dispatch' && !inputs.send
+        env:
+          POST_ID: ${{ inputs.post_id }}
+        run: python publishing/scripts/publish_due_post.py --post-id "$POST_ID"
+
+      - name: Publish manually selected approved post
+        if: github.event_name == 'workflow_dispatch' && inputs.send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          POST_ID: ${{ inputs.post_id }}
+        run: python publishing/scripts/publish_due_post.py --live --post-id "$POST_ID"
