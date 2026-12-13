@@ -58,18 +58,9 @@ def approved_post(post_id: str = "telegram-tool-12", publish_at: str = "2026-12-
 
 
 class PublishQueueValidationTests(unittest.TestCase):
-    def test_default_queue_has_ten_approved_r8_posts_on_distinct_hourly_slots(self) -> None:
+    def test_default_queue_is_empty_pending_explicit_editorial_approval(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
-        posts = document["posts"]
-        self.assertEqual(
-            [post["tool_id"] for post in posts],
-            [12, 14, 55, 62, 144, 155, 186, 317, 323, 328],
-        )
-        self.assertTrue(
-            all(post["status"] == "approved" and post["approved_for_publication"] is True for post in posts)
-        )
-        slots = [post["publish_at"] for post in posts]
-        self.assertEqual(len(slots), len(set(slots)))
+        self.assertEqual(document["posts"], [])
         self.assertEqual(validate_queue(document), [])
 
     def test_approved_fresh_official_post_is_valid(self) -> None:
@@ -157,6 +148,21 @@ class DuePostSelectionTests(unittest.TestCase):
             send.assert_not_called()
             self.assertIn("DRY RUN", output.getvalue())
             self.assertIn("no Telegram request was made", output.getvalue())
+
+    def test_live_mode_with_empty_queue_never_calls_telegram(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            queue_path = Path(temp_dir) / "queue.json"
+            queue_path.write_text(json.dumps(BASE_QUEUE, ensure_ascii=False), encoding="utf-8")
+            output = io.StringIO()
+            with (
+                mock.patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "TEST_TOKEN", "TELEGRAM_CHANNEL_ID": "@test"}),
+                mock.patch("publish_due_post.send_telegram") as send,
+                redirect_stdout(output),
+            ):
+                result = main(["--queue", str(queue_path), "--live"])
+            self.assertEqual(result, 0)
+            send.assert_not_called()
+            self.assertIn("No approved post is scheduled", output.getvalue())
 
     def test_live_mode_cannot_use_an_injected_test_time(self) -> None:
         error_output = io.StringIO()
