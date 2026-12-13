@@ -1,13 +1,226 @@
 {
   "schema_version": 1,
-  "campaign": "Adasa AI — Telegram R8 candidates pending editorial review",
+  "campaign": "Adasa AI — Telegram R8 approved hourly queue",
   "platform": "telegram",
   "timezone": "UTC",
-  "schedule": "One eligible post at most per UTC hour; no catch-up posts. No posts are scheduled until the user explicitly approves their exact text.",
+  "schedule": "One approved post per UTC hour at the user-approved slots below; no catch-up posts.",
   "source_snapshot": {
     "file_name": "google_drive/file1_processed_UPDATED_2026-12-13_R8.csv",
     "sha256": "f19329b2ee7e0002b9fb703f8b21c79796fd1d254c357e483a9e89632418ff40",
     "audit_date": "2026-12-12"
   },
-  "posts": []
+  "posts": [
+    {
+      "post_id": "telegram-tool-12-autogpt",
+      "tool_id": 12,
+      "tool_name": "AutoGPT",
+      "status": "approved",
+      "approved_for_publication": true,
+      "verified_at": "2026-12-12",
+      "publish_at": "2026-12-13T20:00:00Z",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-13T19:46:53Z",
+        "approval_ref": "Explicit Arena selection approve_text_and_schedule after reviewing publishing/review/telegram-r8-editorial-review.md"
+      },
+      "research_ref": "publishing/research/auto-gpt-tool-12-2026-12-12.md",
+      "official_url": "https://agpt.co/",
+      "source_urls": [
+        "https://agpt.co/",
+        "https://agpt.co/pricing/",
+        "https://agpt.co/docs/platform",
+        "https://agpt.co/docs/platform/using-the-platform/agent-builder-guide"
+      ],
+      "text": "🤖 AutoGPT\n\nمنصة لبناء وكلاء ذكاء اصطناعي وسير عمل متعدد الخطوات: صف المهمة لمساعد Otto أو صمّمها بصريًا بربط الكتل، ثم أضف التكاملات والجدولة وتابع نتائج التشغيل وتكلفته.\n\nتفيد المطورين والفرق التي تريد أتمتة أعمال متكررة مثل البحث والتقارير. راجع النتائج وحدود الإنفاق؛ تشغيل الوكلاء السحابي يستهلك أرصدة منفصلة عن الاشتراك.\n\nالسحابة: Pro بـ50 دولارًا شهريًا أو ما يعادل 42.50 دولارًا شهريًا بالفوترة السنوية؛ وMax بـ320 أو 272 دولارًا شهريًا على الترتيب. توجد تجربة Pro لمدة 7 أيام للحسابات المؤهلة وتتطلب بطاقة. الاستضافة الذاتية بلا رسوم اشتراك للمنصة، لكنك تدير البنية ومفاتيح النماذج بنفسك، وللمنصة ترخيص خاص يجب مراجعته.\n\n🔗 الموقع الرسمي: https://agpt.co/\n#وكلاء_الذكاء_الاصطناعي #أتمتة #أدوات_الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-tool-14-chatbase",
+      "tool_id": 14,
+      "tool_name": "Chatbase",
+      "status": "approved",
+      "approved_for_publication": true,
+      "verified_at": "2026-12-12",
+      "publish_at": "2026-12-13T21:00:00Z",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-13T19:46:53Z",
+        "approval_ref": "Explicit Arena selection approve_text_and_schedule after reviewing publishing/review/telegram-r8-editorial-review.md"
+      },
+      "research_ref": "publishing/research/chatbase-tool-14-2026-12-12.md",
+      "official_url": "https://www.chatbase.co/",
+      "source_urls": [
+        "https://www.chatbase.co/",
+        "https://www.chatbase.co/pricing",
+        "https://www.chatbase.co/docs/user-guides/quick-start/introduction",
+        "https://www.chatbase.co/docs/user-guides/chatbot/data-sources"
+      ],
+      "text": "🤖 Chatbase\n\nأنشئ وكيل دعم أو مبيعات من محتوى موقعك وملفاتك ومصادر معرفة مثل Notion، ثم أضف إجراءات وتكاملات أو حوّل المحادثة إلى موظف عند الحاجة. يفيد الفرق التي تريد إجابات مرتبطة بمعلوماتها بدل بوت ثابت الأسئلة.\n\nالخطط المدفوعة: Hobby بـ40 دولارًا شهريًا (أو ما يعادل 32 دولارًا شهريًا مع الدفع السنوي)، وBasic بـ150 دولارًا شهريًا (120 مع السنوي)، وBusiness بـ500 (400 مع السنوي)؛ Enterprise بتسعير مخصص. تتوفر تجربة 7 أيام، وقد تزيد التكلفة مع الرسائل أو الإضافات؛ راجع حدود الخطة وجودة مصادر المعرفة.\n\n🔗 الموقع الرسمي: https://www.chatbase.co/\n#خدمة_العملاء #وكلاء_الذكاء_الاصطناعي #أدوات_الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-tool-55-seo-gpt",
+      "tool_id": 55,
+      "tool_name": "SEO GPT",
+      "status": "approved",
+      "approved_for_publication": true,
+      "verified_at": "2026-12-12",
+      "publish_at": "2026-12-13T22:00:00Z",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-13T19:46:53Z",
+        "approval_ref": "Explicit Arena selection approve_text_and_schedule after reviewing publishing/review/telegram-r8-editorial-review.md"
+      },
+      "research_ref": "publishing/research/seo-gpt-tool-55-2026-12-12.md",
+      "official_url": "https://seovendor.co/SEO-gpt/",
+      "source_urls": [
+        "https://seovendor.co/SEO-gpt/"
+      ],
+      "text": "✍️ SEO GPT\n\nأداة كتابة من SEO Vendor تساعدك على توليد عناوين ووصف وموضوعات ومحتوى للصفحات والمنتجات والحملات. أدخل كلمة مفتاحية أو رابط صفحة أو معلومات العلامة، ثم عدّل النتيجة في Canvas لتوحيد أجزاء الصفحة. مناسبة للمسوقين وصنّاع المحتوى الذين يريدون مسودات مرتبطة بسياق صفحة محددة.\n\nتتيح الصفحة الرسمية البدء مجانًا، وتذكر أكثر من 300 نوع محتوى؛ لم أجد سعر اشتراك عام مستقلًا موثقًا للأداة. أسعار خدمة SEO المُدارة على موقع الشركة ليست أسعار SEO GPT. راجع المحتوى والدقة قبل النشر.\n\n🔗 صفحة المنتج الرسمية: https://seovendor.co/SEO-gpt/\n#تحسين_محركات_البحث #كتابة_المحتوى #أدوات_الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-tool-62-machined",
+      "tool_id": 62,
+      "tool_name": "Machined",
+      "status": "approved",
+      "approved_for_publication": true,
+      "verified_at": "2026-12-12",
+      "publish_at": "2026-12-13T23:00:00Z",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-13T19:46:53Z",
+        "approval_ref": "Explicit Arena selection approve_text_and_schedule after reviewing publishing/review/telegram-r8-editorial-review.md"
+      },
+      "research_ref": "publishing/research/machined-tool-62-2026-12-12.md",
+      "official_url": "https://machined.ai/",
+      "source_urls": [
+        "https://machined.ai/",
+        "https://machined.ai/pricing"
+      ],
+      "text": "📈 Machined\n\nمنصة لأتمتة إنتاج محتوى SEO: تبحث عن الموضوعات، تبني مجموعات مقالات مترابطة، تنشئ المسودات والروابط الداخلية، ثم تنشر عبر تكاملات مثل WordPress وWebflow. مناسبة للوكالات وفرق التسويق التي تدير مواقع ومحتوى بكميات كبيرة؛ راجع المقالات قبل النشر.\n\nتجربة 7 أيام بلا بطاقة. الخطط الشهرية: Launch بـ19 دولارًا لـ30 مقالًا، Growth بـ49 لـ100، Pro بـ99 لـ250، وScale بـ249 لـ750 مقالًا. عند الدفع السنوي تظهر أسعار مكافئة 14/37/74/187 دولارًا شهريًا. تختلف كلفة خيار استخدام مفتاحك الخاص عن الخطط العادية.\n\n🔗 الموقع الرسمي: https://machined.ai/\n#تحسين_محركات_البحث #تسويق_المحتوى #أدوات_الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-tool-144-davinci-resolve",
+      "tool_id": 144,
+      "tool_name": "DaVinci Resolve",
+      "status": "approved",
+      "approved_for_publication": true,
+      "verified_at": "2026-12-12",
+      "publish_at": "2026-12-14T00:00:00Z",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-13T19:46:53Z",
+        "approval_ref": "Explicit Arena selection approve_text_and_schedule after reviewing publishing/review/telegram-r8-editorial-review.md"
+      },
+      "research_ref": "publishing/research/davinci-resolve-tool-144-2026-12-12.md",
+      "official_url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "source_urls": [
+        "https://www.blackmagicdesign.com/products/davinciresolve",
+        "https://www.blackmagicdesign.com/products/davinciresolve/studio"
+      ],
+      "text": "🎬 DaVinci Resolve\n\nتطبيق واحد يجمع تحرير الفيديو وتصحيح الألوان والمؤثرات البصرية والصوت، مع مساحات عمل متخصصة لكل مرحلة. يفيد صانعي الأفلام ومقاطع YouTube والفرق التي تريد إنجاز المونتاج وما بعد الإنتاج في برنامج متكامل.\n\nالنسخة الأساسية مجانية؛ وStudio بسعر 295 دولارًا أمريكيًا دفعة واحدة، وتضيف أدوات AI ومزايا احترافية مثل تقليل الضجيج وHDR. قد يحتاج التعلم وقتًا وجهازًا مناسبًا للمشاريع الثقيلة؛ تحقق من السعر المحلي ومتطلبات النظام.\n\n🔗 الموقع الرسمي: https://www.blackmagicdesign.com/products/davinciresolve\n#تحرير_الفيديو #صناعة_المحتوى #أدوات_الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-tool-155-sibyl-ai",
+      "tool_id": 155,
+      "tool_name": "Sibyl AI",
+      "status": "approved",
+      "approved_for_publication": true,
+      "verified_at": "2026-12-12",
+      "publish_at": "2026-12-14T01:00:00Z",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-13T19:46:53Z",
+        "approval_ref": "Explicit Arena selection approve_text_and_schedule after reviewing publishing/review/telegram-r8-editorial-review.md"
+      },
+      "research_ref": "publishing/research/sibyl-ai-tool-155-2026-12-12.md",
+      "official_url": "https://sibyl.ist/",
+      "source_urls": [
+        "https://sibyl.ist/"
+      ],
+      "text": "🧠 Sibyl AI\n\nطبقة ذاكرة مشتركة لوكلاء البرمجة مثل Claude Code وCodex وCursor؛ تساعد على حفظ سياق المشروع وقراراته واسترجاعها عبر الجلسات والأدوات. تعمل محليًا عبر CLI أو MCP أو واجهة ويب، فتناسب المطورين الذين يريدون تقليل إعادة شرح المشروع لكل مساعد.\n\nالمشروع مفتوح المصدر بترخيص Apache-2.0، والاستضافة الذاتية مجانية، لكنك تدير التثبيت ومفاتيح النماذج والبنية المطلوبة. راجع الإعدادات والبيانات التي تحفظها قبل ربطه بمشاريع حساسة.\n\n🔗 الموقع الرسمي: https://sibyl.ist/\n#أدوات_المطورين #وكلاء_البرمجة #أدوات_الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-tool-186-luma-ai",
+      "tool_id": 186,
+      "tool_name": "Luma AI",
+      "status": "approved",
+      "approved_for_publication": true,
+      "verified_at": "2026-12-12",
+      "publish_at": "2026-12-14T02:00:00Z",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-13T19:46:53Z",
+        "approval_ref": "Explicit Arena selection approve_text_and_schedule after reviewing publishing/review/telegram-r8-editorial-review.md"
+      },
+      "research_ref": "publishing/research/luma-ai-tool-186-2026-12-12.md",
+      "official_url": "https://lumalabs.ai/",
+      "source_urls": [
+        "https://lumalabs.ai/",
+        "https://lumalabs.ai/pricing"
+      ],
+      "text": "✨ Luma AI\n\nمنصة لإنشاء وتحرير الصور والفيديو بالذكاء الاصطناعي، مع نماذج وأدوات متعددة وسير عمل يعتمد على الأرصدة. تفيد صناع الفيديو والمسوقين في إعداد تصورات ومحتوى بصري، مع مراجعة الحقوق والنتائج قبل الاستخدام التجاري.\n\nالخطط الشهرية: Plus بـ30 دولارًا لـ10,000 رصيد، Pro بـ90 لـ40,000، وUltra بـ300 لـ150,000. عند الدفع السنوي تظهر أسعار مكافئة 25/75/250 دولارًا شهريًا. الرصيد المستهلك يختلف حسب النموذج وطول المقطع والدقة؛ والخطط المؤسسية عبر التواصل.\n\n🔗 الموقع الرسمي: https://lumalabs.ai/\n#توليد_الفيديو #توليد_الصور #أدوات_الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-tool-317-yuma",
+      "tool_id": 317,
+      "tool_name": "Yuma",
+      "status": "approved",
+      "approved_for_publication": true,
+      "verified_at": "2026-12-12",
+      "publish_at": "2026-12-14T03:00:00Z",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-13T19:46:53Z",
+        "approval_ref": "Explicit Arena selection approve_text_and_schedule after reviewing publishing/review/telegram-r8-editorial-review.md"
+      },
+      "research_ref": "publishing/research/yuma-tool-317-2026-12-12.md",
+      "official_url": "https://yuma.ai/",
+      "source_urls": [
+        "https://yuma.ai/",
+        "https://yuma.ai/pricing"
+      ],
+      "text": "🛍️ Yuma\n\nوكلاء دعم لمتاجر التجارة الإلكترونية، خصوصًا Shopify؛ يجيبون عن استفسارات الطلبات وقد ينفذون إجراءات مثل الإرجاع أو الاسترداد أو الإلغاء، مع تحويل الحالات التي تحتاج موظفًا. تناسب العلامات التي تستقبل حجمًا كبيرًا من تذاكر الدعم وتريد أتمتة ما يمكن حله بأمان.\n\nالتسعير مبني على التذاكر التي يحلها الوكيل بالكامل دون تدخل بشري. الحزم السنوية الإرشادية: Starter بـ14,400 دولار لـ12,000 حل، Growth بـ40,000 لنحو 48,000، وScale بـ90,000 لنحو 120,000؛ مع التزام سنوي 12 شهرًا، والسعر النهائي يعتمد على الحجم.\n\n🔗 الموقع الرسمي: https://yuma.ai/\n#التجارة_الإلكترونية #خدمة_العملاء #أدوات_الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-tool-323-stratup-ai",
+      "tool_id": 323,
+      "tool_name": "Stratup.ai",
+      "status": "approved",
+      "approved_for_publication": true,
+      "verified_at": "2026-12-12",
+      "publish_at": "2026-12-14T04:00:00Z",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-13T19:46:53Z",
+        "approval_ref": "Explicit Arena selection approve_text_and_schedule after reviewing publishing/review/telegram-r8-editorial-review.md"
+      },
+      "research_ref": "publishing/research/stratup-ai-tool-323-2026-12-12.md",
+      "official_url": "https://stratup.ai/",
+      "source_urls": [
+        "https://stratup.ai/",
+        "https://stratup.ai/en/pricing"
+      ],
+      "text": "💡 Stratup.ai\n\nأداة لاستكشاف أفكار الشركات الناشئة وتحويل الفكرة إلى حلول وتقارير أولية تساعدك على التفكير في المشكلة والسوق قبل التنفيذ. تفيد رواد الأعمال في جلسة العصف الذهني الأولى، لكنها لا تغني عن مقابلة العملاء أو اختبار الطلب الحقيقي.\n\nالخطة المجانية تعرض 10 أفكار و10 حلول وتقريرًا. Pro بـ15 دولارًا شهريًا وPro Plus بـ49 دولارًا شهريًا، مع خيار Lifetime بـ250 دولارًا دفعة واحدة؛ قد تختلف حدود الأرصدة والإضافات حسب الخطة.\n\n🔗 الموقع الرسمي: https://stratup.ai/\n#ريادة_الأعمال #الشركات_الناشئة #أدوات_الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-tool-328-role-model-ai",
+      "tool_id": 328,
+      "tool_name": "Role Model AI",
+      "status": "approved",
+      "approved_for_publication": true,
+      "verified_at": "2026-12-12",
+      "publish_at": "2026-12-14T05:00:00Z",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-13T19:46:53Z",
+        "approval_ref": "Explicit Arena selection approve_text_and_schedule after reviewing publishing/review/telegram-r8-editorial-review.md"
+      },
+      "research_ref": "publishing/research/role-model-ai-tool-328-2026-12-12.md",
+      "official_url": "https://rolemodel.ai/",
+      "source_urls": [
+        "https://rolemodel.ai/",
+        "https://concierge.rolemodel.ai/"
+      ],
+      "text": "🧑‍💻 Role Model AI\n\nمنصة لشخصيات رقمية تفاعلية ووكلاء قادرين على تنفيذ مهام ومسارات عمل عبر Kairo، مع سوق لاختيار شخصيات جاهزة. قد تفيد صناع المحتوى والعلامات التجارية والفرق التي تريد واجهة رقمية أو مساعدًا ينفذ خطوات، لا مجرد صورة رمزية.\n\nالصفحات الرسمية تعرض ميزات المنتج الحالي، لكن لم يظهر فيها سعر عام لخطة Role Model أو Concierge؛ تحقق من تفاصيل الحساب وحدود الاستخدام قبل الاشتراك.\n\n🔗 الموقع الرسمي: https://rolemodel.ai/\n#شخصيات_رقمية #وكلاء_الذكاء_الاصطناعي #أدوات_الذكاء_الاصطناعي"
+    }
+  ]
 }

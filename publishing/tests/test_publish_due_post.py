@@ -58,9 +58,47 @@ def approved_post(post_id: str = "telegram-tool-12", publish_at: str = "2026-12-
 
 
 class PublishQueueValidationTests(unittest.TestCase):
-    def test_default_queue_is_empty_pending_explicit_editorial_approval(self) -> None:
+    def test_default_queue_matches_the_explicitly_approved_r8_batch(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
-        self.assertEqual(document["posts"], [])
+        posts = document["posts"]
+        self.assertEqual(
+            [post["tool_id"] for post in posts],
+            [12, 14, 55, 62, 144, 155, 186, 317, 323, 328],
+        )
+        self.assertEqual(
+            [post["publish_at"] for post in posts],
+            [
+                "2026-12-13T20:00:00Z",
+                "2026-12-13T21:00:00Z",
+                "2026-12-13T22:00:00Z",
+                "2026-12-13T23:00:00Z",
+                "2026-12-14T00:00:00Z",
+                "2026-12-14T01:00:00Z",
+                "2026-12-14T02:00:00Z",
+                "2026-12-14T03:00:00Z",
+                "2026-12-14T04:00:00Z",
+                "2026-12-14T05:00:00Z",
+            ],
+        )
+        self.assertTrue(
+            all(post["status"] == "approved" and post["approved_for_publication"] is True for post in posts)
+        )
+        self.assertTrue(
+            all(
+                post["approval"]["approved_by"] == "User via Arena"
+                and "approve_text_and_schedule" in post["approval"]["approval_ref"]
+                for post in posts
+            )
+        )
+
+        drafts_by_id: dict[int, dict[str, object]] = {}
+        draft_dir = DEFAULT_QUEUE.parents[1] / "drafts"
+        for path in draft_dir.glob("telegram_tool_*_2026-12-12.json"):
+            bundle = json.loads(path.read_text(encoding="utf-8"))
+            for draft in bundle.get("posts", []):
+                drafts_by_id[draft["tool_id"]] = draft
+        for post in posts:
+            self.assertEqual(post["text"], drafts_by_id[post["tool_id"]]["text"])
         self.assertEqual(validate_queue(document), [])
 
     def test_approved_fresh_official_post_is_valid(self) -> None:
