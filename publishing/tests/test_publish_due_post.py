@@ -58,7 +58,7 @@ def approved_post(post_id: str = "telegram-tool-12", publish_at: str = "2026-12-
 
 
 class PublishQueueValidationTests(unittest.TestCase):
-    def test_approved_r8_queue_remains_separate_from_revised_drafts(self) -> None:
+    def test_approved_r8_queue_uses_revised_educational_posts(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
         posts = document["posts"]
         expected_tool_ids = [12, 14, 55, 62, 144, 155, 186, 317, 323, 328]
@@ -80,30 +80,35 @@ class PublishQueueValidationTests(unittest.TestCase):
         )
         self.assertEqual(document["schedule_revision"]["authorized_by"], "User via Arena")
         self.assertIn("every 30 minutes", document["schedule_revision"]["reference"])
+        self.assertEqual(document["content_revision"]["authorized_by"], "User via Arena")
+        self.assertIn("replace the ten existing queue texts", document["content_revision"]["reference"])
+        self.assertIn("removed", document["content_revision"]["reference"])
         self.assertTrue(
             all(post["status"] == "approved" and post["approved_for_publication"] is True for post in posts)
         )
         self.assertTrue(
             all(
                 post["approval"]["approved_by"] == "User via Arena"
-                and "approve_text_and_schedule" in post["approval"]["approval_ref"]
+                and "replace the existing queue text" in post["approval"]["approval_ref"]
                 for post in posts
             )
         )
 
-        drafts_by_id: dict[int, dict[str, object]] = {}
+        root = DEFAULT_QUEUE.parents[2]
         draft_dir = DEFAULT_QUEUE.parents[1] / "drafts"
-        for path in draft_dir.glob("telegram_tool_*_2026-12-12.json"):
-            bundle = json.loads(path.read_text(encoding="utf-8"))
-            for draft in bundle.get("posts", []):
-                drafts_by_id[draft["tool_id"]] = draft
-        self.assertEqual(sorted(drafts_by_id), expected_tool_ids)
-        self.assertTrue(
-            all(
-                draft["status"] == "draft" and draft["approved_for_publication"] is False
-                for draft in drafts_by_id.values()
-            )
-        )
+        self.assertEqual(list(draft_dir.glob("telegram_tool_*_2026-12-12.json")), [])
+        self.assertTrue((draft_dir / "telegram_tools_2026-12-12.json").is_file())
+        for post in posts:
+            with self.subTest(tool_id=post["tool_id"]):
+                self.assertNotIn("draft_ref", post)
+                research = root / post["research_ref"]
+                comparison = root / post["comparison_ref"]
+                self.assertTrue(research.is_file())
+                self.assertTrue(comparison.is_file())
+                table_rows = [
+                    line for line in comparison.read_text(encoding="utf-8").splitlines() if line.startswith("| **")
+                ]
+                self.assertEqual(len(table_rows), 5)
         self.assertEqual(validate_queue(document), [])
 
     def test_approved_fresh_official_post_is_valid(self) -> None:

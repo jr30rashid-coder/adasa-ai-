@@ -18,20 +18,7 @@ R8_EXPECTED_TOOL_IDS = {12, 14, 55, 62, 144, 155, 186, 317, 323, 328}
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 PUBLISHING_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_BUNDLE = PUBLISHING_DIR / "drafts" / "telegram_tools_2026-12-12.json"
-R8_DRAFTS = (
-    PUBLISHING_DIR / "drafts" / "telegram_tool_12_autogpt_2026-12-12.json",
-    PUBLISHING_DIR / "drafts" / "telegram_tool_14_chatbase_2026-12-12.json",
-    PUBLISHING_DIR / "drafts" / "telegram_tool_55_seo-gpt_2026-12-12.json",
-    PUBLISHING_DIR / "drafts" / "telegram_tool_62_machined_2026-12-12.json",
-    PUBLISHING_DIR / "drafts" / "telegram_tool_144_davinci-resolve_2026-12-12.json",
-    PUBLISHING_DIR / "drafts" / "telegram_tool_155_sibyl-ai_2026-12-12.json",
-    PUBLISHING_DIR / "drafts" / "telegram_tool_186_luma-ai_2026-12-12.json",
-    PUBLISHING_DIR / "drafts" / "telegram_tool_317_yuma_2026-12-12.json",
-    PUBLISHING_DIR / "drafts" / "telegram_tool_323_stratup-ai_2026-12-12.json",
-    PUBLISHING_DIR / "drafts" / "telegram_tool_328_role-model-ai_2026-12-12.json",
-)
-AUTOGPT_DRAFT = R8_DRAFTS[0]
-DEFAULT_BUNDLES = (DEFAULT_BUNDLE, *R8_DRAFTS)
+DEFAULT_BUNDLES = (DEFAULT_BUNDLE,)
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -241,7 +228,7 @@ def main(argv: list[str] | None = None) -> int:
         "bundles",
         nargs="*",
         type=Path,
-        help="Draft JSON bundle(s). Defaults to the programming batch and all ten individual R8 drafts.",
+        help="Draft JSON bundle(s). Defaults to the separate programming-tools draft batch.",
     )
     args = parser.parse_args(argv)
     bundles = args.bundles or list(DEFAULT_BUNDLES)
