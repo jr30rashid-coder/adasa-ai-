@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import io
 import json
 import sys
@@ -15,7 +16,7 @@ from unittest import mock
 SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from publish_due_post import main, select_due_post, send_telegram  # noqa: E402
+from publish_due_post import PublishError, main, select_due_post, send_telegram, send_telegram_photo  # noqa: E402
 from validate_publish_queue import DEFAULT_QUEUE, validate_queue  # noqa: E402
 
 
@@ -57,11 +58,29 @@ def approved_post(post_id: str = "telegram-tool-12", publish_at: str = "2026-12-
     }
 
 
+def approved_photo_post(post_id: str = "telegram-photo-post") -> dict[str, object]:
+    image_path = "publishing/assets/telegram_tools_2026-12-14/claude-code.png"
+    image_bytes = (Path(__file__).resolve().parents[2] / image_path).read_bytes()
+    post = approved_post(post_id)
+    del post["text"]
+    post.update(
+        {
+            "photo_path": image_path,
+            "photo_sha256": hashlib.sha256(image_bytes).hexdigest(),
+            "photo_caption": "رسمة توضيحية تعليمية مع مصدر رسمي: https://agpt.co/",
+            "visual_type": "illustration",
+            "image_description": "رسم توضيحي مفاهيمي، وليس لقطة شاشة.",
+        }
+    )
+    return post
+
+
 class PublishQueueValidationTests(unittest.TestCase):
     def test_approved_r8_queue_fits_a_two_hour_window(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
-        posts = document["posts"]
+        posts = [post for post in document["posts"] if post.get("publish_at") is not None]
         expected_tool_ids = [12, 14, 55, 62, 144, 155, 186, 317, 323, 328]
+        self.assertEqual(len(document["posts"]), 20)
         self.assertEqual([post["tool_id"] for post in posts], expected_tool_ids)
         self.assertEqual(
             [post["publish_at"] for post in posts],
@@ -111,10 +130,59 @@ class PublishQueueValidationTests(unittest.TestCase):
                 self.assertEqual(len(table_rows), 5)
         self.assertEqual(validate_queue(document), [])
 
+    def test_explicitly_approved_photo_batch_is_queued_in_auto_mode(self) -> None:
+        document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
+        posts = [post for post in document["posts"] if post.get("publish_mode") == "auto_within_3h"]
+        self.assertEqual(
+            [post["post_id"] for post in posts],
+            [
+                "telegram-photo-claude-code-2026-12-14",
+                "telegram-photo-perplexity-2026-12-14",
+                "telegram-photo-gemini-notebook-2026-12-14",
+                "telegram-photo-elevenlabs-2026-12-14",
+                "telegram-photo-canva-2026-12-14",
+                "telegram-photo-zapier-ai-2026-12-14",
+                "telegram-photo-notion-ai-2026-12-14",
+                "telegram-photo-descript-local-9108-2026-12-14",
+                "telegram-photo-adobe-firefly-2026-12-14",
+                "telegram-photo-miro-ai-2026-12-14",
+            ],
+        )
+        self.assertTrue(
+            all(
+                post["status"] == "approved"
+                and post["approved_for_publication"] is True
+                and post.get("publish_at") is None
+                and post["approval"]["approved_by"] == "User via Arena"
+                for post in posts
+            )
+        )
+        descript = next(post for post in posts if post["tool_name"] == "Descript")
+        self.assertEqual(descript["tool_id"], 9108)
+        self.assertIsNone(descript["database_tool_id"])
+        self.assertIn("not a database Tool_ID", descript["tool_id_scope"])
+        self.assertEqual(validate_queue(document), [])
+
     def test_approved_fresh_official_post_is_valid(self) -> None:
         document = copy.deepcopy(BASE_QUEUE)
         document["posts"] = [approved_post()]
         self.assertEqual(validate_queue(document), [])
+
+    def test_approved_photo_queue_entry_is_valid(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        document["posts"] = [approved_photo_post()]
+        self.assertEqual(validate_queue(document), [])
+
+    def test_photo_queue_requires_hash_and_truthful_caption(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_photo_post()
+        post["photo_sha256"] = "0" * 64
+        post["photo_caption"] = "تعليق لا يصف الصورة أو يذكر مصدرًا."
+        document["posts"] = [post]
+        errors = validate_queue(document)
+        self.assertTrue(any("SHA-256 does not match" in error for error in errors))
+        self.assertTrue(any("truthfully label its illustration" in error for error in errors))
+        self.assertTrue(any("must include its official_url" in error for error in errors))
 
     def test_draft_cannot_enter_publish_queue(self) -> None:
         document = copy.deepcopy(BASE_QUEUE)
@@ -241,6 +309,35 @@ class DuePostSelectionTests(unittest.TestCase):
             send.assert_called_once_with(self.queue["posts"][0]["text"], "TEST_TOKEN", "@test")
             self.assertIn("Published telegram-tool-12", output.getvalue())
 
+    def test_live_manual_post_sends_approved_photo_caption_and_asset(self) -> None:
+        photo_post = approved_photo_post()
+        queue = copy.deepcopy(BASE_QUEUE)
+        queue["posts"] = [photo_post]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            queue_path = Path(temp_dir) / "queue.json"
+            queue_path.write_text(json.dumps(queue, ensure_ascii=False), encoding="utf-8")
+            output = io.StringIO()
+            with (
+                mock.patch.dict(
+                    "os.environ",
+                    {"TELEGRAM_BOT_TOKEN": "TEST_TOKEN", "TELEGRAM_CHANNEL_ID": "@test"},
+                ),
+                mock.patch("publish_due_post.send_telegram_photo", return_value=42) as send_photo,
+                mock.patch("publish_due_post.send_telegram") as send_text,
+                redirect_stdout(output),
+            ):
+                result = main(["--queue", str(queue_path), "--live", "--post-id", photo_post["post_id"]])
+        self.assertEqual(result, 0)
+        send_photo.assert_called_once_with(
+            photo_post["photo_path"],
+            photo_post["photo_caption"],
+            "TEST_TOKEN",
+            "@test",
+            expected_sha256=photo_post["photo_sha256"],
+        )
+        send_text.assert_not_called()
+        self.assertIn("Published telegram-photo-post", output.getvalue())
+
     def test_unknown_manual_post_id_is_rejected_without_sending(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             queue_path = Path(temp_dir) / "queue.json"
@@ -316,6 +413,42 @@ class TelegramApiTests(unittest.TestCase):
         request = open_url.call_args.args[0]
         self.assertIn("TEST_BOT_TOKEN", request.full_url)
         self.assertEqual(json.loads(request.data.decode("utf-8"))["chat_id"], "@test-channel")
+
+    def test_send_telegram_photo_uses_multipart_and_api_response(self) -> None:
+        post = approved_photo_post()
+        image_bytes = (Path(__file__).resolve().parents[2] / post["photo_path"]).read_bytes()
+        response = self.FakeResponse(b'{"ok":true,"result":{"message_id":52}}')
+        with mock.patch("urllib.request.urlopen", return_value=response) as open_url:
+            message_id = send_telegram_photo(
+                post["photo_path"],
+                post["photo_caption"],
+                "TEST_BOT_TOKEN",
+                "@test-channel",
+                expected_sha256=post["photo_sha256"],
+            )
+        self.assertEqual(message_id, 52)
+        request = open_url.call_args.args[0]
+        self.assertIn("TEST_BOT_TOKEN", request.full_url)
+        self.assertIn("sendPhoto", request.full_url)
+        self.assertTrue(request.get_header("Content-type").startswith("multipart/form-data; boundary="))
+        self.assertIn(b'name="chat_id"', request.data)
+        self.assertIn(b"@test-channel", request.data)
+        self.assertIn(post["photo_caption"].encode("utf-8"), request.data)
+        self.assertIn(b'filename="photo.png"', request.data)
+        self.assertIn(image_bytes, request.data)
+
+    def test_photo_upload_hash_mismatch_makes_no_request(self) -> None:
+        post = approved_photo_post()
+        with mock.patch("urllib.request.urlopen") as open_url:
+            with self.assertRaisesRegex(PublishError, "SHA-256 does not match"):
+                send_telegram_photo(
+                    post["photo_path"],
+                    post["photo_caption"],
+                    "TEST_BOT_TOKEN",
+                    "@test-channel",
+                    expected_sha256="0" * 64,
+                )
+        open_url.assert_not_called()
 
     def test_network_failure_does_not_echo_token(self) -> None:
         token = "DO_NOT_PRINT_THIS_TEST_TOKEN"

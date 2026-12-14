@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from publish_due_post import PublishError, send_telegram
+from publish_due_post import PublishError, send_telegram, send_telegram_photo
 from validate_publish_queue import (
     AUTO_PUBLISH_MODE,
     DEFAULT_QUEUE,
@@ -188,6 +188,7 @@ def dispatch_batch(
     now_fn: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
     sleep_fn: Callable[[float], None] = time.sleep,
     send_fn: Callable[[str, str, str], int | None] = send_telegram,
+    send_photo_fn: Callable[[str, str, str, str, str | None], int | None] = send_telegram_photo,
 ) -> list[int | None]:
     plan = plan_send_times(posts, uploaded_at, now_fn())
     deadline = uploaded_at.astimezone(timezone.utc) + AUTO_WINDOW
@@ -199,7 +200,16 @@ def dispatch_batch(
             sleep_fn(delay)
         if now_fn().astimezone(timezone.utc) >= deadline:
             raise PublishError("The three-hour auto-publish window expired before the remaining posts could be sent.")
-        message_id = send_fn(post["text"], bot_token, channel_id)
+        if post.get("photo_path") is not None:
+            message_id = send_photo_fn(
+                post["photo_path"],
+                post["photo_caption"],
+                bot_token,
+                channel_id,
+                post["photo_sha256"],
+            )
+        else:
+            message_id = send_fn(post["text"], bot_token, channel_id)
         sent_ids.append(message_id)
         suffix = "" if message_id is None else f" (Telegram message id {message_id})"
         print(f"Published {post['post_id']} to the configured Telegram channel{suffix}.")

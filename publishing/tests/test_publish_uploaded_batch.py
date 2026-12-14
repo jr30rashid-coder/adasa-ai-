@@ -200,6 +200,48 @@ class UploadBatchTimingTests(unittest.TestCase):
         self.assertEqual(sent[1][1], self.uploaded_at + timedelta(minutes=12))
         self.assertEqual(sleeps, [720.0])
 
+    def test_batch_dispatch_sends_photo_posts_with_photo_callback(self) -> None:
+        post = approved_post("auto-photo")
+        del post["text"]
+        post.update(
+            {
+                "photo_path": "publishing/assets/telegram_tools_2026-12-14/claude-code.png",
+                "photo_caption": "رسمة توضيحية. https://example.com/",
+                "photo_sha256": "a" * 64,
+            }
+        )
+        calls: list[tuple[object, ...]] = []
+        clock = {"now": self.uploaded_at}
+
+        def photo_send(path: str, caption: str, token: str, channel: str, digest: str | None) -> int:
+            calls.append((path, caption, token, channel, digest))
+            return 77
+
+        with redirect_stdout(io.StringIO()):
+            result = dispatch_batch(
+                [post],
+                self.uploaded_at,
+                "TEST_TOKEN",
+                "@test",
+                now_fn=lambda: clock["now"],
+                sleep_fn=lambda _seconds: None,
+                send_fn=lambda *_args: self.fail("photo post must not use sendMessage"),
+                send_photo_fn=photo_send,
+            )
+        self.assertEqual(result, [77])
+        self.assertEqual(
+            calls,
+            [
+                (
+                    post["photo_path"],
+                    post["photo_caption"],
+                    "TEST_TOKEN",
+                    "@test",
+                    "a" * 64,
+                )
+            ],
+        )
+
     def test_dry_run_never_sends_to_telegram(self) -> None:
         current = copy.deepcopy(BASE_QUEUE)
         current["posts"] = [approved_post("auto-1")]

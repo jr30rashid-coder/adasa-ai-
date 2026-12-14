@@ -11,21 +11,18 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from telegram_media import MAX_CAPTION_CHARS, TelegramMediaError, resolve_photo_asset, telegram_lengths
+
 MAX_TEXT_CHARS = 4096
-MAX_CAPTION_CHARS = 1024
 LEGACY_EXPECTED_TOOL_IDS = {199, 709, 1263, 1567, 2390, 1880, 1583, 1723, 1502, 2180}
 R8_EXPECTED_TOOL_IDS = {12, 14, 55, 62, 144, 155, 186, 317, 323, 328}
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 PUBLISHING_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_BUNDLE = PUBLISHING_DIR / "drafts" / "telegram_tools_2026-12-12.json"
-DEFAULT_BUNDLES = (DEFAULT_BUNDLE,)
+PHOTO_TOOLS_BUNDLE = PUBLISHING_DIR / "drafts" / "telegram_photo_tools_2026-12-14.json"
+DEFAULT_BUNDLES = (DEFAULT_BUNDLE, PHOTO_TOOLS_BUNDLE)
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-
-
-def telegram_lengths(text: str) -> tuple[int, int]:
-    """Return Unicode code points and UTF-16 code units, never UTF-8 bytes."""
-    return len(text), len(text.encode("utf-16-le")) // 2
 
 
 def is_https_url(value: object) -> bool:
@@ -154,22 +151,19 @@ def validate_document(document: object) -> list[str]:
                 if verified_at != audit_date:
                     errors.append(f"{prefix}.verified_at must match source_snapshot.audit_date.")
 
+        photo_path = post.get("photo_path")
+        has_photo = photo_path is not None
         text = post.get("text")
-        if not isinstance(text, str) or not text.strip():
-            errors.append(f"{prefix}.text must be a non-empty string.")
-        else:
-            code_points, utf16_units = telegram_lengths(text)
-            if code_points > MAX_TEXT_CHARS or utf16_units > MAX_TEXT_CHARS:
-                errors.append(
-                    f"{prefix}.text exceeds {MAX_TEXT_CHARS} characters "
-                    f"(Unicode code points={code_points}, UTF-16 units={utf16_units})."
-                )
-
         caption = post.get("photo_caption")
-        if caption is not None:
-            if not isinstance(caption, str):
-                errors.append(f"{prefix}.photo_caption must be a string or null.")
+        delivery_text: str | None = None
+
+        if has_photo:
+            if "text" in post:
+                errors.append(f"{prefix}.text must be omitted for photo posts; use photo_caption instead.")
+            if not isinstance(caption, str) or not caption.strip():
+                errors.append(f"{prefix}.photo_caption must be a non-empty string when photo_path is set.")
             else:
+                delivery_text = caption
                 code_points, utf16_units = telegram_lengths(caption)
                 if code_points > MAX_CAPTION_CHARS or utf16_units > MAX_CAPTION_CHARS:
                     errors.append(
@@ -177,11 +171,67 @@ def validate_document(document: object) -> list[str]:
                         f"(Unicode code points={code_points}, UTF-16 units={utf16_units})."
                     )
 
+            expected_hash = post.get("photo_sha256")
+            if not isinstance(expected_hash, str) or not SHA256_RE.fullmatch(expected_hash):
+                errors.append(f"{prefix}.photo_sha256 must be a lowercase SHA-256 digest for photo posts.")
+            try:
+                resolve_photo_asset(photo_path, expected_hash)
+            except TelegramMediaError as exc:
+                errors.append(f"{prefix}.photo_path is invalid: {exc}")
+
+            visual_type = post.get("visual_type")
+            valid_visual_type = isinstance(visual_type, str) and visual_type in {
+                "illustration",
+                "diagram",
+                "screenshot",
+                "photo",
+            }
+            if not valid_visual_type:
+                errors.append(f"{prefix}.visual_type must identify the photo as illustration, diagram, screenshot, or photo.")
+            image_description = post.get("image_description")
+            if not isinstance(image_description, str) or not image_description.strip():
+                errors.append(f"{prefix}.image_description must honestly describe the attached photo.")
+            elif isinstance(caption, str):
+                transparency_labels = {
+                    "illustration": ("رسم توضيحي", "رسمة توضيحية"),
+                    "diagram": ("مخطط", "رسم تخطيطي"),
+                    "screenshot": ("لقطة شاشة", "صورة شاشة"),
+                    "photo": ("صورة فوتوغرافية", "صورة حقيقية"),
+                }
+                labels = transparency_labels.get(visual_type, ()) if isinstance(visual_type, str) else ()
+                if labels and not any(label in caption for label in labels):
+                    errors.append(f"{prefix}.photo_caption must truthfully label its {visual_type} image.")
+        else:
+            if not isinstance(text, str) or not text.strip():
+                errors.append(f"{prefix}.text must be a non-empty string.")
+            else:
+                delivery_text = text
+                code_points, utf16_units = telegram_lengths(text)
+                if code_points > MAX_TEXT_CHARS or utf16_units > MAX_TEXT_CHARS:
+                    errors.append(
+                        f"{prefix}.text exceeds {MAX_TEXT_CHARS} characters "
+                        f"(Unicode code points={code_points}, UTF-16 units={utf16_units})."
+                    )
+
+            if caption is not None:
+                if not isinstance(caption, str):
+                    errors.append(f"{prefix}.photo_caption must be a string or null.")
+                else:
+                    code_points, utf16_units = telegram_lengths(caption)
+                    if code_points > MAX_CAPTION_CHARS or utf16_units > MAX_CAPTION_CHARS:
+                        errors.append(
+                            f"{prefix}.photo_caption exceeds {MAX_CAPTION_CHARS} characters "
+                            f"(Unicode code points={code_points}, UTF-16 units={utf16_units})."
+                        )
+            if post.get("photo_sha256") is not None:
+                errors.append(f"{prefix}.photo_sha256 cannot be set without photo_path.")
+
         official_url = post.get("official_url")
         if not is_https_url(official_url):
             errors.append(f"{prefix}.official_url must be a valid HTTPS URL.")
-        elif isinstance(text, str) and official_url not in text:
-            errors.append(f"{prefix}.text must include its official_url.")
+        elif isinstance(delivery_text, str) and official_url not in delivery_text:
+            field_name = "photo_caption" if has_photo else "text"
+            errors.append(f"{prefix}.{field_name} must include its official_url.")
 
         source_urls = post.get("source_urls")
         if not isinstance(source_urls, list) or not source_urls:
@@ -191,9 +241,10 @@ def validate_document(document: object) -> list[str]:
                 if not is_https_url(url):
                     errors.append(f"{prefix}.source_urls[{url_index}] must be a valid HTTPS URL.")
 
-        if isinstance(tool_id, int) and not isinstance(tool_id, bool) and tool_id in R8_EXPECTED_TOOL_IDS:
+        if has_photo or (isinstance(tool_id, int) and not isinstance(tool_id, bool) and tool_id in R8_EXPECTED_TOOL_IDS):
             if not _is_existing_reference(post.get("research_ref"), Path("publishing/research")):
                 errors.append(f"{prefix}.research_ref must point to an existing file under publishing/research/.")
+        if isinstance(tool_id, int) and not isinstance(tool_id, bool) and tool_id in R8_EXPECTED_TOOL_IDS:
             if not _is_existing_reference(
                 post.get("comparison_ref"), Path("publishing/research/comparisons")
             ):
@@ -214,12 +265,24 @@ def validate_document(document: object) -> list[str]:
 
 
 def _print_post_summary(post: dict[str, object]) -> None:
+    photo_path = post.get("photo_path")
+    if photo_path is not None:
+        caption = post.get("photo_caption")
+        assert isinstance(caption, str)
+        points, utf16_units = telegram_lengths(caption)
+        asset = resolve_photo_asset(photo_path, post.get("photo_sha256"))
+        print(
+            f"- {post['tool_id']} {post['tool_name']}: photo caption={points}/{MAX_CAPTION_CHARS} chars, "
+            f"{utf16_units} UTF-16 units; {asset.width}x{asset.height} {asset.mime_type}, {asset.size} bytes"
+        )
+        return
+
     text = post["text"]
     assert isinstance(text, str)
     points, utf16_units = telegram_lengths(text)
     caption = post.get("photo_caption")
-    caption_info = "no photo caption" if caption is None else f"caption={telegram_lengths(str(caption))[0]}/1024 chars"
-    print(f"- {post['tool_id']} {post['tool_name']}: {points}/4096 chars, {utf16_units} UTF-16 units; {caption_info}")
+    caption_info = "no photo caption" if caption is None else f"caption={telegram_lengths(str(caption))[0]}/{MAX_CAPTION_CHARS} chars"
+    print(f"- {post['tool_id']} {post['tool_name']}: {points}/{MAX_TEXT_CHARS} chars, {utf16_units} UTF-16 units; {caption_info}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -228,7 +291,7 @@ def main(argv: list[str] | None = None) -> int:
         "bundles",
         nargs="*",
         type=Path,
-        help="Draft JSON bundle(s). Defaults to the separate programming-tools draft batch.",
+        help="Draft JSON bundle(s). Defaults to the local programming and AI-tools photo bundles.",
     )
     args = parser.parse_args(argv)
     bundles = args.bundles or list(DEFAULT_BUNDLES)

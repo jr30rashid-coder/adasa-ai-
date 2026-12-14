@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "campaign": "مقارنات ثنائية متنوعة — مسودات Telegram",
+  "platform": "telegram",
+  "language": "ar",
+  "source_snapshot": {
+    "file_name": "publishing/research/pairwise-2026-12-12/sources.md",
+    "sha256": "6686e3213b68e719330d727f0690f1994c7cab42f85fcbeaa090283506a0b750",
+    "audit_date": "2026-12-12"
+  },
+  "expected_tool_ids": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005
+  ],
+  "posts": [
+    {
+      "post_id": "telegram-comparison-autogpt-vs-n8n-2026-12-12",
+      "tool_id": 9001,
+      "tool_name": "AutoGPT × n8n",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://agpt.co/",
+      "source_urls": [
+        "https://agpt.co/docs/platform/using-the-platform/agent-builder-guide",
+        "https://agpt.co/pricing/",
+        "https://agpt.co/docs/platform/using-the-platform/credits-and-billing",
+        "https://docs.n8n.io/build/build-and-manage-agents/",
+        "https://n8n.io/pricing/"
+      ],
+      "research_ref": "publishing/research/pairwise-2026-12-12/autogpt-vs-n8n.md",
+      "comparison_ref": "publishing/research/comparisons/pairwise-2026-12-12/autogpt-vs-n8n.md",
+      "review_notes": [
+        "بحث مباشر جديد؛ اعتمدت الميزات والتسعير على صفحات رسمية لكل من AutoGPT وn8n، دون استخدام بيانات R8 كمصدر للحقائق.",
+        "ميزة Agents في n8n موصوفة في الوثائق بحالة Preview عند التحقق؛ الأسعار ووحدات الاستخدام غير متكافئة.",
+        "مسودة غير معتمدة، غير مجدولة، ولم تُرسل إلى Telegram؛ لا يوجد اختبار أداء عملي."
+      ],
+      "text": "🔎 مقارنة عملية: AutoGPT أم n8n للأتمتة بالذكاء الاصطناعي؟\n\nكلاهما يربط الخطوات والخدمات، لكن نقطة البداية مختلفة: AutoGPT منصة متمحورة حول بناء الوكلاء، بينما n8n يبدأ من أتمتة التدفقات والعقد؛ ووكلاؤه ما زالوا في حالة Preview وفق الوثائق الرسمية عند التحقق.\n\n• البناء: في AutoGPT ترتب كتل الإدخال والإجراءات والمخرجات على لوحة، ويمكن للمسار استخدام محفزات. في n8n تربط عقد التطبيقات والمنطق في workflow، ثم تضيف Agent يختار أدواته وفق التعليمات.\n• التشغيل والتكلفة: يعرض AutoGPT خطة Pro بـ50 دولارًا شهريًا، لكن تشغيل الكتل يستهلك محفظة أرصدة منفصلة حسب الاستخدام. يعرض n8n Starter السحابي بـ20 دولارًا شهريًا عند الفوترة السنوية لـ2,500 تنفيذ؛ التنفيذ الواحد يشمل سير العمل كاملًا بخطوات غير محدودة. النسخة الذاتية من n8n تتطلب تشغيل البنية بنفسك.\n• لا تقارن السعرين مباشرة: الاشتراك والأرصدة والتنفيذات وحدات مختلفة، وقد تضاف كلفة النماذج والبنية.\n\nمتى يناسب كل منهما؟ AutoGPT عندما يكون الهدف بناء وكيل يبدأ من مهمة؛ وn8n عندما تكون الأولوية لربط خدمات متعددة والتحكم في سير العمل أو استضافته ذاتيًا. اختبر المهمة نفسها ببيانات غير حقيقية، وراقب فشل الخطوات وكلفة التشغيل والصلاحيات قبل أي كتابة مباشرة.\n\nمصادر رسمية:\nhttps://agpt.co/\nhttps://n8n.io/\n#الأتمتة #الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-comparison-chatbase-vs-fin-2026-12-12",
+      "tool_id": 9002,
+      "tool_name": "Chatbase × Fin",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://www.chatbase.com/",
+      "source_urls": [
+        "https://www.chatbase.com/docs/user-guides/quick-start/introduction",
+        "https://www.chatbase.com/docs/user-guides/chatbot/data-sources",
+        "https://www.chatbase.com/docs/user-guides/chatbot/actions/actions-overview",
+        "https://www.chatbase.com/pricing",
+        "https://fin.ai/pricing",
+        "https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes"
+      ],
+      "research_ref": "publishing/research/pairwise-2026-12-12/chatbase-vs-fin.md",
+      "comparison_ref": "publishing/research/comparisons/pairwise-2026-12-12/chatbase-vs-fin.md",
+      "review_notes": [
+        "بحث مباشر جديد في وثائق Chatbase وصفحاته الرسمية، وفي صفحة Fin ووثيقة تعريف النتائج الرسمية.",
+        "الرصيد والنتيجة وحدتان مختلفتان؛ تحقق من حدود الخطة وتعريف outcome قبل تقدير الفاتورة.",
+        "مسودة غير معتمدة، غير مجدولة، ولم تُرسل إلى Telegram؛ لم يُختبر معدل حل أو دقة."
+      ],
+      "text": "🔎 Chatbase أم Fin؟ مقارنة لوكيل دعم العملاء\n\nChatbase يتيح بناء وكيل من مصادر تضيفها أنت، مثل صفحات الموقع والملفات والأسئلة والأجوبة، ثم ضبط الإجراءات التي يمكنه تنفيذها أو إحالة المحادثة من خلالها. أما Fin فيُسعّر وكيل الدعم حسب النتيجة التي يحققها؛ ويعمل ضمن helpdesk أو مع نظام دعم قائم.\n\n• طريقة البناء: في Chatbase تختار مصادر المعرفة والتعليمات والإجراءات والقنوات، وتستطيع اختيار نموذج الوكيل. في Fin تراجع قواعد احتساب النتيجة وتضبط مسار الحل أو الإحالة ضمن سير خدمة العملاء.\n• التكلفة: خطة Chatbase Hobby معروضة بـ32 دولارًا شهريًا عند الفوترة السنوية، وتشمل 700 رصيد رسائل. Fin يعرض 0.99 دولار لنتيجة المحادثة و1.99 دولار لنتيجة الصوت؛ وتقول وثائقه إن الفوترة تُحسب بحد أقصى مرة واحدة لكل محادثة.\n• لا تقارن 700 رصيد بـ700 تذكرة: استهلاك Chatbase يتأثر بالطلبات والنموذج والإجراءات، بينما يعتمد Fin على تعريف outcome، ومنه الحل أو إجراء مضبوط ينتهي بإحالة.\n\nChatbase أقرب لمن يريد تشكيل وكيل من معرفته وإجراءاته؛ وFin أقرب لمن يقيّم وكيل دعم على أساس نتائج المحادثات. جرّب العينة نفسها من التذاكر، وراجع صحة الحل والتصعيد والتكلفة الفعلية قبل التوسع.\n\nمصادر رسمية:\nhttps://www.chatbase.com/\nhttps://fin.ai/\n#خدمة_العملاء #الذكاء_الاصطناعي"
+    },
+    {
+      "post_id": "telegram-comparison-machined-vs-byword-2026-12-12",
+      "tool_id": 9003,
+      "tool_name": "Machined × Byword",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://machined.ai/",
+      "source_urls": [
+        "https://machined.ai/features/automated-keyword-research",
+        "https://machined.ai/features/automated-internal-linking",
+        "https://machined.ai/pricing",
+        "https://byword.ai/",
+        "https://byword.ai/features/research/",
+        "https://byword.ai/features/optimization/",
+        "https://byword.ai/pricing/"
+      ],
+      "research_ref": "publishing/research/pairwise-2026-12-12/machined-vs-byword.md",
+      "comparison_ref": "publishing/research/comparisons/pairwise-2026-12-12/machined-vs-byword.md",
+      "review_notes": [
+        "بحث مباشر جديد بصفحات المزايا والأسعار الرسمية للأداتين؛ لم تُستخدم بيانات R8 لتقرير المحتوى.",
+        "لقطة الأسعار تعرض شروط فوترة مختلفة؛ لا تُستنتج جودة أو ترتيب بحث من عدد المقالات أو السعر.",
+        "مسودة غير معتمدة، غير مجدولة، ولم تُرسل إلى Telegram؛ لم يُختبر نشر CMS أو نتائج SEO."
+      ],
+      "text": "🔎 Machined أم Byword؟ مقارنة بين بناء عنقود محتوى وكتابة المقالات\n\nكلاهما يدعم إنتاج محتوى محسّن للبحث، لكن وحدة العمل تختلف. يبدأ Machined بموضوع أو كلمة مفتاحية، ويجمع كلمات ذات نية متقاربة في عنقود مقالات مترابطة. أما Byword فيجمع البحث عن الموضوع وكتابة المقال وتحسينه قبل النشر ضمن مسار واحد.\n\n• إذا كانت الخطة هي تغطية موضوع عبر صفحة محورية ومقالات فرعية، يوفّر Machined تجميع الكلمات والربط الداخلي والنشر للمجموعة. راجع الروابط المقترحة؛ قد تشير إلى صفحات لم تُنشر بعد.\n• إذا كانت الأولوية للبحث عن فرص الكلمات ومتابعة تحسين المقال أثناء الكتابة، تعرض Byword البحث عن الموضوع وتحسين المحتوى أثناء الكتابة وتكاملات نشر متعددة؛ ولا يضمن أي تحسين ترتيبًا.\n• لقطة الأسعار الرسمية: خطة Machined Launch معروضة بـ19 دولارًا شهريًا لـ30 مقالًا (أو 14 دولارًا مكافئًا شهريًا عند السنوي). Byword Starter معروض بـ83 دولارًا شهريًا عند الفوترة السنوية لـ25 مقالًا. تختلف شروط الفوترة والحصص، فلا تقارن السعر وحده.\n\nالخلاصة: فكّر في Machined عندما يكون العنقود والروابط بين الصفحات أساس العمل، وفي Byword عندما تريد مسار بحث وكتابة وتحسين للمقال. في الحالتين راجع المصادر والنية والروابط يدويًا؛ الأتمتة لا تثبت فائدة المحتوى أو ترتيبه.\n\nمصادر رسمية:\nhttps://machined.ai/\nhttps://byword.ai/\n#تحسين_محركات_البحث #كتابة_المحتوى"
+    },
+    {
+      "post_id": "telegram-comparison-davinci-resolve-vs-premiere-2026-12-12",
+      "tool_id": 9004,
+      "tool_name": "DaVinci Resolve × Adobe Premiere",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "source_urls": [
+        "https://www.blackmagicdesign.com/products/davinciresolve",
+        "https://www.blackmagicdesign.com/products/davinciresolve/studio",
+        "https://www.blackmagicdesign.com/products/davinciresolve/whatsnew",
+        "https://www.adobe.com/products/premiere.html"
+      ],
+      "research_ref": "publishing/research/pairwise-2026-12-12/davinci-resolve-vs-premiere.md",
+      "comparison_ref": "publishing/research/comparisons/pairwise-2026-12-12/davinci-resolve-vs-premiere.md",
+      "review_notes": [
+        "بحث مباشر جديد في صفحات Blackmagic Design وAdobe الرسمية، مع فصل ميزات Resolve المجاني عن Studio.",
+        "الأسعار لقطة أمريكية؛ تختلف المنطقة والخطة والشروط، ولم يُجرَ اختبار عملي على جهاز أو ملف وسائط.",
+        "مسودة غير معتمدة، غير مجدولة، ولم تُرسل إلى Telegram."
+      ],
+      "text": "🔎 DaVinci Resolve أم Adobe Premiere؟ مقارنة لمسار تحرير الفيديو\n\nكلاهما يحرر الفيديو، لكن طريقة تنظيم ما بعد الإنتاج مختلفة. يجمع DaVinci Resolve صفحات التحرير واللون والمؤثرات والصوت داخل التطبيق نفسه. أما Adobe Premiere فيندمج مع منظومة Adobe ويعرض أدوات تحرير نصي ومساعدة بالذكاء الاصطناعي وتنظيم الوسائط.\n\n• Resolve يوفّر تنزيلًا مجانيًا، وتعرض Blackmagic نسخة Studio بـ295 دولارًا أمريكيًا مع ميزات إضافية مثل أدوات Neural Engine وصيغ HDR وتقليل الضوضاء. تأكد من أن الميزة التي تحتاجها موجودة في النسخة المختارة.\n• صفحة Adobe الأمريكية تعرض Premiere بـ22.99 دولارًا شهريًا على التزام سنوي مفوتر شهريًا؛ وتشمل الخطة أرصدة توليدية شهرية وتكاملات ضمن منظومة Adobe.\n• هذه نماذج دفع مختلفة: Resolve له نسخة مجانية ونسخة Studio مدفوعة، وPremiere للحاسوب اشتراك. السعر الإقليمي والعتاد والبرامج المكملة قد يغيّر الكلفة الفعلية.\n\nإذا كان سيرك يحتاج صفحات اللون والمؤثرات والصوت في مشروع واحد، افحص Resolve؛ وإذا كان عملك يعتمد أدوات Adobe وتكاملاتها، افحص Premiere. قارن ملفًا واحدًا على جهازك، وراجع التصدير والصيغ المطلوبة بدل الحكم من قائمة الميزات فقط.\n\nمصادر رسمية:\nhttps://www.blackmagicdesign.com/products/davinciresolve\nhttps://www.adobe.com/products/premiere.html\n#تحرير_الفيديو #صناعة_المحتوى"
+    },
+    {
+      "post_id": "telegram-comparison-luma-vs-runway-2026-12-12",
+      "tool_id": 9005,
+      "tool_name": "Luma × Runway",
+      "status": "draft",
+      "approved_for_publication": false,
+      "verified_at": "2026-12-12",
+      "official_url": "https://lumalabs.ai/ray",
+      "source_urls": [
+        "https://lumalabs.ai/ray",
+        "https://lumalabs.ai/pricing",
+        "https://runway.com/pricing"
+      ],
+      "research_ref": "publishing/research/pairwise-2026-12-12/luma-vs-runway.md",
+      "comparison_ref": "publishing/research/comparisons/pairwise-2026-12-12/luma-vs-runway.md",
+      "review_notes": [
+        "بحث مباشر جديد في صفحات Ray3.2 وأسعار Luma وصفحة خطط ونماذج Runway الرسمية.",
+        "الأرصدة ليست وحدة موحدة بين الأداتين؛ لم تُجرَ تجربة توليد موحدة أو مقارنة جودة بصرية.",
+        "مسودة غير معتمدة، غير مجدولة، ولم تُرسل إلى Telegram."
+      ],
+      "text": "🔎 Luma أم Runway؟ مقارنة لتوليد الفيديو بالذكاء الاصطناعي\n\nيعرض Ray3.2 من Luma تحكمًا بالإطارات: حتى 16 إطارًا مفتاحيًا للمقطع، وتعديل فيديو قائم حتى 20 ثانية و1080p، مع خيارات HDR وEXR. أما Runway فيجمع نماذج وأدوات متعددة، منها Gen-4.5 لتوليد الفيديو.\n\n• لقطة السعر: خطة Luma Plus معروضة بـ30 دولارًا شهريًا و10,000 رصيد؛ توليد 5 ثوانٍ من النص أو الصورة بدقة 1080p في Ray3.2 يستهلك 400 رصيد. وتعرض Runway Standard بـ15 دولارًا شهريًا، أو 12 دولارًا مكافئًا شهريًا عند الفوترة السنوية، مع 625 رصيدًا؛ Gen-4.5 يستهلك 60 رصيدًا لكل 5 ثوانٍ.\n• لا تقارن عدد الأرصدة مباشرة: يختلف النموذج والدقة والمدة، وتزيد كلفة HDR أو التعديلات في Luma. كما أن خطة Runway تجمع أكثر من نوع من أدوات الوسائط.\n\nLuma قد تلائم من يريد توجيه اللقطة أو تعديل مادة قائمة، بينما Runway قد يناسب من يريد الوصول إلى نماذج وأدوات متعددة في مساحة واحدة. هذه مقارنة ميزات منشورة، لا اختبار جودة. جرّب المشهد نفسه بالدقة والمدة نفسيهما، واحسب الإعادات والحقوق قبل اعتماد الناتج تجاريًا.\n\nمصادر رسمية:\nhttps://lumalabs.ai/ray\nhttps://runway.com/pricing\n#توليد_الفيديو #أدوات_الذكاء_الاصطناعي"
+    }
+  ],
+  "record_id_scope": "IDs 9001-9005 are local pair identifiers for this draft batch, not IDs copied from any external dataset."
+}
