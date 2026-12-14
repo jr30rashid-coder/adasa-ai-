@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       post_id:
-        description: Approved legacy scheduled post to select for a one-time run
+        description: Approved post or one comparison draft to select for a one-time run
         required: true
         type: choice
         options:
@@ -27,6 +27,11 @@ on:
           - telegram-tool-317-yuma
           - telegram-tool-323-stratup-ai
           - telegram-tool-328-role-model-ai
+          - telegram-comparison-autogpt-vs-n8n-2026-12-12
+          - telegram-comparison-chatbase-vs-fin-2026-12-12
+          - telegram-comparison-machined-vs-byword-2026-12-12
+          - telegram-comparison-davinci-resolve-vs-premiere-2026-12-12
+          - telegram-comparison-luma-vs-runway-2026-12-12
       send:
         description: Actually send the selected post (false runs a dry-run only)
         required: true
@@ -45,6 +50,7 @@ concurrency:
 jobs:
   publish:
     name: Validate and publish approved Telegram posts
+    if: ${{ github.event_name != 'workflow_dispatch' || !startsWith(inputs.post_id, 'telegram-comparison-') }}
     runs-on: ubuntu-latest
     timeout-minutes: 210
     steps:
@@ -96,3 +102,35 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           POST_ID: ${{ inputs.post_id }}
         run: python publishing/scripts/publish_due_post.py --live --post-id "$POST_ID"
+
+  # Comparison drafts are deliberately manual-only and remain outside the auto-publish queue.
+  publish_comparison_draft:
+    name: Publish one explicitly selected comparison draft
+    if: ${{ github.event_name == 'workflow_dispatch' && startsWith(inputs.post_id, 'telegram-comparison-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Validate comparison drafts without publishing
+        run: python publishing/scripts/validate_drafts.py publishing/drafts/telegram_comparison_posts_2026-12-12.json
+
+      - name: Dry-run selected comparison draft by default
+        if: ${{ !inputs.send }}
+        env:
+          POST_ID: ${{ inputs.post_id }}
+        run: python publishing/scripts/publish_comparison_draft.py --post-id "$POST_ID"
+
+      - name: Publish selected comparison draft
+        if: ${{ inputs.send }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          POST_ID: ${{ inputs.post_id }}
+        run: python publishing/scripts/publish_comparison_draft.py --live --post-id "$POST_ID"
