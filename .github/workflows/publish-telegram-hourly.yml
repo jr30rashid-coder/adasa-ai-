@@ -2,8 +2,8 @@ name: Publish approved Telegram posts
 
 on:
   schedule:
-    # Legacy scheduled entries run once at each matching 12-minute UTC slot.
-    - cron: '*/12 12-13 * * *'
+    # Legacy scheduled entries run at each matching 12-minute UTC slot from 01:00 to 02:48.
+    - cron: '*/12 1-2 * * *'
   push:
     # A new auto-publish batch is processed only after its queue change reaches main.
     branches:
