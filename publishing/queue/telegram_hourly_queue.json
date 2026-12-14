@@ -3,7 +3,7 @@
   "campaign": "Adasa AI — Telegram R8 educational ten-post two-hour batch",
   "platform": "telegram",
   "timezone": "UTC",
-  "schedule": "One approved educational post every 12 minutes, from 12:00 through 13:48 UTC, for this ten-post batch; no catch-up posts.",
+  "schedule": "One approved educational post every 12 minutes, from 01:00 through 02:48 UTC (04:00 through 05:48 Aden time), for this ten-post batch; no catch-up posts.",
   "source_snapshot": {
     "file_name": "google_drive/file1_processed_UPDATED_2026-12-13_R8.csv",
     "sha256": "f19329b2ee7e0002b9fb703f8b21c79796fd1d254c357e483a9e89632418ff40",
@@ -17,7 +17,7 @@
       "status": "approved",
       "approved_for_publication": true,
       "verified_at": "2026-12-12",
-      "publish_at": "2026-12-14T12:00:00Z",
+      "publish_at": "2026-12-14T01:00:00Z",
       "approval": {
         "approved_by": "User via Arena",
         "approved_at": "2026-12-12T00:00:00Z",
@@ -40,7 +40,7 @@
       "status": "approved",
       "approved_for_publication": true,
       "verified_at": "2026-12-12",
-      "publish_at": "2026-12-14T12:12:00Z",
+      "publish_at": "2026-12-14T01:12:00Z",
       "approval": {
         "approved_by": "User via Arena",
         "approved_at": "2026-12-12T00:00:00Z",
@@ -64,7 +64,7 @@
       "status": "approved",
       "approved_for_publication": true,
       "verified_at": "2026-12-12",
-      "publish_at": "2026-12-14T12:24:00Z",
+      "publish_at": "2026-12-14T01:24:00Z",
       "approval": {
         "approved_by": "User via Arena",
         "approved_at": "2026-12-12T00:00:00Z",
@@ -86,7 +86,7 @@
       "status": "approved",
       "approved_for_publication": true,
       "verified_at": "2026-12-12",
-      "publish_at": "2026-12-14T12:36:00Z",
+      "publish_at": "2026-12-14T01:36:00Z",
       "approval": {
         "approved_by": "User via Arena",
         "approved_at": "2026-12-12T00:00:00Z",
@@ -110,7 +110,7 @@
       "status": "approved",
       "approved_for_publication": true,
       "verified_at": "2026-12-12",
-      "publish_at": "2026-12-14T12:48:00Z",
+      "publish_at": "2026-12-14T01:48:00Z",
       "approval": {
         "approved_by": "User via Arena",
         "approved_at": "2026-12-12T00:00:00Z",
@@ -132,7 +132,7 @@
       "status": "approved",
       "approved_for_publication": true,
       "verified_at": "2026-12-12",
-      "publish_at": "2026-12-14T13:00:00Z",
+      "publish_at": "2026-12-14T02:00:00Z",
       "approval": {
         "approved_by": "User via Arena",
         "approved_at": "2026-12-12T00:00:00Z",
@@ -153,7 +153,7 @@
       "status": "approved",
       "approved_for_publication": true,
       "verified_at": "2026-12-12",
-      "publish_at": "2026-12-14T13:12:00Z",
+      "publish_at": "2026-12-14T02:12:00Z",
       "approval": {
         "approved_by": "User via Arena",
         "approved_at": "2026-12-12T00:00:00Z",
@@ -175,7 +175,7 @@
       "status": "approved",
       "approved_for_publication": true,
       "verified_at": "2026-12-12",
-      "publish_at": "2026-12-14T13:24:00Z",
+      "publish_at": "2026-12-14T02:24:00Z",
       "approval": {
         "approved_by": "User via Arena",
         "approved_at": "2026-12-12T00:00:00Z",
@@ -197,7 +197,7 @@
       "status": "approved",
       "approved_for_publication": true,
       "verified_at": "2026-12-12",
-      "publish_at": "2026-12-14T13:36:00Z",
+      "publish_at": "2026-12-14T02:36:00Z",
       "approval": {
         "approved_by": "User via Arena",
         "approved_at": "2026-12-12T00:00:00Z",
@@ -219,7 +219,7 @@
       "status": "approved",
       "approved_for_publication": true,
       "verified_at": "2026-12-12",
-      "publish_at": "2026-12-14T13:48:00Z",
+      "publish_at": "2026-12-14T02:48:00Z",
       "approval": {
         "approved_by": "User via Arena",
         "approved_at": "2026-12-12T00:00:00Z",
@@ -238,7 +238,7 @@
   "schedule_revision": {
     "authorized_by": "User via Arena",
     "authorized_date": "2026-12-14",
-    "reference": "User instruction to publish the ten ready educational posts within two hours rather than wait all day; scheduled every 12 minutes from 12:00Z through 13:48Z. No catch-up."
+    "reference": "User requested that the existing ten-post educational queue begin at 04:00 Aden time (01:00 UTC), continuing every 12 minutes through 05:48 Aden time (02:48 UTC). No catch-up."
   },
   "content_revision": {
     "authorized_by": "User via Arena",
