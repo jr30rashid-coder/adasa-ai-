@@ -1,13 +1,19 @@
-name: Publish ten approved Telegram posts within two hours
+name: Publish approved Telegram posts
 
 on:
   schedule:
-    # Ten queue slots each day: 12:00, 12:12, ..., 13:48 UTC.
+    # Legacy scheduled entries run once at each matching 12-minute UTC slot.
     - cron: '*/12 12-13 * * *'
+  push:
+    # A new auto-publish batch is processed only after its queue change reaches main.
+    branches:
+      - main
+    paths:
+      - publishing/queue/telegram_hourly_queue.json
   workflow_dispatch:
     inputs:
       post_id:
-        description: Approved queue post to select for a one-time run
+        description: Approved legacy scheduled post to select for a one-time run
         required: true
         type: choice
         options:
@@ -30,18 +36,22 @@ on:
 permissions:
   contents: read
 
+# Upload batches use a per-commit group so they do not block the existing
+# 12-minute schedule, and the scheduled/manual path remains serialized.
 concurrency:
-  group: telegram-12-minute-publisher
+  group: telegram-publisher-${{ github.event_name == 'push' && github.sha || 'scheduled' }}
   cancel-in-progress: false
 
 jobs:
   publish:
-    name: Send at most one approved post
+    name: Validate and publish approved Telegram posts
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 210
     steps:
-      - name: Check out repository
+      - name: Check out repository and queue history
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -51,6 +61,21 @@ jobs:
       - name: Validate approved queue
         run: python publishing/scripts/validate_publish_queue.py
 
+      - name: Automatically publish newly uploaded batch within three hours
+        if: github.event_name == 'push'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          UPLOADED_AT: ${{ github.event.repository.pushed_at }}
+        run: >-
+          python publishing/scripts/publish_uploaded_batch.py
+          --live
+          --base-sha "$BASE_SHA"
+          --head-sha "$HEAD_SHA"
+          --uploaded-at "$UPLOADED_AT"
+
       - name: Publish the post scheduled for this UTC 12-minute slot
         if: github.event_name == 'schedule'
         env:
@@ -58,13 +83,13 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: python publishing/scripts/publish_due_post.py --live
 
-      - name: Dry-run manually selected post by default
+      - name: Dry-run manually selected legacy post by default
         if: github.event_name == 'workflow_dispatch' && !inputs.send
         env:
           POST_ID: ${{ inputs.post_id }}
         run: python publishing/scripts/publish_due_post.py --post-id "$POST_ID"
 
-      - name: Publish manually selected approved post
+      - name: Publish manually selected approved legacy post
         if: github.event_name == 'workflow_dispatch' && inputs.send
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

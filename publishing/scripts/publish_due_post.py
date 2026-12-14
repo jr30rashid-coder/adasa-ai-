@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from validate_publish_queue import DEFAULT_QUEUE, SLOT_INTERVAL_MINUTES, parse_utc_datetime, validate_queue
+from validate_publish_queue import AUTO_PUBLISH_MODE, DEFAULT_QUEUE, SLOT_INTERVAL_MINUTES, get_publish_mode, parse_utc_datetime, validate_queue
 
 
 class PublishError(Exception):
@@ -29,14 +29,23 @@ def select_due_post(queue: dict[str, Any], now: datetime) -> dict[str, Any] | No
     utc_now = now.astimezone(timezone.utc)
     slot_minute = (utc_now.minute // SLOT_INTERVAL_MINUTES) * SLOT_INTERVAL_MINUTES
     slot = utc_now.replace(minute=slot_minute, second=0, microsecond=0)
-    matches = [post for post in queue["posts"] if parse_utc_datetime(post["publish_at"]) == slot]
+    matches = [
+        post
+        for post in queue["posts"]
+        if get_publish_mode(post) != AUTO_PUBLISH_MODE
+        and parse_utc_datetime(post.get("publish_at")) == slot
+    ]
     if len(matches) > 1:
         raise ValueError(f"more than one approved post is scheduled for this UTC {SLOT_INTERVAL_MINUTES}-minute slot")
     return matches[0] if matches else None
 
 
 def select_approved_post(queue: dict[str, Any], post_id: str) -> dict[str, Any] | None:
-    matches = [post for post in queue["posts"] if post["post_id"] == post_id]
+    matches = [
+        post
+        for post in queue["posts"]
+        if post["post_id"] == post_id and get_publish_mode(post) != AUTO_PUBLISH_MODE
+    ]
     if len(matches) > 1:
         raise ValueError("post_id matches more than one queue entry")
     return matches[0] if matches else None

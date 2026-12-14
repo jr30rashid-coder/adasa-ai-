@@ -23,6 +23,6 @@ python -m unittest discover -s publishing/tests -v
 
 ## الحماية والأسرار
 
-Workflow النشر مجدول يوميًا كل 12 دقيقة بين 12:00 و13:48 UTC، ويُرسل منشورًا واحدًا فقط عند تطابق موعده مع الخانة الحالية. يمكن تشغيله يدويًا لاختيار منشور معتمد؛ الوضع اليدوي dry-run افتراضيًا ولا يرسل إلا عند تأكيد `send`. لا يوجد catch-up تلقائي للمواعيد الفائتة. أفاد المستخدم بتحديث `TELEGRAM_BOT_TOKEN` و`TELEGRAM_CHANNEL_ID` في GitHub Actions؛ لم تُقرأ قيمهما. لا تضع رمز البوت في Git أو ملفات `.env` أو `pipeline/config.json`؛ هذه المسارات مستثناة في `.gitignore`.
+Workflow النشر يحافظ على الجدولة القديمة كل 12 دقيقة بين 12:00 و13:48 UTC، ويضيف نشرًا تلقائيًا لدفعات جديدة تُرفع إلى الطابور على `main` مع `publish_mode: auto_within_3h` (أو من دون `publish_at`)؛ يوزّعها خلال أقل من ثلاث ساعات بلا تشغيل يدوي. الوضع اليدوي القديم dry-run افتراضيًا. لا يوجد catch-up بعد انتهاء نافذة الدفعة. أفاد المستخدم بتحديث `TELEGRAM_BOT_TOKEN` و`TELEGRAM_CHANNEL_ID` في GitHub Actions؛ لم تُقرأ قيمهما. لا تضع رمز البوت في Git أو ملفات `.env` أو `pipeline/config.json`؛ هذه المسارات مستثناة في `.gitignore`.
 
 راجع [`publishing/README.md`](publishing/README.md) للاطلاع على شروط الطابور والجدولة والمراجعة.
