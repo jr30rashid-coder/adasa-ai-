@@ -18,6 +18,7 @@ SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL_RE = re.compile(r"https?://[^\s<>]+")
 MAX_VERIFICATION_AGE_DAYS = 30
+SLOT_INTERVAL_MINUTES = 12
 TRAILING_URL_PUNCTUATION = ".,!?;:)]}»،؛؟"
 
 
@@ -128,10 +129,16 @@ def validate_queue(document: object) -> list[str]:
         if scheduled_at is None:
             errors.append(f"{prefix}.publish_at must be a UTC ISO timestamp ending in Z.")
         else:
-            if scheduled_at.minute not in {0, 30} or scheduled_at.second != 0 or scheduled_at.microsecond != 0:
-                errors.append(f"{prefix}.publish_at must be on a UTC half-hour boundary (HH:00:00Z or HH:30:00Z).")
+            if scheduled_at.minute % SLOT_INTERVAL_MINUTES != 0 or scheduled_at.second != 0 or scheduled_at.microsecond != 0:
+                errors.append(
+                    f"{prefix}.publish_at must be on a UTC {SLOT_INTERVAL_MINUTES}-minute boundary "
+                    "(minute 00, 12, 24, 36, or 48)."
+                )
             if scheduled_at in seen_slots:
-                errors.append(f"{prefix}.publish_at duplicates an existing UTC half-hour slot: {post.get('publish_at')}.")
+                errors.append(
+                    f"{prefix}.publish_at duplicates an existing UTC {SLOT_INTERVAL_MINUTES}-minute slot: "
+                    f"{post.get('publish_at')}."
+                )
             seen_slots.add(scheduled_at)
             if verification_date is not None:
                 days_old = (scheduled_at.date() - verification_date).days
@@ -218,7 +225,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     posts = document["posts"]
-    print(f"Validated half-hourly Telegram queue ({len(posts)} approved post(s)); no publication was performed.")
+    print(f"Validated 12-minute Telegram queue ({len(posts)} approved post(s)); no publication was performed.")
     return 0
 
 

@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from validate_publish_queue import DEFAULT_QUEUE, parse_utc_datetime, validate_queue
+from validate_publish_queue import DEFAULT_QUEUE, SLOT_INTERVAL_MINUTES, parse_utc_datetime, validate_queue
 
 
 class PublishError(Exception):
@@ -27,11 +27,11 @@ def select_due_post(queue: dict[str, Any], now: datetime) -> dict[str, Any] | No
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
     utc_now = now.astimezone(timezone.utc)
-    slot_minute = 0 if utc_now.minute < 30 else 30
+    slot_minute = (utc_now.minute // SLOT_INTERVAL_MINUTES) * SLOT_INTERVAL_MINUTES
     slot = utc_now.replace(minute=slot_minute, second=0, microsecond=0)
     matches = [post for post in queue["posts"] if parse_utc_datetime(post["publish_at"]) == slot]
     if len(matches) > 1:
-        raise ValueError("more than one approved post is scheduled for this UTC half-hour")
+        raise ValueError(f"more than one approved post is scheduled for this UTC {SLOT_INTERVAL_MINUTES}-minute slot")
     return matches[0] if matches else None
 
 
@@ -100,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--queue", type=Path, default=DEFAULT_QUEUE)
     parser.add_argument(
         "--now",
-        help="UTC timestamp for dry-run selection only (e.g. 2026-12-12T10:30:00Z).",
+        help="UTC timestamp for dry-run selection only (e.g. 2026-12-14T12:12:00Z).",
     )
     parser.add_argument(
         "--post-id",
@@ -143,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.post_id:
             print("ERROR: the requested post_id is not present in the approved queue.", file=sys.stderr)
             return 1
-        print("No approved post is scheduled for this UTC half-hour; no Telegram request was made.")
+        print(f"No approved post is scheduled for this UTC {SLOT_INTERVAL_MINUTES}-minute slot; no Telegram request was made.")
         return 0
 
     if not args.live:
