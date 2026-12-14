@@ -12,6 +12,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from validate_drafts import (  # noqa: E402
     DEFAULT_BUNDLE,
     DEFAULT_BUNDLES,
+    PHOTO_TOOLS_BUNDLE,
     telegram_lengths,
     validate_document,
 )
@@ -53,6 +54,36 @@ class DraftValidationTests(unittest.TestCase):
             with self.subTest(bundle=bundle.name):
                 document = json.loads(bundle.read_text(encoding="utf-8"))
                 self.assertEqual(validate_document(document), [])
+
+    def test_ai_tools_photo_bundle_has_ten_unapproved_photo_drafts(self) -> None:
+        document = json.loads(PHOTO_TOOLS_BUNDLE.read_text(encoding="utf-8"))
+        self.assertEqual(len(document["posts"]), 10)
+        self.assertTrue(all(post["approved_for_publication"] is False for post in document["posts"]))
+        self.assertTrue(all(post["visual_type"] == "illustration" for post in document["posts"]))
+        self.assertTrue(all(post.get("photo_path") and post.get("photo_caption") for post in document["posts"]))
+        self.assertEqual(validate_document(document), [])
+
+    def test_photo_draft_requires_image_caption_and_truthful_visual_label(self) -> None:
+        document = json.loads(PHOTO_TOOLS_BUNDLE.read_text(encoding="utf-8"))
+        post = document["posts"][0]
+        post["photo_caption"] = "شرح بلا رابط أو بيان عن الرسم."
+        errors = validate_document(document)
+        self.assertTrue(any("truthfully label its illustration image" in error for error in errors))
+        self.assertTrue(any("must include its official_url" in error for error in errors))
+
+    def test_photo_draft_rejects_path_traversal_or_hash_mismatch(self) -> None:
+        document = json.loads(PHOTO_TOOLS_BUNDLE.read_text(encoding="utf-8"))
+        document["posts"][0]["photo_path"] = "publishing/assets/../../README.md"
+        document["posts"][1]["photo_sha256"] = "0" * 64
+        errors = validate_document(document)
+        self.assertTrue(any("photo_path is invalid" in error and "relative path" in error for error in errors))
+        self.assertTrue(any("SHA-256 does not match" in error for error in errors))
+
+    def test_photo_caption_limit_is_checked_on_photo_only_bundle(self) -> None:
+        document = json.loads(PHOTO_TOOLS_BUNDLE.read_text(encoding="utf-8"))
+        document["posts"][0]["photo_caption"] = "ا" * 1025
+        errors = validate_document(document)
+        self.assertTrue(any("photo_caption exceeds 1024" in error for error in errors))
 
     def test_message_over_4096_characters_is_rejected(self) -> None:
         document = copy.deepcopy(self.document)

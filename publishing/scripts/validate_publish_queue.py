@@ -11,6 +11,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from telegram_media import MAX_CAPTION_CHARS, TelegramMediaError, resolve_photo_asset
 from validate_drafts import MAX_TEXT_CHARS, is_https_url, telegram_lengths
 
 DEFAULT_QUEUE = Path(__file__).resolve().parents[1] / "queue" / "telegram_hourly_queue.json"
@@ -217,25 +218,84 @@ def validate_queue(document: object) -> list[str]:
                 elif official_urls and not _matches_any_official_site(source_url, official_urls):
                     errors.append(f"{prefix}.source_urls[{source_index}] must use an official site domain listed in official_urls.")
 
+        photo_path = post.get("photo_path")
+        has_photo = photo_path is not None
         text = post.get("text")
-        if not isinstance(text, str) or not text.strip():
-            errors.append(f"{prefix}.text must be a non-empty string.")
-        else:
-            code_points, utf16_units = telegram_lengths(text)
-            if code_points > MAX_TEXT_CHARS or utf16_units > MAX_TEXT_CHARS:
-                errors.append(
-                    f"{prefix}.text exceeds {MAX_TEXT_CHARS} characters "
-                    f"(Unicode code points={code_points}, UTF-16 units={utf16_units})."
-                )
+        delivery_text: str | None = None
+        field_name = "photo_caption" if has_photo else "text"
 
-            if isinstance(official_url, str) and is_https_url(official_url) and official_url not in text:
-                errors.append(f"{prefix}.text must include its official_url.")
-            for raw_url in URL_RE.findall(text):
+        if has_photo:
+            if "text" in post:
+                errors.append(f"{prefix}.text must be omitted for photo posts; use photo_caption instead.")
+            caption = post.get("photo_caption")
+            if not isinstance(caption, str) or not caption.strip():
+                errors.append(f"{prefix}.photo_caption must be a non-empty string when photo_path is set.")
+            else:
+                delivery_text = caption
+                code_points, utf16_units = telegram_lengths(caption)
+                if code_points > MAX_CAPTION_CHARS or utf16_units > MAX_CAPTION_CHARS:
+                    errors.append(
+                        f"{prefix}.photo_caption exceeds {MAX_CAPTION_CHARS} characters "
+                        f"(Unicode code points={code_points}, UTF-16 units={utf16_units})."
+                    )
+
+            photo_sha256 = post.get("photo_sha256")
+            if not isinstance(photo_sha256, str) or not SHA256_RE.fullmatch(photo_sha256):
+                errors.append(f"{prefix}.photo_sha256 must be a lowercase SHA-256 digest for photo posts.")
+            try:
+                resolve_photo_asset(photo_path, photo_sha256)
+            except TelegramMediaError as exc:
+                errors.append(f"{prefix}.photo_path is invalid: {exc}")
+
+            visual_type = post.get("visual_type")
+            valid_visual_type = isinstance(visual_type, str) and visual_type in {
+                "illustration",
+                "diagram",
+                "screenshot",
+                "photo",
+            }
+            if not valid_visual_type:
+                errors.append(f"{prefix}.visual_type must identify the photo as illustration, diagram, screenshot, or photo.")
+            image_description = post.get("image_description")
+            if not isinstance(image_description, str) or not image_description.strip():
+                errors.append(f"{prefix}.image_description must honestly describe the attached photo.")
+            elif isinstance(caption, str):
+                transparency_labels = {
+                    "illustration": ("رسم توضيحي", "رسمة توضيحية"),
+                    "diagram": ("مخطط", "رسم تخطيطي"),
+                    "screenshot": ("لقطة شاشة", "صورة شاشة"),
+                    "photo": ("صورة فوتوغرافية", "صورة حقيقية"),
+                }
+                labels = transparency_labels.get(visual_type, ()) if isinstance(visual_type, str) else ()
+                if labels and not any(label in caption for label in labels):
+                    errors.append(f"{prefix}.photo_caption must truthfully label its {visual_type} image.")
+        else:
+            if not isinstance(text, str) or not text.strip():
+                errors.append(f"{prefix}.text must be a non-empty string.")
+            else:
+                delivery_text = text
+                code_points, utf16_units = telegram_lengths(text)
+                if code_points > MAX_TEXT_CHARS or utf16_units > MAX_TEXT_CHARS:
+                    errors.append(
+                        f"{prefix}.text exceeds {MAX_TEXT_CHARS} characters "
+                        f"(Unicode code points={code_points}, UTF-16 units={utf16_units})."
+                    )
+            if post.get("photo_caption") is not None:
+                errors.append(f"{prefix}.photo_caption cannot be set without photo_path.")
+            if post.get("photo_sha256") is not None:
+                errors.append(f"{prefix}.photo_sha256 cannot be set without photo_path.")
+            if post.get("image_description") is not None or post.get("visual_type") is not None:
+                errors.append(f"{prefix}.image_description and visual_type require photo_path.")
+
+        if isinstance(delivery_text, str):
+            if isinstance(official_url, str) and is_https_url(official_url) and official_url not in delivery_text:
+                errors.append(f"{prefix}.{field_name} must include its official_url.")
+            for raw_url in URL_RE.findall(delivery_text):
                 text_url = raw_url.rstrip(TRAILING_URL_PUNCTUATION)
                 if not is_https_url(text_url):
-                    errors.append(f"{prefix}.text may contain only HTTPS links.")
+                    errors.append(f"{prefix}.{field_name} may contain only HTTPS links.")
                 elif official_urls and not _matches_any_official_site(text_url, official_urls):
-                    errors.append(f"{prefix}.text contains a non-official link: {text_url}.")
+                    errors.append(f"{prefix}.{field_name} contains a non-official link: {text_url}.")
 
     return errors
 
