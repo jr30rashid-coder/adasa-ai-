@@ -58,7 +58,7 @@ def approved_post(post_id: str = "telegram-tool-12", publish_at: str = "2026-12-
 
 
 class PublishQueueValidationTests(unittest.TestCase):
-    def test_approved_r8_queue_uses_revised_educational_posts(self) -> None:
+    def test_approved_r8_queue_fits_a_two_hour_window(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
         posts = document["posts"]
         expected_tool_ids = [12, 14, 55, 62, 144, 155, 186, 317, 323, 328]
@@ -66,20 +66,20 @@ class PublishQueueValidationTests(unittest.TestCase):
         self.assertEqual(
             [post["publish_at"] for post in posts],
             [
-                "2026-12-13T20:00:00Z",
-                "2026-12-13T20:30:00Z",
-                "2026-12-13T21:00:00Z",
-                "2026-12-13T21:30:00Z",
-                "2026-12-13T22:00:00Z",
-                "2026-12-13T22:30:00Z",
-                "2026-12-13T23:00:00Z",
-                "2026-12-13T23:30:00Z",
-                "2026-12-14T00:00:00Z",
-                "2026-12-14T00:30:00Z",
+                "2026-12-14T12:00:00Z",
+                "2026-12-14T12:12:00Z",
+                "2026-12-14T12:24:00Z",
+                "2026-12-14T12:36:00Z",
+                "2026-12-14T12:48:00Z",
+                "2026-12-14T13:00:00Z",
+                "2026-12-14T13:12:00Z",
+                "2026-12-14T13:24:00Z",
+                "2026-12-14T13:36:00Z",
+                "2026-12-14T13:48:00Z",
             ],
         )
         self.assertEqual(document["schedule_revision"]["authorized_by"], "User via Arena")
-        self.assertIn("every 30 minutes", document["schedule_revision"]["reference"])
+        self.assertIn("every 12 minutes", document["schedule_revision"]["reference"])
         self.assertEqual(document["content_revision"]["authorized_by"], "User via Arena")
         self.assertIn("replace the ten existing queue texts", document["content_revision"]["reference"])
         self.assertIn("removed", document["content_revision"]["reference"])
@@ -150,7 +150,7 @@ class PublishQueueValidationTests(unittest.TestCase):
         errors = validate_queue(document)
         self.assertTrue(any("more than 30 days" in error for error in errors))
 
-    def test_only_one_post_may_use_a_utc_half_hour_slot(self) -> None:
+    def test_only_one_post_may_use_a_utc_12_minute_slot(self) -> None:
         document = copy.deepcopy(BASE_QUEUE)
         first = approved_post("telegram-tool-12")
         second = approved_post("telegram-tool-14")
@@ -158,18 +158,18 @@ class PublishQueueValidationTests(unittest.TestCase):
         second["tool_name"] = "Chatbase"
         document["posts"] = [first, second]
         errors = validate_queue(document)
-        self.assertTrue(any("duplicates an existing UTC half-hour slot" in error for error in errors))
+        self.assertTrue(any("duplicates an existing UTC 12-minute slot" in error for error in errors))
 
-    def test_publish_time_must_be_on_a_utc_half_hour_boundary(self) -> None:
+    def test_publish_time_must_be_on_a_utc_12_minute_boundary(self) -> None:
         document = copy.deepcopy(BASE_QUEUE)
         post = approved_post(publish_at="2026-12-12T10:15:00Z")
         post["approval"]["approved_at"] = "2026-12-12T09:00:00Z"
         document["posts"] = [post]
         errors = validate_queue(document)
-        self.assertTrue(any("UTC half-hour boundary" in error for error in errors))
+        self.assertTrue(any("12-minute boundary" in error for error in errors))
 
         valid_document = copy.deepcopy(BASE_QUEUE)
-        valid_document["posts"] = [approved_post(publish_at="2026-12-12T10:30:00Z")]
+        valid_document["posts"] = [approved_post(publish_at="2026-12-12T10:12:00Z")]
         self.assertEqual(validate_queue(valid_document), [])
 
 
@@ -178,15 +178,15 @@ class DuePostSelectionTests(unittest.TestCase):
         self.queue = copy.deepcopy(BASE_QUEUE)
         self.queue["posts"] = [approved_post()]
 
-    def test_selects_only_the_matching_utc_half_hour_slot(self) -> None:
-        before_boundary = datetime(2026, 12, 12, 10, 29, 59, tzinfo=timezone.utc)
+    def test_selects_only_the_matching_utc_12_minute_slot(self) -> None:
+        before_boundary = datetime(2026, 12, 12, 10, 11, 59, tzinfo=timezone.utc)
         self.assertEqual(select_due_post(self.queue, before_boundary)["post_id"], "telegram-tool-12")
-        at_next_slot = datetime(2026, 12, 12, 10, 30, tzinfo=timezone.utc)
+        at_next_slot = datetime(2026, 12, 12, 10, 12, tzinfo=timezone.utc)
         self.assertIsNone(select_due_post(self.queue, at_next_slot))
 
-    def test_selects_a_post_scheduled_at_minute_30(self) -> None:
-        self.queue["posts"] = [approved_post(publish_at="2026-12-12T10:30:00Z")]
-        now = datetime(2026, 12, 12, 10, 45, tzinfo=timezone.utc)
+    def test_selects_a_post_scheduled_at_a_12_minute_slot(self) -> None:
+        self.queue["posts"] = [approved_post(publish_at="2026-12-12T10:12:00Z")]
+        now = datetime(2026, 12, 12, 10, 23, 59, tzinfo=timezone.utc)
         self.assertEqual(select_due_post(self.queue, now)["post_id"], "telegram-tool-12")
 
     def test_does_not_catch_up_a_missed_slot(self) -> None:
@@ -201,7 +201,7 @@ class DuePostSelectionTests(unittest.TestCase):
             with mock.patch("publish_due_post.send_telegram", side_effect=AssertionError("must not send")) as send:
                 with redirect_stdout(output):
                     result = main(
-                        ["--queue", str(queue_path), "--now", "2026-12-12T10:15:00Z"]
+                        ["--queue", str(queue_path), "--now", "2026-12-12T10:05:00Z"]
                     )
             self.assertEqual(result, 0)
             send.assert_not_called()
