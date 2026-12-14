@@ -1,0 +1,251 @@
+from __future__ import annotations
+
+import copy
+import io
+import json
+import sys
+import unittest
+from contextlib import redirect_stdout
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPT_DIR))
+
+from publish_uploaded_batch import (  # noqa: E402
+    PublishError,
+    dispatch_batch,
+    main,
+    _validate_auto_post_freshness,
+    newly_added_auto_posts,
+    plan_send_times,
+)
+from publish_due_post import select_due_post  # noqa: E402
+from validate_publish_queue import validate_queue  # noqa: E402
+
+
+BASE_QUEUE = {
+    "schema_version": 1,
+    "campaign": "Test queue",
+    "platform": "telegram",
+    "timezone": "UTC",
+    "source_snapshot": {
+        "file_name": "test-sources.md",
+        "sha256": "a" * 64,
+        "audit_date": "2026-12-12",
+    },
+    "posts": [],
+}
+
+
+def approved_post(post_id: str, tool_id: int = 1) -> dict[str, object]:
+    return {
+        "post_id": post_id,
+        "tool_id": tool_id,
+        "tool_name": "Example tool",
+        "status": "approved",
+        "approved_for_publication": True,
+        "verified_at": "2026-12-12",
+        "publish_mode": "auto_within_3h",
+        "approval": {
+            "approved_by": "owner",
+            "approved_at": "2026-12-12T09:00:00Z",
+            "approval_ref": "upload-batch-authorization",
+        },
+        "research_ref": "publishing/research/test.md",
+        "official_url": "https://example.com/",
+        "source_urls": ["https://example.com/docs"],
+        "text": "مقارنة توضيحية. المصدر الرسمي: https://example.com/",
+    }
+
+
+class UploadBatchSelectionTests(unittest.TestCase):
+    def test_only_new_auto_mode_ids_are_selected(self) -> None:
+        previous = {"posts": [{"post_id": "existing"}]}
+        current = {
+            "posts": [
+                {"post_id": "existing", "publish_mode": "auto_within_3h"},
+                {"post_id": "new-scheduled", "publish_mode": "scheduled"},
+                {"post_id": "new-auto", "publish_mode": "auto_within_3h"},
+            ]
+        }
+        self.assertEqual(
+            [post["post_id"] for post in newly_added_auto_posts(previous, current)],
+            ["new-auto"],
+        )
+
+    def test_auto_entry_is_valid_without_manual_publish_at(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_post("auto-1")
+        document["posts"] = [post]
+        self.assertEqual(validate_queue(document), [])
+
+    def test_auto_entry_cannot_also_have_a_publish_at_time(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_post("auto-1")
+        post["publish_at"] = "2026-12-12T10:00:00Z"
+        document["posts"] = [post]
+        errors = validate_queue(document)
+        self.assertTrue(any("publish_at must be omitted" in error for error in errors))
+
+    def test_new_untimed_entry_defaults_to_auto_mode(self) -> None:
+        previous = {"posts": []}
+        post = approved_post("auto-implicit")
+        post.pop("publish_mode")
+        current = copy.deepcopy(BASE_QUEUE)
+        current["posts"] = [post]
+        self.assertEqual(validate_queue(current), [])
+        self.assertEqual(newly_added_auto_posts(previous, current), [post])
+
+    def test_multiple_official_domains_are_supported_for_comparisons(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_post("comparison-1")
+        post["official_urls"] = ["https://example.com/", "https://second.example.org/"]
+        post["source_urls"] = ["https://example.com/docs", "https://second.example.org/pricing"]
+        post["text"] += " المنافس: https://second.example.org/"
+        document["posts"] = [post]
+        self.assertEqual(validate_queue(document), [])
+
+    def test_unlisted_domain_is_still_rejected_for_comparison(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_post("comparison-1")
+        post["official_urls"] = ["https://example.com/", "https://second.example.org/"]
+        post["text"] += " رابط غير معتمد: https://outside.example.net/"
+        document["posts"] = [post]
+        errors = validate_queue(document)
+        self.assertTrue(any("non-official link" in error for error in errors))
+
+    def test_legacy_slot_selector_ignores_auto_entries(self) -> None:
+        queue = copy.deepcopy(BASE_QUEUE)
+        post = approved_post("auto-1")
+        queue["posts"] = [post]
+        now = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
+        self.assertIsNone(select_due_post(queue, now))
+
+    def test_auto_batch_rejects_stale_research(self) -> None:
+        post = approved_post("auto-1")
+        post["verified_at"] = "2026-11-11"
+        uploaded_at = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
+        with self.assertRaisesRegex(PublishError, "more than 30 days old"):
+            _validate_auto_post_freshness([post], uploaded_at)
+
+    def test_auto_batch_rejects_approval_after_upload(self) -> None:
+        post = approved_post("auto-1")
+        post["approval"]["approved_at"] = "2026-12-12T10:01:00Z"
+        uploaded_at = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
+        with self.assertRaisesRegex(PublishError, "at or before upload"):
+            _validate_auto_post_freshness([post], uploaded_at)
+
+
+class UploadBatchTimingTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.uploaded_at = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
+
+    def test_batch_is_spread_evenly_before_three_hour_deadline(self) -> None:
+        posts = [approved_post(f"auto-{index}", index) for index in range(5)]
+        now = self.uploaded_at
+        plan = plan_send_times(posts, self.uploaded_at, now)
+        self.assertEqual(len(plan), 5)
+        self.assertEqual(plan[0][1], self.uploaded_at)
+        self.assertEqual(plan[-1][1], self.uploaded_at + timedelta(minutes=48))
+        self.assertLess(plan[-1][1], self.uploaded_at + timedelta(hours=3))
+
+    def test_late_workflow_replans_only_inside_remaining_window(self) -> None:
+        posts = [approved_post("auto-1"), approved_post("auto-2", 2)]
+        now = self.uploaded_at + timedelta(hours=2)
+        plan = plan_send_times(posts, self.uploaded_at, now)
+        self.assertEqual(plan[0][1], now)
+        self.assertEqual(plan[1][1], self.uploaded_at + timedelta(hours=2, minutes=12))
+
+    def test_expired_batch_is_not_caught_up(self) -> None:
+        posts = [approved_post("auto-1")]
+        now = self.uploaded_at + timedelta(hours=3)
+        with self.assertRaisesRegex(PublishError, "window has expired"):
+            plan_send_times(posts, self.uploaded_at, now)
+
+    def test_live_dispatch_sleeps_between_posts_and_sends_in_order(self) -> None:
+        posts = [approved_post("auto-1"), approved_post("auto-2", 2)]
+        clock = {"now": self.uploaded_at}
+        sleeps: list[float] = []
+        sent: list[tuple[str, datetime]] = []
+
+        def now_fn() -> datetime:
+            return clock["now"]
+
+        def sleep_fn(seconds: float) -> None:
+            sleeps.append(seconds)
+            clock["now"] += timedelta(seconds=seconds)
+
+        def send_fn(text: str, token: str, channel: str) -> int:
+            sent.append((text, clock["now"]))
+            self.assertEqual(token, "TEST_TOKEN")
+            self.assertEqual(channel, "@test")
+            return len(sent)
+
+        with redirect_stdout(io.StringIO()):
+            result = dispatch_batch(
+                posts,
+                self.uploaded_at,
+                "TEST_TOKEN",
+                "@test",
+                now_fn=now_fn,
+                sleep_fn=sleep_fn,
+                send_fn=send_fn,
+            )
+        self.assertEqual(result, [1, 2])
+        self.assertEqual(len(sent), 2)
+        self.assertEqual(sent[0][0], posts[0]["text"])
+        self.assertEqual(sent[1][0], posts[1]["text"])
+        self.assertEqual(sent[1][1], self.uploaded_at + timedelta(minutes=12))
+        self.assertEqual(sleeps, [720.0])
+
+    def test_dry_run_never_sends_to_telegram(self) -> None:
+        current = copy.deepcopy(BASE_QUEUE)
+        current["posts"] = [approved_post("auto-1")]
+        previous = copy.deepcopy(BASE_QUEUE)
+        output = io.StringIO()
+        args = [
+            "--base-sha",
+            "a" * 40,
+            "--head-sha",
+            "b" * 40,
+            "--now",
+            "2026-12-12T10:00:00Z",
+        ]
+        with (
+            mock.patch("publish_uploaded_batch._load_current_queue", return_value=current),
+            mock.patch("publish_uploaded_batch.read_queue_at_revision", return_value=previous),
+            mock.patch("publish_uploaded_batch.get_revision_time", return_value=self.uploaded_at),
+            mock.patch("publish_uploaded_batch.send_telegram", side_effect=AssertionError("must not send")) as send,
+            redirect_stdout(output),
+        ):
+            result = main(args)
+        self.assertEqual(result, 0)
+        send.assert_not_called()
+        self.assertIn("DRY RUN", output.getvalue())
+        self.assertIn("no Telegram request was made", output.getvalue())
+        self.assertIn("auto-1", output.getvalue())
+
+    def test_live_mode_rejects_a_test_time_override(self) -> None:
+        error = io.StringIO()
+        with redirect_stdout(io.StringIO()), mock.patch("publish_uploaded_batch.send_telegram") as send:
+            with mock.patch("sys.stderr", error):
+                result = main(
+                    [
+                        "--base-sha",
+                        "a" * 40,
+                        "--head-sha",
+                        "b" * 40,
+                        "--live",
+                        "--now",
+                        "2026-12-12T10:00:00Z",
+                    ]
+                )
+        self.assertEqual(result, 2)
+        send.assert_not_called()
+        self.assertIn("only allowed in dry-run", error.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the scheduled Telegram queue without sending anything."""
+"""Validate Telegram scheduled and upload-batch queue entries without sending anything."""
 
 from __future__ import annotations
 
@@ -19,7 +19,16 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL_RE = re.compile(r"https?://[^\s<>]+")
 MAX_VERIFICATION_AGE_DAYS = 30
 SLOT_INTERVAL_MINUTES = 12
+AUTO_PUBLISH_MODE = "auto_within_3h"
 TRAILING_URL_PUNCTUATION = ".,!?;:)]}»،؛؟"
+
+
+def get_publish_mode(post: dict[str, object]) -> str:
+    """Keep legacy timestamped items scheduled; untimed new items default to auto-batch mode."""
+    explicit_mode = post.get("publish_mode")
+    if explicit_mode is not None:
+        return explicit_mode if isinstance(explicit_mode, str) else ""
+    return "scheduled" if post.get("publish_at") is not None else AUTO_PUBLISH_MODE
 
 
 def parse_utc_datetime(value: object) -> datetime | None:
@@ -57,6 +66,10 @@ def _same_official_site(candidate_url: str, official_url: str) -> bool:
     if not candidate_host or not official_host:
         return False
     return candidate_host == official_host or candidate_host.endswith("." + official_host)
+
+
+def _matches_any_official_site(candidate_url: str, official_urls: list[str]) -> bool:
+    return any(_same_official_site(candidate_url, official_url) for official_url in official_urls)
 
 
 def validate_queue(document: object) -> list[str]:
@@ -125,29 +138,38 @@ def validate_queue(document: object) -> list[str]:
         if verification_date is None:
             errors.append(f"{prefix}.verified_at must use YYYY-MM-DD.")
 
-        scheduled_at = parse_utc_datetime(post.get("publish_at"))
-        if scheduled_at is None:
-            errors.append(f"{prefix}.publish_at must be a UTC ISO timestamp ending in Z.")
+        publish_mode = get_publish_mode(post)
+        if publish_mode not in {"scheduled", AUTO_PUBLISH_MODE}:
+            errors.append(f"{prefix}.publish_mode must be 'scheduled' or '{AUTO_PUBLISH_MODE}'.")
+
+        scheduled_at: datetime | None = None
+        if publish_mode == AUTO_PUBLISH_MODE:
+            if post.get("publish_at") is not None:
+                errors.append(f"{prefix}.publish_at must be omitted for {AUTO_PUBLISH_MODE} posts.")
         else:
-            if scheduled_at.minute % SLOT_INTERVAL_MINUTES != 0 or scheduled_at.second != 0 or scheduled_at.microsecond != 0:
-                errors.append(
-                    f"{prefix}.publish_at must be on a UTC {SLOT_INTERVAL_MINUTES}-minute boundary "
-                    "(minute 00, 12, 24, 36, or 48)."
-                )
-            if scheduled_at in seen_slots:
-                errors.append(
-                    f"{prefix}.publish_at duplicates an existing UTC {SLOT_INTERVAL_MINUTES}-minute slot: "
-                    f"{post.get('publish_at')}."
-                )
-            seen_slots.add(scheduled_at)
-            if verification_date is not None:
-                days_old = (scheduled_at.date() - verification_date).days
-                if days_old < 0:
-                    errors.append(f"{prefix}.verified_at cannot be later than publish_at.")
-                elif days_old > MAX_VERIFICATION_AGE_DAYS:
+            scheduled_at = parse_utc_datetime(post.get("publish_at"))
+            if scheduled_at is None:
+                errors.append(f"{prefix}.publish_at must be a UTC ISO timestamp ending in Z.")
+            else:
+                if scheduled_at.minute % SLOT_INTERVAL_MINUTES != 0 or scheduled_at.second != 0 or scheduled_at.microsecond != 0:
                     errors.append(
-                        f"{prefix}.verified_at is more than {MAX_VERIFICATION_AGE_DAYS} days before publish_at; re-verify first."
+                        f"{prefix}.publish_at must be on a UTC {SLOT_INTERVAL_MINUTES}-minute boundary "
+                        "(minute 00, 12, 24, 36, or 48)."
                     )
+                if scheduled_at in seen_slots:
+                    errors.append(
+                        f"{prefix}.publish_at duplicates an existing UTC {SLOT_INTERVAL_MINUTES}-minute slot: "
+                        f"{post.get('publish_at')}."
+                    )
+                seen_slots.add(scheduled_at)
+                if verification_date is not None:
+                    days_old = (scheduled_at.date() - verification_date).days
+                    if days_old < 0:
+                        errors.append(f"{prefix}.verified_at cannot be later than publish_at.")
+                    elif days_old > MAX_VERIFICATION_AGE_DAYS:
+                        errors.append(
+                            f"{prefix}.verified_at is more than {MAX_VERIFICATION_AGE_DAYS} days before publish_at; re-verify first."
+                        )
 
         approval = post.get("approval")
         if not isinstance(approval, dict):
@@ -170,6 +192,21 @@ def validate_queue(document: object) -> list[str]:
         if not is_https_url(official_url):
             errors.append(f"{prefix}.official_url must be a valid HTTPS URL.")
 
+        official_urls_value = post.get("official_urls", [official_url])
+        official_urls: list[str] = []
+        if not isinstance(official_urls_value, list) or not official_urls_value:
+            errors.append(f"{prefix}.official_urls must be a non-empty array of official HTTPS URLs when provided.")
+        else:
+            for official_index, candidate in enumerate(official_urls_value, start=1):
+                if not is_https_url(candidate):
+                    errors.append(f"{prefix}.official_urls[{official_index}] must be a valid HTTPS URL.")
+                else:
+                    official_urls.append(candidate)
+            if isinstance(official_url, str) and is_https_url(official_url) and not any(
+                _same_official_site(official_url, candidate) for candidate in official_urls
+            ):
+                errors.append(f"{prefix}.official_urls must include the official_url domain.")
+
         source_urls = post.get("source_urls")
         if not isinstance(source_urls, list) or not source_urls:
             errors.append(f"{prefix}.source_urls must be a non-empty array of official HTTPS sources.")
@@ -177,10 +214,8 @@ def validate_queue(document: object) -> list[str]:
             for source_index, source_url in enumerate(source_urls, start=1):
                 if not is_https_url(source_url):
                     errors.append(f"{prefix}.source_urls[{source_index}] must be a valid HTTPS URL.")
-                elif isinstance(official_url, str) and is_https_url(official_url) and not _same_official_site(
-                    source_url, official_url
-                ):
-                    errors.append(f"{prefix}.source_urls[{source_index}] must use the tool's official site domain.")
+                elif official_urls and not _matches_any_official_site(source_url, official_urls):
+                    errors.append(f"{prefix}.source_urls[{source_index}] must use an official site domain listed in official_urls.")
 
         text = post.get("text")
         if not isinstance(text, str) or not text.strip():
@@ -199,9 +234,7 @@ def validate_queue(document: object) -> list[str]:
                 text_url = raw_url.rstrip(TRAILING_URL_PUNCTUATION)
                 if not is_https_url(text_url):
                     errors.append(f"{prefix}.text may contain only HTTPS links.")
-                elif isinstance(official_url, str) and is_https_url(official_url) and not _same_official_site(
-                    text_url, official_url
-                ):
+                elif official_urls and not _matches_any_official_site(text_url, official_urls):
                     errors.append(f"{prefix}.text contains a non-official link: {text_url}.")
 
     return errors
@@ -225,7 +258,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     posts = document["posts"]
-    print(f"Validated 12-minute Telegram queue ({len(posts)} approved post(s)); no publication was performed.")
+    print(f"Validated Telegram queue ({len(posts)} approved post(s)); no publication was performed.")
     return 0
 
 
