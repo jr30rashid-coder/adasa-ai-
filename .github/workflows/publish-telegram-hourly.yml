@@ -69,18 +69,17 @@ jobs:
 
       - name: Automatically publish newly uploaded batch within three hours
         if: github.event_name == 'push'
+        # The script derives upload time from HEAD_SHA's commit timestamp; do not pass repository.pushed_at.
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
-          UPLOADED_AT: ${{ github.event.repository.pushed_at }}
         run: >-
           python publishing/scripts/publish_uploaded_batch.py
           --live
           --base-sha "$BASE_SHA"
           --head-sha "$HEAD_SHA"
-          --uploaded-at "$UPLOADED_AT"
 
       - name: Publish the post scheduled for this UTC 12-minute slot
         if: github.event_name == 'schedule'

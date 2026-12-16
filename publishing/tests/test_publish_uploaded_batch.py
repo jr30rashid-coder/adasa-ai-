@@ -16,6 +16,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from publish_uploaded_batch import (  # noqa: E402
     PublishError,
     dispatch_batch,
+    get_revision_time,
     main,
     _validate_auto_post_freshness,
     newly_added_auto_posts,
@@ -62,6 +63,20 @@ def approved_post(post_id: str, tool_id: int = 1) -> dict[str, object]:
 
 
 class UploadBatchSelectionTests(unittest.TestCase):
+    def test_commit_timestamp_is_parsed_as_the_upload_time_fallback(self) -> None:
+        with mock.patch("publish_uploaded_batch._run_git", return_value="2026-12-16T15:30:00+00:00"):
+            self.assertEqual(
+                get_revision_time("a" * 40),
+                datetime(2026, 12, 16, 15, 30, tzinfo=timezone.utc),
+            )
+
+    def test_publish_workflow_avoids_non_iso_repository_pushed_at(self) -> None:
+        workflow_path = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "publish-telegram-hourly.yml"
+        workflow = workflow_path.read_text(encoding="utf-8")
+        self.assertIn('HEAD_SHA: ${{ github.sha }}', workflow)
+        self.assertNotIn('github.event.repository.pushed_at', workflow)
+        self.assertNotIn('--uploaded-at', workflow)
+
     def test_only_new_auto_mode_ids_are_selected(self) -> None:
         previous = {"posts": [{"post_id": "existing"}]}
         current = {
