@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "campaign": "Adasa AI — Telegram coding-tool photo batch (2026-12-16)",
+  "campaign": "Adasa AI — Telegram coding-tool photo batch (recovery 2026-12-16)",
   "platform": "telegram",
   "timezone": "UTC",
   "schedule": "Daily publication cap: 10 posts per UTC date. Send approved new IDs on queue upload, in queue order, at intervals up to 12 minutes and within three hours. Posts held by the daily cap are eligible only on their assigned batch_date; no late catch-up and no automatic retry of previously known IDs.",
@@ -11,7 +11,7 @@
   },
   "posts": [
     {
-      "post_id": "telegram-tool-199",
+      "post_id": "telegram-tool-199-retry-2026-12-16",
       "tool_id": 199,
       "tool_name": "Tabnine",
       "status": "approved",
@@ -44,10 +44,12 @@
         "approved_by": "User via Arena",
         "approved_at": "2026-12-16T14:57:06Z",
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
-      }
+      },
+      "retry_of": "telegram-tool-199",
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
     },
     {
-      "post_id": "telegram-tool-709",
+      "post_id": "telegram-tool-709-retry-2026-12-16",
       "tool_id": 709,
       "tool_name": "Grok Build (formerly Cursor)",
       "status": "approved",
@@ -74,10 +76,12 @@
         "approved_by": "User via Arena",
         "approved_at": "2026-12-16T14:57:06Z",
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
-      }
+      },
+      "retry_of": "telegram-tool-709",
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
     },
     {
-      "post_id": "telegram-tool-1263",
+      "post_id": "telegram-tool-1263-retry-2026-12-16",
       "tool_id": 1263,
       "tool_name": "Warp",
       "status": "approved",
@@ -104,10 +108,12 @@
         "approved_by": "User via Arena",
         "approved_at": "2026-12-16T14:57:06Z",
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
-      }
+      },
+      "retry_of": "telegram-tool-1263",
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
     },
     {
-      "post_id": "telegram-tool-1567",
+      "post_id": "telegram-tool-1567-retry-2026-12-16",
       "tool_id": 1567,
       "tool_name": "CodeGeeX",
       "status": "approved",
@@ -135,10 +141,12 @@
         "approved_by": "User via Arena",
         "approved_at": "2026-12-16T14:57:06Z",
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
-      }
+      },
+      "retry_of": "telegram-tool-1567",
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
     },
     {
-      "post_id": "telegram-tool-2390",
+      "post_id": "telegram-tool-2390-retry-2026-12-16",
       "tool_id": 2390,
       "tool_name": "Amazon Q Developer",
       "status": "approved",
@@ -168,10 +176,12 @@
         "approved_by": "User via Arena",
         "approved_at": "2026-12-16T14:57:06Z",
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
-      }
+      },
+      "retry_of": "telegram-tool-2390",
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
     },
     {
-      "post_id": "telegram-tool-1880",
+      "post_id": "telegram-tool-1880-retry-2026-12-16",
       "tool_id": 1880,
       "tool_name": "Replit",
       "status": "approved",
@@ -201,10 +211,12 @@
         "approved_by": "User via Arena",
         "approved_at": "2026-12-16T14:57:06Z",
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
-      }
+      },
+      "retry_of": "telegram-tool-1880",
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
     },
     {
-      "post_id": "telegram-tool-1583",
+      "post_id": "telegram-tool-1583-retry-2026-12-16",
       "tool_id": 1583,
       "tool_name": "Factory",
       "status": "approved",
@@ -232,10 +244,12 @@
         "approved_by": "User via Arena",
         "approved_at": "2026-12-16T14:57:06Z",
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
-      }
+      },
+      "retry_of": "telegram-tool-1583",
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
     },
     {
-      "post_id": "telegram-tool-1723",
+      "post_id": "telegram-tool-1723-retry-2026-12-16",
       "tool_id": 1723,
       "tool_name": "TRAE",
       "status": "approved",
@@ -266,10 +280,12 @@
         "approved_by": "User via Arena",
         "approved_at": "2026-12-16T14:57:06Z",
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
-      }
+      },
+      "retry_of": "telegram-tool-1723",
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
     },
     {
-      "post_id": "telegram-tool-1502",
+      "post_id": "telegram-tool-1502-retry-2026-12-16",
       "tool_id": 1502,
       "tool_name": "Augment Code / Cosmos",
       "status": "approved",
@@ -298,10 +314,12 @@
         "approved_by": "User via Arena",
         "approved_at": "2026-12-16T14:57:06Z",
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
-      }
+      },
+      "retry_of": "telegram-tool-1502",
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
     },
     {
-      "post_id": "telegram-tool-2180",
+      "post_id": "telegram-tool-2180-retry-2026-12-16",
       "tool_id": 2180,
       "tool_name": "Qoder",
       "status": "approved",
@@ -332,7 +350,9 @@
         "approved_by": "User via Arena",
         "approved_at": "2026-12-16T14:57:06Z",
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
-      }
+      },
+      "retry_of": "telegram-tool-2180",
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
     }
   ],
   "record_id_scope_note": "Descript tool_id 9108 in the photo batch is local-only and is not a database Tool_ID; database_tool_id is null and no catalog update is authorized or performed.",
@@ -364,7 +384,7 @@
       ]
     }
   },
-  "queue_scope_note": "The active queue contains the ten explicitly user-approved programming-tool photo posts for batch_date 2026-12-16, in the reviewed order. Earlier R8 entries and the cancelled photo batch remain excluded; prior daily history and cancellation records are preserved. No Telegram messages were deleted. The auto-publisher processes these new IDs only when the queue change reaches main. Check GitHub Actions and the Telegram channel before any retry if a delivery result is ambiguous.",
+  "queue_scope_note": "The active queue contains ten user-approved coding-tool photo posts under fresh recovery IDs for UTC batch_date 2026-12-16. The prior workflow run failed while parsing the upload timestamp, before dispatching a Telegram request; the user confirmed none reached the channel. Earlier R8 posts and the cancelled photo batch remain excluded, and the old daily history and cancellation records are preserved. No Telegram messages were deleted. The corrected publisher derives upload time from the pushed commit timestamp. Check Actions and the Telegram channel before any manual rerun if a result is ever ambiguous.",
   "cancelled_batches": [
     {
       "batch_id": "telegram-photo-tools-2026-12-14",
@@ -405,14 +425,47 @@
   "content_revision": {
     "authorized_by": "User via Arena",
     "authorized_date": "2026-12-16",
-    "reference": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue. The source draft bundle remains draft; these separately approved copies are recorded in posts[].approval."
+    "reference": "Explicit user approval for the ten current programming-tool posts is recorded in posts[].approval. The previous auto-publish run failed before sending because the supplied upload timestamp was not ISO-8601; the user confirmed no post reached Telegram and shared the failure. These recovery copies use fresh delivery IDs; the source draft bundle remains draft."
   },
   "additional_source_snapshots": [
     {
-      "campaign": "Adasa AI — Telegram coding-tool photo batch (2026-12-16)",
+      "campaign": "Adasa AI — Telegram coding-tool photo batch (recovery 2026-12-16)",
       "file_name": "publishing/research/ai-coding-tools-current-2026-12-12.md",
-      "sha256": "4b424ab5720b8ee9b2679571298495b8d86d4a0eeb64c4197b783188ed7983d7",
+      "sha256": "f2a3fd0be974198f7309d02153504450e009720fb57dfeba93896a1b19a46b85",
       "audit_date": "2026-12-12"
     }
-  ]
+  ],
+  "delivery_retry": {
+    "authorized_by": "User via Arena",
+    "authorized_at": "2026-12-16T15:31:11Z",
+    "prior_workflow_run_id": 49826561956,
+    "prior_run_attempt": 3,
+    "prior_failure": "The queue upload time must be an ISO timestamp with a timezone.",
+    "confirmed_no_delivery_by_user": true,
+    "superseded_post_ids": [
+      "telegram-tool-199",
+      "telegram-tool-709",
+      "telegram-tool-1263",
+      "telegram-tool-1567",
+      "telegram-tool-2390",
+      "telegram-tool-1880",
+      "telegram-tool-1583",
+      "telegram-tool-1723",
+      "telegram-tool-1502",
+      "telegram-tool-2180"
+    ],
+    "requeued_post_ids": [
+      "telegram-tool-199-retry-2026-12-16",
+      "telegram-tool-709-retry-2026-12-16",
+      "telegram-tool-1263-retry-2026-12-16",
+      "telegram-tool-1567-retry-2026-12-16",
+      "telegram-tool-2390-retry-2026-12-16",
+      "telegram-tool-1880-retry-2026-12-16",
+      "telegram-tool-1583-retry-2026-12-16",
+      "telegram-tool-1723-retry-2026-12-16",
+      "telegram-tool-1502-retry-2026-12-16",
+      "telegram-tool-2180-retry-2026-12-16"
+    ],
+    "reason": "The failure occurred during timestamp parsing, before the Telegram dispatch function; use new IDs so the corrected main-branch push selects this batch as a new upload."
+  }
 }

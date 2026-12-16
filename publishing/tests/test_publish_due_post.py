@@ -79,14 +79,21 @@ class PublishQueueValidationTests(unittest.TestCase):
     def test_cancelled_photo_batch_stays_excluded_from_active_coding_tool_queue(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
         active_posts = document["posts"]
+        tool_ids = [199, 709, 1263, 1567, 2390, 1880, 1583, 1723, 1502, 2180]
+        self.assertEqual([post["tool_id"] for post in active_posts], tool_ids)
         self.assertEqual(
-            [post["tool_id"] for post in active_posts],
-            [199, 709, 1263, 1567, 2390, 1880, 1583, 1723, 1502, 2180],
+            [post["post_id"] for post in active_posts],
+            [f"telegram-tool-{tool_id}-retry-2026-12-16" for tool_id in tool_ids],
+        )
+        self.assertEqual(
+            [post["retry_of"] for post in active_posts],
+            [f"telegram-tool-{tool_id}" for tool_id in tool_ids],
         )
         self.assertTrue(
             all(post["status"] == "approved" and post["approved_for_publication"] is True for post in active_posts)
         )
         self.assertTrue(all(post["batch_date"] == "2026-12-16" for post in active_posts))
+        self.assertTrue(document["delivery_retry"]["confirmed_no_delivery_by_user"])
         self.assertEqual(document["daily_post_limit"], 10)
         self.assertEqual(document["daily_published_history"]["2026-12-14"]["count"], 10)
         cancellation = next(
