@@ -9,370 +9,7 @@
     "sha256": "c1a3d509fb92848567d5b5189285e09134d0a8f5f551dc9cddfaef0f63c81c1b",
     "audit_date": "2026-12-12"
   },
-  "posts": [
-    {
-      "post_id": "telegram-photo-claude-code-2026-12-14",
-      "tool_id": 2615,
-      "tool_name": "Claude Code",
-      "status": "approved",
-      "approved_for_publication": true,
-      "verified_at": "2026-12-12",
-      "official_url": "https://code.claude.com/docs/en/permissions",
-      "official_urls": [
-        "https://code.claude.com/"
-      ],
-      "source_urls": [
-        "https://code.claude.com/docs/en/permissions",
-        "https://code.claude.com/docs/en/permission-modes"
-      ],
-      "research_ref": "publishing/research/claude-code-tool-2615-2026-12-12.md",
-      "photo_path": "publishing/assets/telegram_tools_2026-12-14/claude-code.png",
-      "photo_sha256": "55c71f4393423f31707754503ca4d052fbbd72afdcc06f54946350461c57fd54",
-      "photo_caption": "🛡️ متى يطلب Claude Code موافقة قبل تنفيذ إجراء؟\n\nهذه رسمة توضيحية وليست لقطة من المنتج. تضبط قواعد الصلاحيات ما يُسمح به، وما يتطلب سؤالًا، وما يُمنع؛ كما يتغير السلوك بحسب وضع الصلاحيات. في وضع Auto يراجع مصنّف الأفعال بدل سؤال المستخدم يدويًا عند كل خطوة، لذلك لا تعني الأتمتة تنفيذًا بلا قيود. حدّد النطاق وراجع الأوامر ذات الأثر قبل اعتمادها.\n\nالمصدر الرسمي: https://code.claude.com/docs/en/permissions\n#أدوات_المطورين #البرمجة",
-      "image_description": "رسم توضيحي عام لكود وبوابة موافقة ودرع؛ ليس واجهة فعلية.",
-      "review_notes": [
-        "مسودة غير معتمدة وغير مجدولة؛ لم تُرسل إلى Telegram.",
-        "الشرح يميز قواعد الصلاحيات ووضع Auto، ولا يدعي أن كل فعل يطلب موافقة بشرية.",
-        "الرسم مولّد لهذه الحزمة، لا لقطة شاشة ولا صورة من موقع خارجي."
-      ],
-      "visual_type": "illustration",
-      "publish_mode": "auto_within_3h",
-      "approval": {
-        "approved_by": "User via Arena",
-        "approved_at": "2026-12-14T20:06:33Z",
-        "approval_ref": "Explicit Arena user instruction to start publishing this ten-post photo batch; editorial record: publishing/research/ai-tools-photo-batch-2026-12-14.md."
-      },
-      "batch_date": "2026-12-14",
-      "delivery_state": "confirmed_published",
-      "delivery_confirmation": "User confirmed the photo is visible in the channel; no Telegram message_id was available."
-    },
-    {
-      "post_id": "telegram-photo-perplexity-2026-12-14",
-      "tool_id": 3,
-      "tool_name": "Perplexity",
-      "status": "approved",
-      "approved_for_publication": true,
-      "verified_at": "2026-12-12",
-      "official_url": "https://www.perplexity.ai/help-center/en/articles/20260806-understanding-source-labels",
-      "official_urls": [
-        "https://www.perplexity.ai/"
-      ],
-      "source_urls": [
-        "https://www.perplexity.ai/help-center/en/articles/20260806-understanding-source-labels",
-        "https://www.perplexity.ai/help-center/en/articles/10352903-what-is-pro-search"
-      ],
-      "research_ref": "publishing/research/perplexity-tool-3-2026-12-12.md",
-      "photo_path": "publishing/assets/telegram_tools_2026-12-14/perplexity.png",
-      "photo_sha256": "bba7c2ec3f6d44bcabba2be08a564d649b4697d942b00783ab1da9cfa9c0d618",
-      "photo_caption": "🔎 ماذا تعني ملصقات المصادر في Perplexity؟\n\nهذه رسمة توضيحية وليست نتيجة بحث فعلية. ملصقات Government وAcademic وTrusted تصف الموقع ككل، لا دقة كل صفحة أو ادعاء فيه. وغياب الملصق ليس حكمًا سلبيًا؛ فقد لا يكون النطاق قد قُيّم. افتح المصدر الأصلي، وافحص تاريخ المعلومة، وتحقق من الادعاءات المهمة بنفسك: الملصق سياق مساعد لا ضمان صحة.\n\nالمصدر الرسمي: https://www.perplexity.ai/help-center/en/articles/20260806-understanding-source-labels\n#البحث #التحقق_من_المصادر",
-      "image_description": "رسم متجهي توضيحي أصلي لمصادر عامة وعدسة مراجعة وبطاقات تصنيف شكلية؛ ليس لقطة من Perplexity.",
-      "review_notes": [
-        "مسودة غير معتمدة وغير مجدولة؛ لم تُرسل إلى Telegram.",
-        "يوجد في Google Drive ملف لحزمة فيديو اجتماعي عن Perplexity Tool_ID 3؛ جرى اختيار زاوية ملصقات المصادر لتقليل التداخل، لكن لا يوجد سجل قناة لإثبات عدم التكرار.",
-        "الرسم المتجهي الأصلي للحزمة لا يحتوي كلمات أو شعارات، وليس لقطة شاشة ولا صورة من موقع خارجي."
-      ],
-      "visual_type": "illustration",
-      "publish_mode": "auto_within_3h",
-      "approval": {
-        "approved_by": "User via Arena",
-        "approved_at": "2026-12-14T20:06:33Z",
-        "approval_ref": "Explicit Arena user instruction to start publishing this ten-post photo batch; editorial record: publishing/research/ai-tools-photo-batch-2026-12-14.md."
-      },
-      "batch_date": "2026-12-15",
-      "delivery_state": "held_for_next_utc_day"
-    },
-    {
-      "post_id": "telegram-photo-gemini-notebook-2026-12-14",
-      "tool_id": 1087,
-      "tool_name": "Gemini Notebook",
-      "registry_name": "NotebookLM",
-      "status": "approved",
-      "approved_for_publication": true,
-      "verified_at": "2026-12-12",
-      "official_url": "https://support.google.com/notebooklm/answer/16164461?hl=en",
-      "official_urls": [
-        "https://support.google.com/",
-        "https://notebook.google.com/"
-      ],
-      "source_urls": [
-        "https://support.google.com/notebooklm/answer/16164461?hl=en",
-        "https://support.google.com/notebooklm/answer/16215270?hl=en"
-      ],
-      "research_ref": "publishing/research/gemini-notebook-tool-1087-2026-12-12.md",
-      "photo_path": "publishing/assets/telegram_tools_2026-12-14/gemini-notebook.png",
-      "photo_sha256": "c8bf0f91fa501a786ffe47e059d6542db7a47728262f8e2146a5b4190a2b820c",
-      "photo_caption": "📚 من المصدر إلى الجواب في Gemini Notebook\n\nهذه رسمة توضيحية وليست لقطة من التطبيق. أضف مصادر تملك حق استخدامها، ثم اسأل عبر المواد المختارة؛ وتعرض الإجابة إحالات داخلية إلى المصادر. افتح الإحالة وراجع النص الأصلي: الاستناد إلى المصادر يساعد على التتبع لكنه لا يضمن صحة كل إجابة. تختلف بعض الإمكانات والحدود بحسب الخطة والبلد.\n\nالمصدر الرسمي: https://support.google.com/notebooklm/answer/16164461?hl=en\n#البحث #إدارة_المعرفة",
-      "image_description": "رسم توضيحي لدفتر ومصادر عامة وإحالة إلى مقطع؛ لا يصور واجهة Google.",
-      "review_notes": [
-        "مسودة غير معتمدة وغير مجدولة؛ لم تُرسل إلى Telegram.",
-        "الاسم الحالي في مساعدة Google هو Gemini Notebook؛ صف R8 المطابق يحمل الاسم السابق NotebookLM (1087). لم تُعدّل قاعدة البيانات.",
-        "الرسم مولّد لهذه الحزمة، لا لقطة شاشة ولا صورة من موقع خارجي."
-      ],
-      "visual_type": "illustration",
-      "publish_mode": "auto_within_3h",
-      "approval": {
-        "approved_by": "User via Arena",
-        "approved_at": "2026-12-14T20:06:33Z",
-        "approval_ref": "Explicit Arena user instruction to start publishing this ten-post photo batch; editorial record: publishing/research/ai-tools-photo-batch-2026-12-14.md."
-      },
-      "batch_date": "2026-12-15",
-      "delivery_state": "held_for_next_utc_day"
-    },
-    {
-      "post_id": "telegram-photo-elevenlabs-2026-12-14",
-      "tool_id": 2617,
-      "tool_name": "ElevenLabs",
-      "status": "approved",
-      "approved_for_publication": true,
-      "verified_at": "2026-12-12",
-      "official_url": "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning",
-      "official_urls": [
-        "https://elevenlabs.io/"
-      ],
-      "source_urls": [
-        "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning",
-        "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning",
-        "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning"
-      ],
-      "research_ref": "publishing/research/elevenlabs-tool-2617-2026-12-12.md",
-      "photo_path": "publishing/assets/telegram_tools_2026-12-14/elevenlabs.png",
-      "photo_sha256": "79ca553a8eb83543ee1674db03428d5b1791b9c6c2e0eea796018e9ab3324e87",
-      "photo_caption": "🎙️ جودة استنساخ الصوت تبدأ من العينة والموافقة\n\nهذه رسمة توضيحية، لا واجهة ElevenLabs ولا صوتًا مستنسخًا. تميّز الوثائق بين Instant وProfessional Voice Cloning؛ وتعتمد النتيجة على وضوح التسجيل واتساقه. قبل إنشاء نسخة، أكّد أن لديك الحق وموافقة صاحب الصوت. لا تستخدم صوت شخص آخر لمجرد أن عينة منه متاحة.\n\nالمصدر الرسمي: https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/instant-voice-cloning\n#الصوت_الاصطناعي #الموافقة",
-      "image_description": "رسم توضيحي لميكروفون وموجة صوت وإشارة موافقة؛ لا يتضمن شبه شخص حقيقي.",
-      "review_notes": [
-        "مسودة غير معتمدة وغير مجدولة؛ لم تُرسل إلى Telegram.",
-        "الشرح لا يعد بمطابقة الصوت؛ يذكر الحق والموافقة وجودة العينة.",
-        "الرسم مولّد لهذه الحزمة، لا لقطة شاشة ولا صورة من موقع خارجي."
-      ],
-      "visual_type": "illustration",
-      "publish_mode": "auto_within_3h",
-      "approval": {
-        "approved_by": "User via Arena",
-        "approved_at": "2026-12-14T20:06:33Z",
-        "approval_ref": "Explicit Arena user instruction to start publishing this ten-post photo batch; editorial record: publishing/research/ai-tools-photo-batch-2026-12-14.md."
-      },
-      "batch_date": "2026-12-15",
-      "delivery_state": "held_for_next_utc_day"
-    },
-    {
-      "post_id": "telegram-photo-canva-2026-12-14",
-      "tool_id": 185,
-      "tool_name": "Canva",
-      "status": "approved",
-      "approved_for_publication": true,
-      "verified_at": "2026-12-12",
-      "official_url": "https://www.canva.com/help/use-magic-design/",
-      "official_urls": [
-        "https://www.canva.com/"
-      ],
-      "source_urls": [
-        "https://www.canva.com/help/use-magic-design/",
-        "https://www.canva.com/help/using-magic-design/"
-      ],
-      "research_ref": "publishing/research/canva-tool-185-2026-12-12.md",
-      "photo_path": "publishing/assets/telegram_tools_2026-12-14/canva-magic-design.png",
-      "photo_sha256": "e6f17b1088c2eb618b9dba2bbfdaf2282f41415e0d4dd7e0677ca089547bfb25",
-      "photo_caption": "🎨 من موجز إلى تخطيط قابل للتحرير في Canva\n\nهذه رسمة توضيحية وليست قالبًا أو لقطة Canva. يساعد Magic Design على ترتيب النصوص والصور والأفكار في تصميمات قابلة للتحرير. لكنه لا يولّد الفيديو من الصفر؛ توليد الفيديو يتم بأدوات أخرى مثل Magic Media أو Canva AI Video. راجع النصوص والعناصر المرئية قبل استخدام التصميم.\n\nالمصدر الرسمي: https://www.canva.com/help/use-magic-design/\n#التصميم #أدوات_المحتوى",
-      "image_description": "رسم توضيحي لفكرة تتفرع إلى تخطيطات عامة قابلة للتعديل؛ لا يعرض Canva UI.",
-      "review_notes": [
-        "مسودة غير معتمدة وغير مجدولة؛ لم تُرسل إلى Telegram.",
-        "التركيز على Magic Design؛ لا يُنسب توليد الفيديو إلى هذه الميزة.",
-        "الرسم مولّد لهذه الحزمة، لا لقطة شاشة ولا صورة من موقع خارجي."
-      ],
-      "visual_type": "illustration",
-      "publish_mode": "auto_within_3h",
-      "approval": {
-        "approved_by": "User via Arena",
-        "approved_at": "2026-12-14T20:06:33Z",
-        "approval_ref": "Explicit Arena user instruction to start publishing this ten-post photo batch; editorial record: publishing/research/ai-tools-photo-batch-2026-12-14.md."
-      },
-      "batch_date": "2026-12-15",
-      "delivery_state": "held_for_next_utc_day"
-    },
-    {
-      "post_id": "telegram-photo-zapier-ai-2026-12-14",
-      "tool_id": 28,
-      "tool_name": "Zapier",
-      "status": "approved",
-      "approved_for_publication": true,
-      "verified_at": "2026-12-12",
-      "official_url": "https://help.zapier.com/hc/en-us/articles/8496342944013-Use-AI-by-Zapier-to-analyze-and-return-data",
-      "official_urls": [
-        "https://help.zapier.com/"
-      ],
-      "source_urls": [
-        "https://help.zapier.com/hc/en-us/articles/8496342944013-Use-AI-by-Zapier-to-analyze-and-return-data",
-        "https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step",
-        "https://help.zapier.com/hc/en-us/articles/46425475442829-AI-by-Zapier-model-tier-pricing"
-      ],
-      "research_ref": "publishing/research/zapier-tool-28-2026-12-12.md",
-      "photo_path": "publishing/assets/telegram_tools_2026-12-14/zapier-ai.png",
-      "photo_sha256": "b7e2822434835f9de10495e0910a162a204b1f42813db338c423bd735cc8bf66",
-      "photo_caption": "⚙️ AI by Zapier خطوة داخل سير الأتمتة\n\nهذه رسمة توضيحية وليست Zap حقيقيًا. تضيف خطوة AI إلى Zap، وتحدد التعليمات وحقول المخرجات، ثم تعاين النتيجة قبل حفظها وربطها بالخطوات التالية. إتاحة الأدوات والتكلفة تختلفان بحسب الخطة والدرجة؛ اختبر البيانات والمخرجات قبل تشغيل إجراء يؤثر في خدمة أو سجل.\n\nالمصدر الرسمي: https://help.zapier.com/hc/en-us/articles/8496342944013-Use-AI-by-Zapier-to-analyze-and-return-data\n#الأتمتة #سير_العمل",
-      "image_description": "رسم توضيحي لمحفّز وخطوة AI ومخرج ثم إجراء؛ لا يعرض إعدادًا حقيقيًا.",
-      "review_notes": [
-        "مسودة غير معتمدة وغير مجدولة؛ لم تُرسل إلى Telegram.",
-        "لم يُذكر نموذج افتراضي أو عدد مهام ثابت؛ الخطط والتكاليف تتغير.",
-        "الرسم مولّد لهذه الحزمة، لا لقطة شاشة ولا صورة من موقع خارجي."
-      ],
-      "visual_type": "illustration",
-      "publish_mode": "auto_within_3h",
-      "approval": {
-        "approved_by": "User via Arena",
-        "approved_at": "2026-12-14T20:06:33Z",
-        "approval_ref": "Explicit Arena user instruction to start publishing this ten-post photo batch; editorial record: publishing/research/ai-tools-photo-batch-2026-12-14.md."
-      },
-      "batch_date": "2026-12-15",
-      "delivery_state": "held_for_next_utc_day"
-    },
-    {
-      "post_id": "telegram-photo-notion-ai-2026-12-14",
-      "tool_id": 734,
-      "tool_name": "Notion AI",
-      "status": "approved",
-      "approved_for_publication": true,
-      "verified_at": "2026-12-12",
-      "official_url": "https://www.notion.com/help/autofill",
-      "official_urls": [
-        "https://www.notion.com/"
-      ],
-      "source_urls": [
-        "https://www.notion.com/help/autofill",
-        "https://www.notion.com/help/custom-agents"
-      ],
-      "research_ref": "publishing/research/notion-ai-tool-734-2026-12-12.md",
-      "photo_path": "publishing/assets/telegram_tools_2026-12-14/notion-ai.png",
-      "photo_sha256": "58dde3f19c73172891c1bbfa153764989b51ed9db7843b63c9c45f5ca8d8d906",
-      "photo_caption": "🗂️ Basic Autofill أم Custom Agent في Notion؟\n\nهذه رسمة توضيحية وليست واجهة Notion. Basic Autofill يملأ الخاصية من محتوى صفحة قاعدة البيانات نفسها؛ لا يبحث في الويب أو صفحات أخرى. أما Custom Agent Autofill فيستطيع استخدام مصادر إضافية عند اختيارها، ويتطلب أرصدة وصلاحيات مناسبة. راجع ما ملأه AI قبل الاعتماد عليه.\n\nالمصدر الرسمي: https://www.notion.com/help/autofill\n#NotionAI #إدارة_المعرفة",
-      "image_description": "رسم توضيحي لصفحة تغذي صفًا في قاعدة بيانات ضمن حدّ مصدر؛ ليس شاشة Notion.",
-      "review_notes": [
-        "مسودة غير معتمدة وغير مجدولة؛ لم تُرسل إلى Telegram.",
-        "يميز النص صراحة بين Basic Autofill وCustom Agent Autofill، ولا ينسب البحث بالويب إلى Basic.",
-        "الرسم مولّد لهذه الحزمة، لا لقطة شاشة ولا صورة من موقع خارجي."
-      ],
-      "visual_type": "illustration",
-      "publish_mode": "auto_within_3h",
-      "approval": {
-        "approved_by": "User via Arena",
-        "approved_at": "2026-12-14T20:06:33Z",
-        "approval_ref": "Explicit Arena user instruction to start publishing this ten-post photo batch; editorial record: publishing/research/ai-tools-photo-batch-2026-12-14.md."
-      },
-      "batch_date": "2026-12-15",
-      "delivery_state": "held_for_next_utc_day"
-    },
-    {
-      "post_id": "telegram-photo-descript-local-9108-2026-12-14",
-      "tool_id": 9108,
-      "tool_name": "Descript",
-      "registry_tool_id": null,
-      "status": "approved",
-      "approved_for_publication": true,
-      "verified_at": "2026-12-12",
-      "official_url": "https://help.descript.com/script-editing/filler-words",
-      "official_urls": [
-        "https://help.descript.com/"
-      ],
-      "source_urls": [
-        "https://help.descript.com/script-editing/filler-words",
-        "https://help.descript.com/descript-tour/sound-good-tools"
-      ],
-      "research_ref": "publishing/research/descript-tool-2026-12-12.md",
-      "photo_path": "publishing/assets/telegram_tools_2026-12-14/descript.png",
-      "photo_sha256": "0dede113dc763286761081bbb01ff5a81bd0b79c0d27401e26174bed4905990c",
-      "photo_caption": "🎬 راجع الكلمات الحشوية قبل اعتماد القصّ في Descript\n\nهذه رسمة توضيحية وليست لقطة من المحرر. تكتشف الأداة كلمات مثل “um” و“uh” في النصوص الإنجليزية، وتتيح معاينة الحالات واختيار طريقة التعامل مع كل واحدة. تستخدم الميزة AI credits في الخطط الحالية؛ راجع الصوت بعد التعديل لتفادي قصّ غير طبيعي.\n\nالمصدر الرسمي: https://help.descript.com/script-editing/filler-words\n#تحرير_الصوت #تحرير_الفيديو",
-      "image_description": "رسم توضيحي لموجة صوت ونص ومؤشر مراجعة؛ لا يحتوي تسجيلًا أو واجهة فعلية.",
-      "review_notes": [
-        "مسودة غير معتمدة وغير مجدولة؛ لم تُرسل إلى Telegram.",
-        "صفحة Descript الحالية تقصر الكشف على النصوص الإنجليزية؛ لم تُذكر لغات أخرى.",
-        "9108 معرف محلي للمسودة فقط؛ لم يظهر سجل Descript في أسماء صفوف أرشيف R8.",
-        "الرسم مولّد لهذه الحزمة، لا لقطة شاشة ولا صورة من موقع خارجي."
-      ],
-      "visual_type": "illustration",
-      "publish_mode": "auto_within_3h",
-      "approval": {
-        "approved_by": "User via Arena",
-        "approved_at": "2026-12-14T20:06:33Z",
-        "approval_ref": "Explicit Arena user instruction to start publishing this ten-post photo batch; editorial record: publishing/research/ai-tools-photo-batch-2026-12-14.md."
-      },
-      "database_tool_id": null,
-      "tool_id_scope": "9108 is a local publishing identifier only, not a database Tool_ID; do not write it to the catalog.",
-      "batch_date": "2026-12-15",
-      "delivery_state": "held_for_next_utc_day"
-    },
-    {
-      "post_id": "telegram-photo-adobe-firefly-2026-12-14",
-      "tool_id": 83,
-      "tool_name": "Adobe Firefly",
-      "status": "approved",
-      "approved_for_publication": true,
-      "verified_at": "2026-12-12",
-      "official_url": "https://helpx.adobe.com/firefly/web/work-with-images/edit-images/generative-fill.html",
-      "official_urls": [
-        "https://helpx.adobe.com/",
-        "https://www.adobe.com/"
-      ],
-      "source_urls": [
-        "https://helpx.adobe.com/firefly/web/work-with-images/edit-images/generative-fill.html",
-        "https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/content-credentials-overview.html"
-      ],
-      "research_ref": "publishing/research/adobe-firefly-tool-83-2026-12-12.md",
-      "photo_path": "publishing/assets/telegram_tools_2026-12-14/adobe-firefly.png",
-      "photo_sha256": "f1fa6f436b0c9cec0682b8f59a6644ec9f9986332b442b0f7c3b80b4ae2aa48a",
-      "photo_caption": "🖌️ Generative Fill: حدّد المنطقة ثم صفّ التغيير\n\nهذه رسمة توضيحية، لا واجهة Firefly ولا نتيجة مولدة به. في Generative Fill تحدد مساحة من الصورة بالفرشاة وتكتب ما تريد إضافته أو استبداله فيها. تختلف كلفة الرصيد بحسب النموذج؛ راجع النتيجة مع الأصل قبل اعتماد التعديل.\n\nالمصدر الرسمي: https://helpx.adobe.com/firefly/web/work-with-images/edit-images/generative-fill.html\n#تحرير_الصور #الذكاء_الاصطناعي",
-      "image_description": "رسم توضيحي لمنطقة محددة في منظر طبيعي وعنصر يجري تغييره؛ ليس مثالًا من Firefly.",
-      "review_notes": [
-        "مسودة غير معتمدة وغير مجدولة؛ لم تُرسل إلى Telegram.",
-        "لا تدعي أن Content Credentials تضاف لكل تعديل؛ قيدها موثق في مذكرة البحث.",
-        "الرسم مولّد لهذه الحزمة، لا لقطة شاشة ولا صورة من موقع خارجي."
-      ],
-      "visual_type": "illustration",
-      "publish_mode": "auto_within_3h",
-      "approval": {
-        "approved_by": "User via Arena",
-        "approved_at": "2026-12-14T20:06:33Z",
-        "approval_ref": "Explicit Arena user instruction to start publishing this ten-post photo batch; editorial record: publishing/research/ai-tools-photo-batch-2026-12-14.md."
-      },
-      "batch_date": "2026-12-15",
-      "delivery_state": "held_for_next_utc_day"
-    },
-    {
-      "post_id": "telegram-photo-miro-ai-2026-12-14",
-      "tool_id": 670,
-      "tool_name": "Miro AI",
-      "registry_name": "Miro",
-      "status": "approved",
-      "approved_for_publication": true,
-      "verified_at": "2026-12-12",
-      "official_url": "https://help.miro.com/hc/en-us/articles/28781881506834-Miro-AI-with-Sticky-notes",
-      "official_urls": [
-        "https://help.miro.com/"
-      ],
-      "source_urls": [
-        "https://help.miro.com/hc/en-us/articles/28781881506834-Miro-AI-with-Sticky-notes",
-        "https://help.miro.com/hc/en-us/articles/28765406244498-Miro-AI-overview",
-        "https://help.miro.com/hc/en-us/articles/19756209116178-Miro-AI-credits"
-      ],
-      "research_ref": "publishing/research/miro-ai-tool-670-2026-12-12.md",
-      "photo_path": "publishing/assets/telegram_tools_2026-12-14/miro-ai.png",
-      "photo_sha256": "a26a0d9dd491782ed1a8381dfd362ec058a45afd040ac03fc7092b9c14d850a0",
-      "photo_caption": "🗒️ من ملصقات كثيرة إلى مجموعات قابلة للمراجعة في Miro AI\n\nهذه رسمة توضيحية وليست لوحة Miro فعلية. حدّد مجموعة sticky notes، ثم استخدم التجميع حسب الكلمات أو المشاعر، أو أنشئ ملخصًا للمجموعة المختارة. راجع التصنيف والملخص بنفسك؛ تستهلك إجراءات AI أرصدة تختلف بحسب الإجراء والخطة.\n\nالمصدر الرسمي: https://help.miro.com/hc/en-us/articles/28781881506834-Miro-AI-with-Sticky-notes\n#MiroAI #تنظيم_الأفكار",
-      "image_description": "رسم متجهي توضيحي أصلي لملصقات فارغة تنتقل إلى مجموعتين وبطاقة ملخص رمزية؛ ليس لوحة Miro فعلية.",
-      "review_notes": [
-        "مسودة غير معتمدة وغير مجدولة؛ لم تُرسل إلى Telegram.",
-        "النطاق يقتصر على مجموعة الملصقات التي يحددها المستخدم؛ لم يُعمم على كل محتوى اللوحة أو التطبيقات المتصلة.",
-        "الرسم المتجهي الأصلي للحزمة لا يحتوي كلمات أو شعارات، وليس لقطة شاشة ولا صورة من موقع خارجي."
-      ],
-      "visual_type": "illustration",
-      "publish_mode": "auto_within_3h",
-      "approval": {
-        "approved_by": "User via Arena",
-        "approved_at": "2026-12-14T20:06:33Z",
-        "approval_ref": "Explicit Arena user instruction to start publishing this ten-post photo batch; editorial record: publishing/research/ai-tools-photo-batch-2026-12-14.md."
-      },
-      "batch_date": "2026-12-15",
-      "delivery_state": "held_for_next_utc_day"
-    }
-  ],
+  "posts": [],
   "record_id_scope_note": "Descript tool_id 9108 in the photo batch is local-only and is not a database Tool_ID; database_tool_id is null and no catalog update is authorized or performed.",
   "daily_post_limit": 10,
   "daily_published_history": {
@@ -384,7 +21,7 @@
       "note": "Successful legacy publish workflows; run IDs are audit references, not Telegram message_ids."
     },
     "2026-12-14": {
-      "count": 9,
+      "count": 10,
       "github_actions_run_ids": [
         49202369742,
         49202423924,
@@ -396,8 +33,48 @@
         49202588123,
         49202609746
       ],
-      "note": "Successful legacy publish workflows; run IDs are audit references, not Telegram message_ids."
+      "note": "Nine legacy posts have successful workflow run references; Claude Code was additionally confirmed published by the user. Run IDs are audit references, not Telegram message_ids; no Claude message_id is available.",
+      "user_confirmed_post_ids": [
+        "telegram-photo-claude-code-2026-12-14"
+      ]
     }
   },
-  "queue_scope_note": "Previous ten text entries were removed from this active queue at the user’s direction; this did not delete messages from Telegram. Historical daily counts are retained only to enforce the UTC daily cap."
+  "queue_scope_note": "The active queue is intentionally empty: the user cancelled the latest photo batch and the earlier R8 entries. Claude Code remains recorded as user-confirmed published in daily history; the other nine photo deliveries are unverified and must not be retried without checking Telegram. No Telegram messages were deleted.",
+  "cancelled_batches": [
+    {
+      "batch_id": "telegram-photo-tools-2026-12-14",
+      "cancelled_from_active_queue_post_ids": [
+        "telegram-photo-adobe-firefly-2026-12-14",
+        "telegram-photo-canva-2026-12-14",
+        "telegram-photo-claude-code-2026-12-14",
+        "telegram-photo-descript-local-9108-2026-12-14",
+        "telegram-photo-elevenlabs-2026-12-14",
+        "telegram-photo-gemini-notebook-2026-12-14",
+        "telegram-photo-miro-ai-2026-12-14",
+        "telegram-photo-notion-ai-2026-12-14",
+        "telegram-photo-perplexity-2026-12-14",
+        "telegram-photo-zapier-ai-2026-12-14"
+      ],
+      "user_confirmed_published_post_ids": [
+        "telegram-photo-claude-code-2026-12-14"
+      ],
+      "delivery_unverified_post_ids": [
+        "telegram-photo-adobe-firefly-2026-12-14",
+        "telegram-photo-canva-2026-12-14",
+        "telegram-photo-descript-local-9108-2026-12-14",
+        "telegram-photo-elevenlabs-2026-12-14",
+        "telegram-photo-gemini-notebook-2026-12-14",
+        "telegram-photo-miro-ai-2026-12-14",
+        "telegram-photo-notion-ai-2026-12-14",
+        "telegram-photo-perplexity-2026-12-14",
+        "telegram-photo-zapier-ai-2026-12-14"
+      ],
+      "reason": "User cancelled the latest photo batch and instructed that it will not be published.",
+      "safety_note": "The nine non-Claude posts have unresolved Telegram delivery status after failed auto-publish runs; do not retry them unless the channel is checked first. This cancellation does not delete any Telegram message.",
+      "related_workflow_run_ids": [
+        49381438216,
+        49706070694
+      ]
+    }
+  ]
 }

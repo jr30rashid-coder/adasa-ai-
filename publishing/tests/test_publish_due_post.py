@@ -76,17 +76,22 @@ def approved_photo_post(post_id: str = "telegram-photo-post") -> dict[str, objec
 
 
 class PublishQueueValidationTests(unittest.TestCase):
-    def test_active_queue_contains_only_ten_current_photo_posts(self) -> None:
+    def test_cancelled_photo_batch_leaves_no_active_queue_posts(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
-        posts = document["posts"]
-        self.assertEqual(len(posts), 10)
-        self.assertTrue(all(post.get("publish_mode") == "auto_within_3h" for post in posts))
-        self.assertTrue(all(post.get("publish_at") is None for post in posts))
+        self.assertEqual(document["posts"], [])
         self.assertEqual(document["daily_post_limit"], 10)
-        self.assertIn("2026-12-14", document["daily_published_history"])
-        self.assertIn("did not delete", document["queue_scope_note"])
-        self.assertEqual(sum(post.get("delivery_state") == "confirmed_published" for post in posts), 1)
-        self.assertEqual(sum(post.get("delivery_state") == "held_for_next_utc_day" for post in posts), 9)
+        self.assertEqual(document["daily_published_history"]["2026-12-14"]["count"], 10)
+        cancellation = next(
+            item for item in document["cancelled_batches"]
+            if item["batch_id"] == "telegram-photo-tools-2026-12-14"
+        )
+        self.assertEqual(len(cancellation["cancelled_from_active_queue_post_ids"]), 10)
+        self.assertEqual(len(cancellation["delivery_unverified_post_ids"]), 9)
+        self.assertEqual(
+            cancellation["user_confirmed_published_post_ids"],
+            ["telegram-photo-claude-code-2026-12-14"],
+        )
+        self.assertIn("No Telegram messages were deleted", document["queue_scope_note"])
         self.assertEqual(validate_queue(document), [])
 
     def test_daily_post_limit_must_be_an_integer_ten(self) -> None:
@@ -95,54 +100,32 @@ class PublishQueueValidationTests(unittest.TestCase):
         self.assertTrue(any("daily_post_limit must be 10" in error for error in validate_queue(document)))
 
     def test_unrecognized_delivery_state_is_reported_without_crashing(self) -> None:
-        document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
-        document["posts"][0]["delivery_state"] = []
+        document = copy.deepcopy(BASE_QUEUE)
+        post = approved_photo_post()
+        post["publish_mode"] = "auto_within_3h"
+        post.pop("publish_at", None)
+        post["batch_date"] = "2026-12-12"
+        post["delivery_state"] = []
+        document["posts"] = [post]
         errors = validate_queue(document)
         self.assertTrue(any("delivery_state is not recognized" in error for error in errors))
 
-    def test_explicitly_approved_photo_batch_is_queued_in_auto_mode(self) -> None:
+    def test_cancelled_photo_batch_remains_unapproved_in_source_draft(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
-        posts = [post for post in document["posts"] if post.get("publish_mode") == "auto_within_3h"]
-        self.assertEqual(
-            [post["post_id"] for post in posts],
-            [
-                "telegram-photo-claude-code-2026-12-14",
-                "telegram-photo-perplexity-2026-12-14",
-                "telegram-photo-gemini-notebook-2026-12-14",
-                "telegram-photo-elevenlabs-2026-12-14",
-                "telegram-photo-canva-2026-12-14",
-                "telegram-photo-zapier-ai-2026-12-14",
-                "telegram-photo-notion-ai-2026-12-14",
-                "telegram-photo-descript-local-9108-2026-12-14",
-                "telegram-photo-adobe-firefly-2026-12-14",
-                "telegram-photo-miro-ai-2026-12-14",
-            ],
-        )
+        source_path = DEFAULT_QUEUE.parents[1] / "drafts" / "telegram_photo_tools_2026-12-14.json"
+        source = json.loads(source_path.read_text(encoding="utf-8"))
+        self.assertEqual(document["posts"], [])
+        self.assertEqual(len(source["posts"]), 10)
         self.assertTrue(
-            all(
-                post["status"] == "approved"
-                and post["approved_for_publication"] is True
-                and post.get("publish_at") is None
-                and post["approval"]["approved_by"] == "User via Arena"
-                for post in posts
-            )
+            all(post["status"] == "draft" and post["approved_for_publication"] is False for post in source["posts"])
         )
-        claude = next(post for post in posts if post["tool_name"] == "Claude Code")
-        self.assertEqual(claude["delivery_state"], "confirmed_published")
-        self.assertEqual(claude["batch_date"], "2026-12-14")
-        self.assertTrue(
-            all(
-                post["delivery_state"] == "held_for_next_utc_day"
-                and post["batch_date"] == "2026-12-15"
-                for post in posts
-                if post["tool_name"] != "Claude Code"
-            )
-        )
-        self.assertEqual(document["daily_published_history"]["2026-12-14"]["count"], 9)
-        descript = next(post for post in posts if post["tool_name"] == "Descript")
+        descript = next(post for post in source["posts"] if post["tool_name"] == "Descript")
         self.assertEqual(descript["tool_id"], 9108)
-        self.assertIsNone(descript["database_tool_id"])
-        self.assertIn("not a database Tool_ID", descript["tool_id_scope"])
+        self.assertIsNone(descript.get("database_tool_id"))
+        self.assertEqual(
+            document["daily_published_history"]["2026-12-14"]["user_confirmed_post_ids"],
+            ["telegram-photo-claude-code-2026-12-14"],
+        )
         self.assertEqual(validate_queue(document), [])
 
     def test_approved_fresh_official_post_is_valid(self) -> None:
