@@ -15,19 +15,30 @@
       "tool_name": "Tabnine",
       "status": "draft",
       "approved_for_publication": false,
-      "official_url": "https://www.tabnine.com/",
+      "official_url": "https://docs.tabnine.com/main/getting-started/tabnine-agent/agent-settings",
       "source_urls": [
-        "https://www.tabnine.com/",
-        "https://www.tabnine.com/pricing",
+        "https://docs.tabnine.com/main/getting-started/tabnine-agent",
+        "https://docs.tabnine.com/main/getting-started/tabnine-agent/agent-settings",
+        "https://docs.tabnine.com/main/welcome/readme/privacy",
+        "https://docs.tabnine.com/main/welcome/readme/ai-models",
+        "https://www.tabnine.com/blog/a-new-chapter-for-tabnine/",
         "https://www.tricentis.com/news/tricentis-acquires-tabnine",
-        "https://docs.tabnine.com/main/administering-tabnine/release-notes"
+        "https://docs.tabnine.com/main/getting-started/tabnine-cli"
       ],
       "review_notes": [
-        "لم يظهر سعر عام في لقطة التحقق بتاريخ 2026-12-12؛ أعد التحقق من التسعير قبل النشر.",
-        "لا تستنتج توقف المنتج من خبر الاستحواذ؛ سجّل التدقيق تحديثات للتثبيت الخاص بتاريخ 2026-12-03."
+        "إعادة التحقق بتاريخ 2026-12-12: إعدادات Tabnine Agent تسمح باختيار Auto-approve أو Ask first أو Disable لكل أداة؛ لذلك لا يقال إن كل عملية تتطلب موافقة دائمًا.",
+        "وثيقة AI Models تميّز النماذج الخاصة المستضافة من Tabnine عن نماذج الطرف الثالث، وتنبه إلى اختلاف سياسات الحماية؛ لم نعمم ضمانًا واحدًا على جميع النماذج.",
+        "إعلان Tricentis الرسمي في 2026-07-30 يقول إنها استحوذت على Tabnine ودمجت Enterprise Context Engine في منصتها. قالت تدوينة Tabnine إن العملاء الحاليين سيستمرون في تلقي دعم المنتجات المستخدمة؛ لا يستنتج ذلك نهاية دعم إضافة IDE أو خارطة طريقها.",
+        "Tabnine CLI منتج منفصل: وثائقه الحالية تقول إن التطوير النشط توقف، والتحديثات الحرجة تستمر حتى 2026-12-31 ثم يُهمل؛ لم نجعله موضوع الصورة أو التعليق.",
+        "الصورة رسم توضيحي لا لقطة واجهة. المنشور يبقى draft وغير معتمد وغير مجدول ولم يُرسل."
       ],
-      "text": "💻 Tabnine\n\nمساعد برمجي يعمل داخل بيئة التطوير، ويوفر إكمالًا متعدد الأسطر ومحادثة ووكلاء برمجيين، مع تركيز على الخصوصية والتحكم المؤسسي.\n\nللتسعير، يطلب الموقع التواصل مع المبيعات وفق لقطة التحقق بتاريخ 12-12-2026؛ راجع الصفحة الرسمية لأي تحديث.\n\n🔗 الموقع الرسمي: https://www.tabnine.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
-      "photo_caption": null
+      "photo_caption": "🧩 من سياق المشروع إلى خطوة تراجعها بنفسك\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Tabnine: ملفات ومسارات تنتهي بمهمة وصلاحية يراجعها شخص.\n\nما الفكرة التعليمية؟\nحدّد تغييرًا صغيرًا، راجع خطة الوكيل ثم افحص diff والاختبارات. يمكن ضبط كل أداة على «اسأل أولًا» أو «موافقة تلقائية» أو «تعطيل»؛ لا تفترض أن كل أمر يتطلب موافقة.\n\nالمصدر الرسمي:\nhttps://docs.tabnine.com/main/getting-started/tabnine-agent/agent-settings\n#مساعدات_البرمجة #مراجعة_الكود",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لملفات ومسارات مشروع تمر عبر بطاقة مهمة إلى بوابة مراجعة بشرية؛ لا يعرض واجهة Tabnine.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/tabnine.png",
+      "photo_sha256": "d30252e0a9ca69fd5cdc66f66f159c5bef34f7735f841cebd88207c350b8ce6a"
     },
     {
       "post_id": "telegram-tool-709",
@@ -35,18 +46,23 @@
       "tool_name": "Grok Build (formerly Cursor)",
       "status": "draft",
       "approved_for_publication": false,
-      "official_url": "https://grok.com/",
+      "official_url": "https://docs.grok.com/build/agents-window/get-started/quickstart.md",
       "source_urls": [
-        "https://grok.com/",
         "https://grok.com/news/cursor-is-now-grok-build",
-        "https://grok.com/pricing"
+        "https://docs.grok.com/build/agents-window/get-started/quickstart.md"
       ],
       "review_notes": [
-        "ميزات Cursor السابقة في سجل القاعدة لم تُراجع من جديد؛ لا تنقلها إلى المنشور.",
-        "تفاصيل Grok العامة لا تثبت شروط حسابات Cursor القديمة."
+        "أعيد فحص إعلان Grok الرسمي بتاريخ 2026-11-30: Cursor أصبح تطبيق Grok Build المكتبي، ووُصف إطلاق Agents Window بأنه open beta في تاريخ الإعلان فقط؛ لا نثبت حالة تجريبية دائمة ولا ننقل أسعار Cursor القديمة.",
+        "دليل البدء يؤكد أن Plan Mode يبحث في المستودع، يطلب توضيحات، ينشئ خطة وينتظر الموافقة قبل البناء. بعض مسارات التثبيت في الصفحة ما زالت تعرض أسماء وروابط Cursor؛ لم نستخدمها في المنشور.",
+        "الصورة رسم توضيحي لا لقطة واجهة. المنشور يبقى draft وغير معتمد وغير مجدول ولم يُرسل."
       ],
-      "text": "💻 Grok Build (كان Cursor)\n\nبيئة تطوير برمجية مدعومة بالذكاء الاصطناعي. أعلنت الشركة انتقال علامة Cursor إلى Grok Build في 30 نوفمبر 2026.\n\nتنبيه: ميزات وشروط حسابات Cursor القديمة تحتاج تحققًا منفصلًا؛ لا تُسقط خطط Grok الحالية عليها تلقائيًا.\n\n🔗 الموقع الرسمي: https://grok.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
-      "photo_caption": null
+      "photo_caption": "🧩 اطلب خطة قبل تعديل متعدد الملفات\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Grok Build: مجلد مشروع وبطاقات خطة تتبعها تغييرات وفحص.\n\nما الفكرة التعليمية؟\nفي Plan Mode يبحث الوكيل في المستودع، يطرح أسئلة توضيحية ويضع خطة تنتظر موافقتك قبل التنفيذ؛ راجع diff وشغّل الاختبارات بعد ذلك.\n\nالمصدر الرسمي:\nhttps://docs.grok.com/build/agents-window/get-started/quickstart.md\n#مساعدات_البرمجة #مراجعة_الكود",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لمجلد مشروع وبطاقات خطة وتغييرات رمزية تنتهي بفحص؛ لا يعرض واجهة Grok Build.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/grok-build.png",
+      "photo_sha256": "94409bdff8d7217f48d2206f979633d1bf62d0de8baa98f690b5a2d3f272f7cd"
     },
     {
       "post_id": "telegram-tool-1263",
@@ -54,17 +70,24 @@
       "tool_name": "Warp",
       "status": "draft",
       "approved_for_publication": false,
-      "official_url": "https://www.warp.dev/",
+      "official_url": "https://docs.warp.dev/agents/getting-started/faqs/",
       "source_urls": [
-        "https://www.warp.dev/",
-        "https://www.warp.dev/pricing?product=warp"
+        "https://docs.warp.dev/agents/getting-started/faqs/",
+        "https://docs.warp.dev/support-and-community/privacy-and-security/privacy/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/pricing-faqs/"
       ],
       "review_notes": [
-        "لا تذكر توفر Warp على Windows؛ ملاحظة التوافق القديمة لم تُعَد مراجعتها.",
-        "كلفة استخدام الوكيل تتغير بحسب النموذج والعمل؛ أعد التحقق من حدود الخطط قبل النشر."
+        "إعادة التحقق من أسئلة Warp الحالية: الطلبات ترسل المطالبة والسياق إلى مزود النموذج المختار؛ تخزين سجل الطرفية الشخصية يتبع إعداد المزامنة، بينما عمليات Warp Factories السحابية تحفظ النصوص والمرفقات والمخرجات.",
+        "إيقاف Help improve Warp لا يلغي كل التخزين. حماية ZDR تخص نماذج مؤهلة واتفاقات مزود محددة، وبعض النماذج تتطلب احتفاظًا؛ BYOK يتبع مزوده. خطط Warp Agent وWarp Factories ومصادر تمويلهما منفصلة.",
+        "لم نضع سعرًا أو حدًا رقميًا. الصورة رسم توضيحي لا لقطة واجهة؛ المسودة غير معتمدة وغير مجدولة ولم تُرسل."
       ],
-      "text": "🖥️ Warp\n\nطرفية تطوير تضم Warp Agent لاقتراح الأوامر وشرح الأخطاء وأتمتة سير العمل. تختلف كلفة استخدام الوكيل بحسب النموذج والعمل؛ راجع حدود الخطة قبل الاشتراك.\n\n🔗 الموقع الرسمي: https://www.warp.dev/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
-      "photo_caption": null
+      "photo_caption": "🧩 افهم الأمر قبل تشغيله\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Warp: رسالة خطأ ومشروع تحت الفحص، ثم شخص يراجع اقتراحًا.\n\nما الفكرة التعليمية؟\nاطلب تفسير الخطأ وأمر تشخيص محدودًا؛ افحص المسار والصلاحيات والأثر قبل التنفيذ، ثم تحقق من النتيجة.\n\nقيد البيانات:\nترسل المطالبات والسياق إلى مزود النموذج المختار. سجل الطرفية الشخصية يتبع إعداد المزامنة، وعمليات Warp Factories السحابية تحفظ النصوص والمرفقات والمخرجات؛ لا تعمم ZDR على كل إعداد.\n\nالمصدر الرسمي:\nhttps://docs.warp.dev/agents/getting-started/faqs/\n#الطرفية #مراجعة_الأوامر",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لخطأ وعدسة تفحص بنية مشروع وشخص يراجع أمرًا؛ لا يعرض واجهة Warp.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/warp.png",
+      "photo_sha256": "785c07000dc35e04f7ac99037b90b56d468cd9a67bd110feb0a497fa7b7b97ab"
     },
     {
       "post_id": "telegram-tool-1567",
@@ -74,14 +97,22 @@
       "approved_for_publication": false,
       "official_url": "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex",
       "source_urls": [
-        "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex"
+        "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex",
+        "https://github.com/CodeGeeX/codegeex-vscode-extension",
+        "https://github.com/zai-org/CodeGeeX"
       ],
       "review_notes": [
-        "الإضافة مدرجة مجانًا في لقطة Marketplace بتاريخ 2026-12-12؛ تحقق من السعر الحالي عند النشر.",
-        "لا يوجد متوسط تقييم رقمي موثوق في سجل القاعدة؛ لا تعرض تقييمًا أو تحوّل عدد التثبيتات إلى تقييم."
+        "صفحة Marketplace التي أعيد فحصها تعرض الإصدار 2.27.6؛ لا يثبت هذا وحده حداثة الإصدار أو توافقه مع كل بيئة، ولا نسمّيه أحدث إصدار مؤكد.",
+        "مستودع امتداد VS Code يشرح الإكمال والترجمة والأوضاع التفاعلية وPrompt. وصف 13B في الصفحة والمستودع لا يُنقل بوصفه مواصفة كل نموذج حالي؛ ترخيص الامتداد والنموذج والأوزان يحتاج فصلًا.",
+        "الصورة رسم توضيحي لا لقطة شاشة. المنشور يبقى draft وغير معتمد وغير مجدول ولم يُرسل."
       ],
-      "text": "🧩 CodeGeeX\n\nإضافة لمحرر VS Code تساعد على إكمال الشيفرة، والمحادثة، وشرح الكود ومراجعته، والمساعدة في الاختبارات.\n\n🔗 رابط الإضافة: https://marketplace.visualstudio.com/items?itemName=aminer.codegeex\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
-      "photo_caption": null
+      "photo_caption": "🧩 الترجمة البرمجية تحتاج اختبارًا\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة CodeGeeX: مقطع شيفرة يتحول إلى صيغة أخرى ثم يمر بالاختبار.\n\nما الفكرة التعليمية؟\nترجم دالة صغيرة، وقارن أنواع البيانات ومعالجة الأخطاء والحالات الحدّية؛ ثم شغّل اختبارات في اللغة الهدف. تطابق الشكل لا يثبت تطابق السلوك.\n\nقيد الإصدار:\nتعرض صفحة Marketplace الإصدار 2.27.6 وقت التحقق؛ لا يثبت ذلك أنه الأحدث أو أنه يصف النموذج الحالي.\n\nمصادر رسمية:\nhttps://marketplace.visualstudio.com/items?itemName=aminer.codegeex\nhttps://github.com/CodeGeeX/codegeex-vscode-extension\n#البرمجة #اختبار_الكود",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لشيفرة رمزية تتحول بين صيغ ثم تمر ببطاقة اختبار؛ لا يعرض واجهة CodeGeeX.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/codegeex.png",
+      "photo_sha256": "ff0f9aa49a0556c061e274e2abfd11eccd6894d639c9c9f2071d43de990306df"
     },
     {
       "post_id": "telegram-tool-2390",
@@ -89,19 +120,25 @@
       "tool_name": "Amazon Q Developer",
       "status": "draft",
       "approved_for_publication": false,
-      "official_url": "https://aws.amazon.com/q/developer",
+      "official_url": "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
       "source_urls": [
         "https://aws.amazon.com/q/developer",
-        "https://aws.amazon.com/q/developer/pricing/",
+        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html",
         "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
-        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html"
+        "https://kiro.dev/docs/upgrade-guides/migrating-from-q-developer/"
       ],
       "review_notes": [
-        "تنبيه الحالة أساسي: التسجيلات الجديدة متوقفة وفق تدقيق 2026-12-12.",
-        "أعد التحقق من الموعد والتفاصيل قبل النشر؛ سجل القاعدة يذكر انتهاء دعم إضافات IDE والاشتراكات المدفوعة في 2027-04-30."
+        "أعيد التحقق من إعلان AWS الرسمي: نهاية دعم إضافات IDE والاشتراكات المدفوعة في 2027-04-30؛ توقفت حسابات Free والاشتراكات الجديدة في 2026-05-15؛ الاشتراك Pro النشط يستطيع إضافة مستخدمين.",
+        "Amazon Q Developer داخل AWS Management Console وبعض تجارب AWS الأولى غير متأثرة. دليل Kiro الحالي (محدّث 2026-08-04) يوضح الانتقال والفروق؛ Visual Studio وEclipse ليس لهما مكوّنا Kiro أصليان وفق الدليل.",
+        "الصورة رسم توضيحي لا لقطة من AWS أو Kiro. المنشور تنبيه تخطيط، لا إعلان توقف كل خدمات Amazon Q، وما زال draft وغير معتمد وغير مجدول ولم يُرسل."
       ],
-      "text": "⚠️ Amazon Q Developer\n\nمساعد برمجة من AWS للتطوير والمهام السحابية.\n\nتنبيه مهم وفق تدقيق القاعدة بتاريخ 12-12-2026: التسجيلات الجديدة متوقفة، ومن المقرر أن ينتهي دعم إضافات IDE والاشتراكات المدفوعة في 30 أبريل 2027. تحقق من أحدث إعلان AWS قبل الاعتماد على الحالة.\n\n🔗 الموقع الرسمي: https://aws.amazon.com/q/developer\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
-      "photo_caption": null
+      "photo_caption": "🧩 خطّط للانتقال قبل نهاية دعم إضافات IDE\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة AWS: بيئة تطوير ومسار انتقال ينتهي بقائمة تحقق.\n\nما الفكرة التعليمية؟\nحدّث جرد الإضافات وسير العمل، واختبر دليل الانتقال إلى Kiro في مشروع تجريبي. تقول AWS إن دعم إضافات IDE والاشتراكات المدفوعة ينتهي 30 أبريل 2027؛ ووقف التسجيلات الجديدة بدأ 15 مايو 2026.\n\nقيد النطاق:\nAWS Console وبعض تجارب AWS الأولى غير متأثرة؛ لا يعني الإعلان توقف جميع خدمات Amazon Q.\n\nمصادر رسمية:\nhttps://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/\nhttps://kiro.dev/docs/upgrade-guides/migrating-from-q-developer/\n#تطوير_البرمجيات #AWS",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لمحطة تطوير وتقويم ومسار انتقال ينتهي بقائمة تحقق؛ لا يعرض واجهة AWS.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/amazon-q.png",
+      "photo_sha256": "571363a6c495320b2deb82ea4b8c1999879ed94404f5656e31ef2e1abc1a3ee4"
     },
     {
       "post_id": "telegram-tool-1880",
@@ -109,17 +146,26 @@
       "tool_name": "Replit",
       "status": "draft",
       "approved_for_publication": false,
-      "official_url": "https://replit.com/",
+      "official_url": "https://docs.replit.com/billing/ai-billing",
       "source_urls": [
         "https://replit.com/",
+        "https://docs.replit.com/features/agent/overview",
+        "https://docs.replit.com/billing/ai-billing",
+        "https://docs.replit.com/help/pricing-and-plans",
         "https://replit.com/pricing"
       ],
       "review_notes": [
-        "لم تُدرج أسعار الخطط المتغيرة في نص المنشور؛ راجع الصفحة الرسمية عند الحاجة إلى ذكرها.",
-        "سجل القاعدة يتضمن وصفًا عامًا؛ لا تضف وعودًا عن الأداء أو جودة المخرجات."
+        "أعيد فحص صفحات Replit: Free Mode مقيد بحصة الخطة؛ Core وPro لهما حدود تتجدد كل خمس ساعات وحد أسبوعي. Power/Max والعمل المدفوع يستخدم تسعير effort-based وتأكيدًا قبل الإجراء المدفوع؛ Planning في Power/Max يُحتسب حتى دون تعديل شيفرة.",
+        "صفحة المساعدة الحالية تقول إن Starter لم يعد متاحًا للبنّائين الجدد منذ 2026-11، وإن أرصدة Replit قد تستخدم لخدمات سحابية كالتطبيقات المنشورة والتخزين وقواعد البيانات. لم ندرج سعر خطة ثابتًا في التعليق.",
+        "الصورة رسم توضيحي لا واجهة Replit. المسودة غير معتمدة وغير مجدولة ولم تُرسل."
       ],
-      "text": "🌐 Replit\n\nمنصة تطوير سحابية تجمع كتابة البرامج والتعاون على المشاريع وإمكانية نشرها.\n\n🔗 الموقع الرسمي: https://replit.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
-      "photo_caption": null
+      "photo_caption": "🧩 من الفكرة إلى نموذج أولي قابل للاختبار\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Replit: فكرة تمر بالتخطيط والبناء والفحص ثم النشر مع علامة تكلفة.\n\nما الفكرة التعليمية؟\nابدأ بخطة قصيرة، راجع المهام ونقاط الحفظ والاختبارات قبل نشر النموذج.\n\nقيد التكلفة:\nFree Mode ضمن حصة الخطة؛ أوضاع Power وMax مدفوعة بتسعير يتبع جهد الطلب وتطلب Replit تأكيد العمل المدفوع. التخطيط فيها يُحتسب كطلب حتى دون تغييرات في الشيفرة؛ افحص الحصة والميزانية قبل المتابعة.\n\nالمصدر الرسمي:\nhttps://docs.replit.com/billing/ai-billing\n#تطوير_الويب #مراجعة_التكلفة",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لفكرة تنتقل إلى خطة ونموذج واختبارات ثم نشر سحابي مع رمز تكلفة؛ لا يعرض واجهة Replit.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/replit.png",
+      "photo_sha256": "9a11d7a518af1d73a851c676c5c456a081eac16a52c7238bb459e30e232e530b"
     },
     {
       "post_id": "telegram-tool-1583",
@@ -127,17 +173,24 @@
       "tool_name": "Factory",
       "status": "draft",
       "approved_for_publication": false,
-      "official_url": "https://factory.com/",
+      "official_url": "https://factory.com/news/frontier-harness",
       "source_urls": [
-        "https://factory.com/",
-        "https://factory.com/pricing"
+        "https://factory.com/news/frontier-harness",
+        "https://factory.com/pricing",
+        "https://docs.factory.com/pricing/individuals"
       ],
       "review_notes": [
-        "الخطة المجانية تتطلب BYO inference وفق لقطة 2026-12-12؛ أعد التحقق من المصطلح والشرط قبل النشر.",
-        "Business وEnterprise بأسعار مخصصة في لقطة قاعدة البيانات."
+        "إعادة التحقق من مقال Droid 1.0: Programmatic Tool Calling يتيح كتابة JavaScript ضمن Script sandbox بلا وصول مستقل للملفات أو الشبكة أو النظام، مع استدعاء الأدوات المصرّح بها.",
+        "مقال الأداء وTerminal-Bench منشور من Factory وبمنهجية الشركة؛ لا نعرض نتائجه كتقييم مستقل. صفحة الأسعار الحالية تعرض Free مع BYO inference، وخطط Pro/Teams مدفوعة؛ لم نثبت سعرًا في التعليق.",
+        "Factory وWarp Factories منتجان مختلفان؛ لا تخلط خططهما. الصورة رسم توضيحي لا واجهة منتج، والمسودة غير معتمدة وغير مجدولة ولم تُرسل."
       ],
-      "text": "🤖 Factory\n\nمنصة لوكلاء برمجيين مستقلين لبناء البرمجيات وصيانتها، مع مهام تشمل كتابة الشيفرة والاختبارات والتوثيق.\n\n🔗 الموقع الرسمي: https://factory.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
-      "photo_caption": null
+      "photo_caption": "🧩 استدعاء الأدوات داخل Script معزول\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Factory: وكيل ينسّق فروعًا وأدوات ثم يعيد النتائج إلى مرحلة المراجعة.\n\nما الفكرة التعليمية؟\nيشرح Droid 1.0 استدعاء الأدوات برمجيًا: يكتب الوكيل JavaScript في sandbox بلا وصول مباشر للملفات أو الشبكة أو النظام؛ ينفذ استدعاءات الأدوات المصرّح بها ثم يلخّصها. راجع الأدوات والناتج والاختبارات.\n\nقيد التكلفة:\nخطة Free تتطلب BYO inference؛ قد يحاسبك مزود النموذج. نتائج الأداء المنشورة من الشركة وليست مقارنة مستقلة.\n\nمصادر رسمية:\nhttps://factory.com/news/frontier-harness\nhttps://factory.com/pricing\n#وكلاء_البرمجة #مراجعة_الكود",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لوكيل ينسّق فروعًا وأدوات ثم يجمع النتائج في قائمة مراجعة؛ لا يعرض واجهة Factory.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/factory.png",
+      "photo_sha256": "1f5f3062d4a9fee9b1bf7f9431986869f9d5876dba5840b5f6b2ba629a562507"
     },
     {
       "post_id": "telegram-tool-1723",
@@ -145,22 +198,33 @@
       "tool_name": "TRAE",
       "status": "draft",
       "approved_for_publication": false,
-      "official_url": "https://www.trae.ai/",
+      "official_url": "https://docs.trae.ai/ide/what-is-trae",
       "source_urls": [
         "https://www.trae.ai/",
-        "https://docs.trae.ai/ide/new-plans-and-billing"
+        "https://docs.trae.ai/ide/what-is-trae",
+        "https://docs.trae.ai/ide/new-plans-and-billing",
+        "https://docs.trae.ai/ide/supported-countries-and-regions",
+        "https://docs.trae.ai/ide/privacy-mode",
+        "https://docs.trae.ai/solo/privacy-mode"
       ],
       "review_notes": [
-        "توفّر الخطط المدفوعة مقيد جغرافيًا وفق سجل القاعدة؛ تحقق من البلد/المنطقة المستهدفة قبل النشر.",
-        "لا تصف الخطة المجانية بأنها تجربة مجانية لخطة Pro."
+        "وثيقة TRAE الحالية تميّز IDE mode للتحرير والتشغيل المباشرين عن SOLO mode الذي يخطط وينفذ خطوات بمساعدة Agent؛ الصياغة تتبع الوثائق الحالية لا أسماء سير العمل القديمة.",
+        "قائمة الإتاحة العامة تذكر اليمن، لكن قائمة البلدان المؤهلة للخدمات المدفوعة لا تذكره؛ خطة Lite لها قائمة أهلية أضيق. وثيقة الخطط تعرض أسعارًا/حصصًا متغيرة، ولم نثبت سعرًا في المنشور.",
+        "Privacy Mode لا يعمل إلا عند تسجيل الدخول. تقول وثيقته إن التفاعلات لا تستخدم للتحليلات أو تحسين المنتج أو التدريب عند تفعيله؛ وتبقى ملفات قاعدة الشيفرة محلية عدا رفع مؤقت لحساب embeddings عند الفهرسة ثم حذف النص الصريح. الفهرسة قيد الإيقاف وقد لا تتاح للجميع؛ لا تعمم «لا تغادر الشيفرة الجهاز».",
+        "الصورة رسم توضيحي لا لقطة واجهة. المسودة غير معتمدة وغير مجدولة ولم تُرسل."
       ],
-      "text": "💻 TRAE\n\nبيئة تطوير للمساعدة في أعمال البرمجة.\n\nتنبيه: توفر الخطط المدفوعة يختلف حسب البلد أو المنطقة؛ تحقّق من الإتاحة محليًا قبل الاشتراك.\n\n🔗 الموقع الرسمي: https://www.trae.ai/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
-      "photo_caption": null
+      "photo_caption": "🧩 اختر بين التحرير المباشر وتفويض المهمة\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة TRAE: مساران للعمل يلتقيان عند الاختبار والمراجعة.\n\nما الفكرة التعليمية؟\nفي IDE mode تحتفظ بالتحكم بالملفات والتنفيذ؛ في SOLO يخطط الوكيل المهمة ويمر بخطوات إنشاء واختبار ومعاينة. راجع التغييرات قبل اعتمادها.\n\nقيد الإتاحة والخصوصية:\nتسرد وثيقة الإتاحة العامة اليمن، لكن قائمة الخدمات المدفوعة لا تدرجه. Privacy Mode يتطلب تسجيل الدخول؛ وقد ترفع الفهرسة الملفات مؤقتًا لحساب embeddings ثم تحذف النص الصريح.\n\nمصادر رسمية:\nhttps://docs.trae.ai/ide/what-is-trae\nhttps://docs.trae.ai/ide/supported-countries-and-regions\nhttps://docs.trae.ai/ide/new-plans-and-billing\nhttps://docs.trae.ai/ide/privacy-mode\n#بيئات_التطوير #الخصوصية",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لمساري تحرير وتفويض مهمة يلتقيان عند الاختبار والمراجعة؛ لا يعرض واجهة TRAE.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/trae.png",
+      "photo_sha256": "a4a019f18b5813fbd5324e69c751e454f3723a8c4e5e99b0cf497f1db2ef985b"
     },
     {
       "post_id": "telegram-tool-1502",
       "tool_id": 1502,
-      "tool_name": "Augment Code",
+      "tool_name": "Augment Code / Cosmos",
       "status": "draft",
       "approved_for_publication": false,
       "official_url": "https://www.augmentcode.com/",
@@ -171,11 +235,17 @@
         "https://www.harness.io/press-and-news/harness-acquires-augment-code"
       ],
       "review_notes": [
-        "سجل قاعدة البيانات يذكر انتقال أصول محددة إلى Harness؛ لا تصف الشركة كلها بأنها انتقلت أو المنتج بأنه متوقف.",
-        "أعد التحقق من الخطط والفريق/المقعد والاستهلاك قبل ذكر الأسعار."
+        "الموقع الحالي ما زال يعرض Cosmos، وحلقاته تصف بوابات جودة بشرية قبل الإجراءات المهمة؛ لا نعرض رسوم الموقع التسويقية بوصفها نتائج مستقلة.",
+        "تدوينة Augment بتاريخ 2026-10-08 تقول إنها اتفقت على بيع أصول مختارة منها Cosmos وAuggie CLI وCode Context Engine إلى Harness، مع انتقال الفريق. بيان Harness يحمل عنوان Acquires Augment Code؛ لا ندمج اختلاف الصياغتين في ادعاء أن الشركة كلها بيعت أو نجزم بجهة التشغيل والدعم الحالية.",
+        "الصورة مخطط توضيحي مرسوم يدويًا لا لقطة Cosmos؛ يلزم التحقق من جهة الخدمة والدعم قبل أي اعتماد. المسودة غير معتمدة وغير مجدولة ولم تُرسل."
       ],
-      "text": "🧠 Augment Code\n\nمساعد برمجي يركّز على فهم سياق المستودع. وتشير البيانات المتاحة إلى وكلاء داخل VS Code وJetBrains يحوّلون تعليمات اللغة الطبيعية إلى تعديلات ومسارات عمل متعددة الخطوات.\n\n🔗 الموقع الرسمي: https://www.augmentcode.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
-      "photo_caption": null
+      "photo_caption": "🧩 من تذكرة إلى تغيير مع مراجعة بشرية\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Cosmos: تذكرة تمر بالتحقيق والتغيير والفحص حتى موافقة شخص.\n\nما الفكرة التعليمية؟\nتصف Augment سيرًا يربط التذكرة بالتغيير والمراجعة والتحقق؛ أبقِ بوابة بشرية قبل دمج أو نشر أي تعديل.\n\nتحديث الحالة:\nأعلنت Augment اتفاقًا لبيع أصول مختارة تشمل Cosmos إلى Harness؛ وما زال موقعها يعرض Cosmos. لا تستنتج بيع الشركة كلها أو ثبات جهة الدعم؛ تحقق من مزود الخدمة.\n\nمصادر رسمية:\nhttps://www.augmentcode.com/\nhttps://www.augmentcode.com/blog/augment-code-next-chapter\n#وكلاء_البرمجة #مراجعة_الكود",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لمسار من تذكرة عبر التحقيق والتغيير والفحص إلى موافقة بشرية؛ لا يعرض واجهة Cosmos.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/augment-cosmos.png",
+      "photo_sha256": "da75ccbc33f0a4d9b4e2fe206283ca2889a5753137a11ab7c867d179502a3476"
     },
     {
       "post_id": "telegram-tool-2180",
@@ -183,18 +253,27 @@
       "tool_name": "Qoder",
       "status": "draft",
       "approved_for_publication": false,
-      "official_url": "https://qoder.com/",
+      "official_url": "https://docs.qoder.com/user-guide/editor/experts-mode",
       "source_urls": [
         "https://qoder.com/",
-        "https://qoder.com/pricing",
-        "https://docs.qoder.com/account/pricing"
+        "https://docs.qoder.com/user-guide/editor/experts-mode",
+        "https://docs.qoder.com/account/pricing",
+        "https://docs.qoder.com/Credits",
+        "https://blog.qoder.com/qoder-community"
       ],
       "review_notes": [
-        "التجربة والأسعار والعروض التمهيدية مؤرخة في لقطة 2026-12-12؛ لا تذكرها دون تحقق حديث.",
-        "تقييم Product Hunt الظاهر في قاعدة البيانات مبني على عينة صغيرة، لذا استُبعد من النص."
+        "وثيقة Experts Mode الحالية تقول إن Lead Agent يجزّئ المهمة ويجدول خبراء حسب الحاجة بالتوازي؛ الخطة قابلة للمراجعة قبل التأكيد، وتأكيد أوامر الطرفية يتبع أذونات التشغيل.",
+        "صفحة الأسعار الحالية تعرض Free وLite وPro وPro+ وUltra، وتنتهي Credits الخطة في نهاية الفترة. دليل Credits يقول إن التقديرات وسيطية/تقريبية وتتغير حسب المهمة والنموذج، والطلبات الفاشلة لا تخصم. لا نعد بعدد طلبات ثابت.",
+        "أعلنت Qoder إتاحة BYOK مجانًا في Community Edition في 2026-04-30، وصفحة الأسعار تدرج BYOK في Free؛ قد يحاسب مزود النموذج المستخدم مباشرة. لم نذكر أسعارًا أو حصصًا ثابتة في التعليق.",
+        "الصورة رسم توضيحي لا واجهة Qoder. المسودة غير معتمدة وغير مجدولة ولم تُرسل."
       ],
-      "text": "🧩 Qoder\n\nبيئة تطوير ذكية للمبرمجين، تتضمن اقتراحات للشيفرة وأدوات للتعاون والاختبارات الآلية. للتحقق من الخطط والعروض الحالية، راجع صفحة الأسعار الرسمية.\n\n🔗 الموقع الرسمي: https://qoder.com/\nهل جرّبتها؟ شارك تجربتك.\n#مساعدات_البرمجة #أدوات_الذكاء_الاصطناعي",
-      "photo_caption": null
+      "photo_caption": "🧩 قسّم المهمة المعقدة ثم راجع الخطة\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Qoder: مهمة تتوزع على البحث والشيفرة والاختبار ثم يعود الناتج للمراجعة البشرية.\n\nما الفكرة التعليمية؟\nيقسم Experts Mode العمل بين Lead Agent وخبراء متوازيين؛ راجع الخطة، وأكّد التنفيذ، وافحص التغييرات والاختبارات. تأكيد أوامر الطرفية يتبع أذوناتك.\n\nقيد التكلفة:\nCredits تتغير حسب المهمة والنموذج، وتقديرات الصفحة إرشادية. Credits الخطة تنتهي بنهاية دورة الفوترة؛ لا تعدد ثابتًا للطلبات.\n\nمصادر رسمية:\nhttps://docs.qoder.com/user-guide/editor/experts-mode\nhttps://docs.qoder.com/Credits\n#وكلاء_البرمجة #اختبار_البرمجيات",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لمهمة تتفرع إلى البحث والشيفرة والاختبار ثم تعود للمراجعة البشرية؛ لا يعرض واجهة Qoder.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/qoder.png",
+      "photo_sha256": "ac8598de107f334998dfeeb73bfd2b6fbd35db69550fa73ba509004f5122e1ea"
     }
   ]
 }

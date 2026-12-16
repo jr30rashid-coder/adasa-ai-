@@ -76,9 +76,17 @@ def approved_photo_post(post_id: str = "telegram-photo-post") -> dict[str, objec
 
 
 class PublishQueueValidationTests(unittest.TestCase):
-    def test_cancelled_photo_batch_leaves_no_active_queue_posts(self) -> None:
+    def test_cancelled_photo_batch_stays_excluded_from_active_coding_tool_queue(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
-        self.assertEqual(document["posts"], [])
+        active_posts = document["posts"]
+        self.assertEqual(
+            [post["tool_id"] for post in active_posts],
+            [199, 709, 1263, 1567, 2390, 1880, 1583, 1723, 1502, 2180],
+        )
+        self.assertTrue(
+            all(post["status"] == "approved" and post["approved_for_publication"] is True for post in active_posts)
+        )
+        self.assertTrue(all(post["batch_date"] == "2026-12-16" for post in active_posts))
         self.assertEqual(document["daily_post_limit"], 10)
         self.assertEqual(document["daily_published_history"]["2026-12-14"]["count"], 10)
         cancellation = next(
@@ -87,6 +95,10 @@ class PublishQueueValidationTests(unittest.TestCase):
         )
         self.assertEqual(len(cancellation["cancelled_from_active_queue_post_ids"]), 10)
         self.assertEqual(len(cancellation["delivery_unverified_post_ids"]), 9)
+        self.assertFalse(
+            {post["post_id"] for post in active_posts}
+            & set(cancellation["cancelled_from_active_queue_post_ids"])
+        )
         self.assertEqual(
             cancellation["user_confirmed_published_post_ids"],
             ["telegram-photo-claude-code-2026-12-14"],
@@ -114,7 +126,12 @@ class PublishQueueValidationTests(unittest.TestCase):
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
         source_path = DEFAULT_QUEUE.parents[1] / "drafts" / "telegram_photo_tools_2026-12-14.json"
         source = json.loads(source_path.read_text(encoding="utf-8"))
-        self.assertEqual(document["posts"], [])
+        active_ids = {post["post_id"] for post in document["posts"]}
+        cancelled = next(
+            item for item in document["cancelled_batches"]
+            if item["batch_id"] == "telegram-photo-tools-2026-12-14"
+        )
+        self.assertTrue(active_ids.isdisjoint(cancelled["cancelled_from_active_queue_post_ids"]))
         self.assertEqual(len(source["posts"]), 10)
         self.assertTrue(
             all(post["status"] == "draft" and post["approved_for_publication"] is False for post in source["posts"])

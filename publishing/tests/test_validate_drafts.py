@@ -22,6 +22,8 @@ def r8_draft_document() -> dict[str, object]:
     """Build a minimal R8-shaped fixture to exercise scoped research references."""
     programming = json.loads(DEFAULT_BUNDLE.read_text(encoding="utf-8"))
     post = copy.deepcopy(programming["posts"][0])
+    for photo_field in ("photo_path", "photo_sha256", "photo_caption", "visual_type", "image_description"):
+        post.pop(photo_field, None)
     post.update(
         {
             "post_id": "telegram-tool-12-autogpt",
@@ -86,7 +88,7 @@ class DraftValidationTests(unittest.TestCase):
         self.assertTrue(any("photo_caption exceeds 1024" in error for error in errors))
 
     def test_message_over_4096_characters_is_rejected(self) -> None:
-        document = copy.deepcopy(self.document)
+        document = r8_draft_document()
         document["posts"][0]["text"] = "ا" * 4097
         errors = validate_document(document)
         self.assertTrue(any("text exceeds 4096" in error for error in errors))
