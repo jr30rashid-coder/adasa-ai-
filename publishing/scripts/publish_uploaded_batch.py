@@ -114,7 +114,9 @@ def get_revision_time(revision: str) -> datetime:
     return parse_timestamp(value)
 
 
-def newly_added_auto_posts(previous: dict[str, Any], current: dict[str, Any]) -> list[dict[str, Any]]:
+def newly_added_auto_posts(
+    previous: dict[str, Any], current: dict[str, Any], *, batch_date: date | None = None
+) -> list[dict[str, Any]]:
     previous_posts = previous.get("posts", [])
     current_posts = current.get("posts", [])
     if not isinstance(previous_posts, list) or not isinstance(current_posts, list):
@@ -124,18 +126,36 @@ def newly_added_auto_posts(previous: dict[str, Any], current: dict[str, Any]) ->
         for post in previous_posts
         if isinstance(post, dict) and isinstance(post.get("post_id"), str)
     }
-    return [
-        post
-        for post in current_posts
-        if isinstance(post, dict)
-        and post.get("post_id") not in previous_ids
-        and get_publish_mode(post) == AUTO_PUBLISH_MODE
-    ]
+    eligible_date = batch_date.isoformat() if isinstance(batch_date, date) else None
+    selected: list[dict[str, Any]] = []
+    for post in current_posts:
+        if not isinstance(post, dict) or get_publish_mode(post) != AUTO_PUBLISH_MODE:
+            continue
+        if post.get("delivery_state") == "confirmed_published":
+            continue
+        if eligible_date is not None and post.get("batch_date") != eligible_date:
+            continue
+        post_id = post.get("post_id")
+        is_new = post_id not in previous_ids
+        is_deferred_for_today = (
+            eligible_date is not None
+            and post.get("delivery_state") == "held_for_next_utc_day"
+            and post.get("batch_date") == eligible_date
+        )
+        if is_new or is_deferred_for_today:
+            selected.append(post)
+    return selected
 
 
 def _validate_auto_post_freshness(posts: list[dict[str, Any]], uploaded_at: datetime) -> None:
     for post in posts:
         post_id = post.get("post_id", "unknown")
+        try:
+            batch_day = date.fromisoformat(post["batch_date"])
+        except (KeyError, TypeError, ValueError):
+            raise PublishError(f"{post_id}: batch_date must be a valid UTC date.") from None
+        if batch_day != uploaded_at.astimezone(timezone.utc).date():
+            raise PublishError(f"{post_id}: batch_date must match the UTC queue upload date.")
         try:
             verified_at = date.fromisoformat(post["verified_at"])
         except (KeyError, TypeError, ValueError):
@@ -258,12 +278,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         current_queue = _load_current_queue(args.queue)
         previous_queue = read_queue_at_revision(args.base_sha, args.queue)
-        posts = newly_added_auto_posts(previous_queue, current_queue)
+        uploaded_at = parse_timestamp(args.uploaded_at) if args.uploaded_at else get_revision_time(args.head_sha)
+        posts = newly_added_auto_posts(previous_queue, current_queue, batch_date=uploaded_at.date())
         if not posts:
-            print("No newly added auto-publish posts; no Telegram request was made.")
+            print("No newly added or eligible held auto-publish posts; no Telegram request was made.")
             return 0
 
-        uploaded_at = parse_timestamp(args.uploaded_at) if args.uploaded_at else get_revision_time(args.head_sha)
         _validate_auto_post_freshness(posts, uploaded_at)
         if args.now:
             now = parse_utc_datetime(args.now)

@@ -76,59 +76,29 @@ def approved_photo_post(post_id: str = "telegram-photo-post") -> dict[str, objec
 
 
 class PublishQueueValidationTests(unittest.TestCase):
-    def test_approved_r8_queue_fits_a_two_hour_window(self) -> None:
+    def test_active_queue_contains_only_ten_current_photo_posts(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
-        posts = [post for post in document["posts"] if post.get("publish_at") is not None]
-        expected_tool_ids = [12, 14, 55, 62, 144, 155, 186, 317, 323, 328]
-        self.assertEqual(len(document["posts"]), 20)
-        self.assertEqual([post["tool_id"] for post in posts], expected_tool_ids)
-        self.assertEqual(
-            [post["publish_at"] for post in posts],
-            [
-                "2026-12-14T01:00:00Z",
-                "2026-12-14T01:12:00Z",
-                "2026-12-14T01:24:00Z",
-                "2026-12-14T01:36:00Z",
-                "2026-12-14T01:48:00Z",
-                "2026-12-14T02:00:00Z",
-                "2026-12-14T02:12:00Z",
-                "2026-12-14T02:24:00Z",
-                "2026-12-14T02:36:00Z",
-                "2026-12-14T02:48:00Z",
-            ],
-        )
-        self.assertEqual(document["schedule_revision"]["authorized_by"], "User via Arena")
-        self.assertIn("every 12 minutes", document["schedule_revision"]["reference"])
-        self.assertEqual(document["content_revision"]["authorized_by"], "User via Arena")
-        self.assertIn("replace the ten existing queue texts", document["content_revision"]["reference"])
-        self.assertIn("removed", document["content_revision"]["reference"])
-        self.assertTrue(
-            all(post["status"] == "approved" and post["approved_for_publication"] is True for post in posts)
-        )
-        self.assertTrue(
-            all(
-                post["approval"]["approved_by"] == "User via Arena"
-                and "replace the existing queue text" in post["approval"]["approval_ref"]
-                for post in posts
-            )
-        )
-
-        root = DEFAULT_QUEUE.parents[2]
-        draft_dir = DEFAULT_QUEUE.parents[1] / "drafts"
-        self.assertEqual(list(draft_dir.glob("telegram_tool_*_2026-12-12.json")), [])
-        self.assertTrue((draft_dir / "telegram_tools_2026-12-12.json").is_file())
-        for post in posts:
-            with self.subTest(tool_id=post["tool_id"]):
-                self.assertNotIn("draft_ref", post)
-                research = root / post["research_ref"]
-                comparison = root / post["comparison_ref"]
-                self.assertTrue(research.is_file())
-                self.assertTrue(comparison.is_file())
-                table_rows = [
-                    line for line in comparison.read_text(encoding="utf-8").splitlines() if line.startswith("| **")
-                ]
-                self.assertEqual(len(table_rows), 5)
+        posts = document["posts"]
+        self.assertEqual(len(posts), 10)
+        self.assertTrue(all(post.get("publish_mode") == "auto_within_3h" for post in posts))
+        self.assertTrue(all(post.get("publish_at") is None for post in posts))
+        self.assertEqual(document["daily_post_limit"], 10)
+        self.assertIn("2026-12-14", document["daily_published_history"])
+        self.assertIn("did not delete", document["queue_scope_note"])
+        self.assertEqual(sum(post.get("delivery_state") == "confirmed_published" for post in posts), 1)
+        self.assertEqual(sum(post.get("delivery_state") == "held_for_next_utc_day" for post in posts), 9)
         self.assertEqual(validate_queue(document), [])
+
+    def test_daily_post_limit_must_be_an_integer_ten(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        document["daily_post_limit"] = 10.0
+        self.assertTrue(any("daily_post_limit must be 10" in error for error in validate_queue(document)))
+
+    def test_unrecognized_delivery_state_is_reported_without_crashing(self) -> None:
+        document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
+        document["posts"][0]["delivery_state"] = []
+        errors = validate_queue(document)
+        self.assertTrue(any("delivery_state is not recognized" in error for error in errors))
 
     def test_explicitly_approved_photo_batch_is_queued_in_auto_mode(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
@@ -157,6 +127,18 @@ class PublishQueueValidationTests(unittest.TestCase):
                 for post in posts
             )
         )
+        claude = next(post for post in posts if post["tool_name"] == "Claude Code")
+        self.assertEqual(claude["delivery_state"], "confirmed_published")
+        self.assertEqual(claude["batch_date"], "2026-12-14")
+        self.assertTrue(
+            all(
+                post["delivery_state"] == "held_for_next_utc_day"
+                and post["batch_date"] == "2026-12-15"
+                for post in posts
+                if post["tool_name"] != "Claude Code"
+            )
+        )
+        self.assertEqual(document["daily_published_history"]["2026-12-14"]["count"], 9)
         descript = next(post for post in posts if post["tool_name"] == "Descript")
         self.assertEqual(descript["tool_id"], 9108)
         self.assertIsNone(descript["database_tool_id"])

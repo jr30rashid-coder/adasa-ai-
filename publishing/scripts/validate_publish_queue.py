@@ -19,6 +19,7 @@ SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL_RE = re.compile(r"https?://[^\s<>]+")
 MAX_VERIFICATION_AGE_DAYS = 30
+MAX_DAILY_POSTS = 10
 SLOT_INTERVAL_MINUTES = 12
 AUTO_PUBLISH_MODE = "auto_within_3h"
 TRAILING_URL_PUNCTUATION = ".,!?;:)]}»،؛؟"
@@ -97,6 +98,36 @@ def validate_queue(document: object) -> list[str]:
         if _valid_date(snapshot.get("audit_date")) is None:
             errors.append("source_snapshot.audit_date must use YYYY-MM-DD.")
 
+    daily_post_limit = document.get("daily_post_limit", MAX_DAILY_POSTS)
+    if (
+        isinstance(daily_post_limit, bool)
+        or not isinstance(daily_post_limit, int)
+        or daily_post_limit != MAX_DAILY_POSTS
+    ):
+        errors.append(f"daily_post_limit must be {MAX_DAILY_POSTS}.")
+
+    daily_counts: dict[date, int] = {}
+    history = document.get("daily_published_history", {})
+    if not isinstance(history, dict):
+        errors.append("daily_published_history must be an object when provided.")
+    else:
+        for day_text, record in history.items():
+            day = _valid_date(day_text)
+            if day is None:
+                errors.append(f"daily_published_history key {day_text!r} must be an ISO UTC date.")
+                continue
+            if not isinstance(record, dict):
+                errors.append(f"daily_published_history[{day_text}] must be an object.")
+                continue
+            count = record.get("count")
+            if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+                errors.append(f"daily_published_history[{day_text}].count must be a non-negative integer.")
+                continue
+            if not isinstance(record.get("note"), str) or not record["note"].strip():
+                errors.append(f"daily_published_history[{day_text}].note is required.")
+                continue
+            daily_counts[day] = count
+
     posts = document.get("posts")
     if not isinstance(posts, list):
         return errors + ["posts must be an array."]
@@ -144,14 +175,25 @@ def validate_queue(document: object) -> list[str]:
             errors.append(f"{prefix}.publish_mode must be 'scheduled' or '{AUTO_PUBLISH_MODE}'.")
 
         scheduled_at: datetime | None = None
+        planned_day: date | None = None
         if publish_mode == AUTO_PUBLISH_MODE:
             if post.get("publish_at") is not None:
                 errors.append(f"{prefix}.publish_at must be omitted for {AUTO_PUBLISH_MODE} posts.")
+            planned_day = _valid_date(post.get("batch_date"))
+            if planned_day is None:
+                errors.append(f"{prefix}.batch_date must use YYYY-MM-DD for {AUTO_PUBLISH_MODE} posts.")
+            delivery_state = post.get("delivery_state")
+            if delivery_state is not None and (
+                not isinstance(delivery_state, str)
+                or delivery_state not in {"confirmed_published", "held_for_next_utc_day"}
+            ):
+                errors.append(f"{prefix}.delivery_state is not recognized for an auto-publish post.")
         else:
             scheduled_at = parse_utc_datetime(post.get("publish_at"))
             if scheduled_at is None:
                 errors.append(f"{prefix}.publish_at must be a UTC ISO timestamp ending in Z.")
             else:
+                planned_day = scheduled_at.date()
                 if scheduled_at.minute % SLOT_INTERVAL_MINUTES != 0 or scheduled_at.second != 0 or scheduled_at.microsecond != 0:
                     errors.append(
                         f"{prefix}.publish_at must be on a UTC {SLOT_INTERVAL_MINUTES}-minute boundary "
@@ -171,6 +213,8 @@ def validate_queue(document: object) -> list[str]:
                         errors.append(
                             f"{prefix}.verified_at is more than {MAX_VERIFICATION_AGE_DAYS} days before publish_at; re-verify first."
                         )
+        if planned_day is not None:
+            daily_counts[planned_day] = daily_counts.get(planned_day, 0) + 1
 
         approval = post.get("approval")
         if not isinstance(approval, dict):
@@ -296,6 +340,12 @@ def validate_queue(document: object) -> list[str]:
                     errors.append(f"{prefix}.{field_name} may contain only HTTPS links.")
                 elif official_urls and not _matches_any_official_site(text_url, official_urls):
                     errors.append(f"{prefix}.{field_name} contains a non-official link: {text_url}.")
+
+    for day, count in sorted(daily_counts.items()):
+        if count > MAX_DAILY_POSTS:
+            errors.append(
+                f"UTC date {day.isoformat()} has {count} queued or historical post(s), above the daily limit of {MAX_DAILY_POSTS}."
+            )
 
     return errors
 
