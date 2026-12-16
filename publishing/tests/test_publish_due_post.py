@@ -81,10 +81,11 @@ class PublishQueueValidationTests(unittest.TestCase):
         active_posts = document["posts"]
         tool_ids = [199, 709, 1263, 1567, 2390, 1880, 1583, 1723, 1502, 2180]
         self.assertEqual([post["tool_id"] for post in active_posts], tool_ids)
-        self.assertEqual(
-            [post["post_id"] for post in active_posts],
-            [f"telegram-tool-{tool_id}-retry-2026-12-16" for tool_id in tool_ids],
-        )
+        expected_ids = [
+            "telegram-tool-199-retry-2026-12-16",
+            *[f"telegram-tool-{tool_id}-edu-retry-2026-12-16" for tool_id in tool_ids[1:]],
+        ]
+        self.assertEqual([post["post_id"] for post in active_posts], expected_ids)
         self.assertEqual(
             [post["retry_of"] for post in active_posts],
             [f"telegram-tool-{tool_id}" for tool_id in tool_ids],
@@ -93,24 +94,42 @@ class PublishQueueValidationTests(unittest.TestCase):
             all(post["status"] == "approved" and post["approved_for_publication"] is True for post in active_posts)
         )
         self.assertTrue(all(post["batch_date"] == "2026-12-16" for post in active_posts))
+        self.assertEqual(active_posts[0]["delivery_state"], "confirmed_published")
+        self.assertEqual(active_posts[0]["delivery_workflow_run_id"], 49834140919)
         self.assertTrue(document["delivery_retry"]["confirmed_no_delivery_by_user"])
         self.assertEqual(document["daily_post_limit"], 10)
         self.assertEqual(document["daily_published_history"]["2026-12-14"]["count"], 10)
-        cancellation = next(
+
+        previous_cancellation = next(
             item for item in document["cancelled_batches"]
             if item["batch_id"] == "telegram-photo-tools-2026-12-14"
         )
-        self.assertEqual(len(cancellation["cancelled_from_active_queue_post_ids"]), 10)
-        self.assertEqual(len(cancellation["delivery_unverified_post_ids"]), 9)
+        self.assertEqual(len(previous_cancellation["cancelled_from_active_queue_post_ids"]), 10)
+        self.assertEqual(len(previous_cancellation["delivery_unverified_post_ids"]), 9)
         self.assertFalse(
             {post["post_id"] for post in active_posts}
-            & set(cancellation["cancelled_from_active_queue_post_ids"])
+            & set(previous_cancellation["cancelled_from_active_queue_post_ids"])
         )
         self.assertEqual(
-            cancellation["user_confirmed_published_post_ids"],
+            previous_cancellation["user_confirmed_published_post_ids"],
             ["telegram-photo-claude-code-2026-12-14"],
         )
-        self.assertIn("No Telegram messages were deleted", document["queue_scope_note"])
+
+        superseded = next(
+            item for item in document["cancelled_batches"]
+            if item["batch_id"] == "telegram-coding-tools-short-captions-superseded-2026-12-16"
+        )
+        self.assertEqual(
+            superseded["cancelled_from_active_queue_post_ids"],
+            [f"telegram-tool-{tool_id}-retry-2026-12-16" for tool_id in tool_ids[1:]],
+        )
+        self.assertEqual(superseded["user_confirmed_published_post_ids"], [expected_ids[0]])
+        self.assertEqual(
+            document["educational_revision"]["new_post_ids"],
+            expected_ids[1:],
+        )
+        self.assertEqual(document["educational_revision"]["prior_cancelled_workflow_run_id"], 49834140919)
+        self.assertIn("nine new IDs", document["queue_scope_note"])
         self.assertEqual(validate_queue(document), [])
 
     def test_daily_post_limit_must_be_an_integer_ten(self) -> None:

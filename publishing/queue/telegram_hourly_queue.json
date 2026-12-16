@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "campaign": "Adasa AI — Telegram coding-tool photo batch (recovery 2026-12-16)",
+  "campaign": "Adasa AI — Telegram coding-tool educational revisions (2026-12-16)",
   "platform": "telegram",
   "timezone": "UTC",
   "schedule": "Daily publication cap: 10 posts per UTC date. Send approved new IDs on queue upload, in queue order, at intervals up to 12 minutes and within three hours. Posts held by the daily cap are eligible only on their assigned batch_date; no late catch-up and no automatic retry of previously known IDs.",
@@ -46,10 +46,13 @@
         "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
       },
       "retry_of": "telegram-tool-199",
-      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
+      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel.",
+      "delivery_state": "confirmed_published",
+      "delivery_workflow_run_id": 49834140919,
+      "delivery_confirmation_note": "User provided a Telegram screenshot and confirmed this Tabnine post appeared. No Telegram message_id was available."
     },
     {
-      "post_id": "telegram-tool-709-retry-2026-12-16",
+      "post_id": "telegram-tool-709-edu-retry-2026-12-16",
       "tool_id": 709,
       "tool_name": "Grok Build (formerly Cursor)",
       "status": "approved",
@@ -59,7 +62,7 @@
         "https://grok.com/news/cursor-is-now-grok-build",
         "https://docs.grok.com/build/agents-window/get-started/quickstart.md"
       ],
-      "photo_caption": "🧩 اطلب خطة قبل تعديل متعدد الملفات\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Grok Build: مجلد مشروع وبطاقات خطة تتبعها تغييرات وفحص.\n\nما الفكرة التعليمية؟\nفي Plan Mode يبحث الوكيل في المستودع، يطرح أسئلة توضيحية ويضع خطة تنتظر موافقتك قبل التنفيذ؛ راجع diff وشغّل الاختبارات بعد ذلك.\n\nالمصدر الرسمي:\nhttps://docs.grok.com/build/agents-window/get-started/quickstart.md\n#مساعدات_البرمجة #مراجعة_الكود",
+      "photo_caption": "🎓 درس: حوّل الطلب العام إلى خطة قابلة للمراجعة\n\nالصورة رسم توضيحي لا واجهة Grok Build: مشروع ثم خطة فتغييرات وفحص.\n\nفي Plan Mode يبحث الوكيل في المستودع، ويسأل عن النقاط الغامضة، ثم يعرض خطة تنتظر موافقتك قبل البناء.\n\nمثال تدريبي: بدل «حسّن البحث»، قل «أظهر رسالة مفهومة عند عدم وجود نتائج، ولا تغيّر واجهة API».\n١) اذكر النتيجة والقيود.\n٢) راجع الملفات والخطوات والاختبارات المقترحة.\n٣) أجب عن أسئلة التوضيح وعدّل الخطة قبل الموافقة.\n٤) بعد التنفيذ افحص diff واختبر حالتي وجود النتائج وعدمها.\n\nالدرس: الخطة تقلل سوء الفهم، لكنها لا تثبت صحة الكود؛ المراجعة والاختبار ضروريان.\nالمصدر الرسمي: https://docs.grok.com/build/agents-window/get-started/quickstart.md\n#مساعدات_البرمجة #مراجعة_الكود",
       "verified_at": "2026-12-12",
       "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
       "visual_type": "illustration",
@@ -74,14 +77,16 @@
       "batch_date": "2026-12-16",
       "approval": {
         "approved_by": "User via Arena",
-        "approved_at": "2026-12-16T14:57:06Z",
-        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+        "approved_at": "2026-12-16T17:41:54Z",
+        "approval_ref": "Explicit user instruction in Arena to start publishing after the educational revisions were presented."
       },
       "retry_of": "telegram-tool-709",
-      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
+      "revised_from": "telegram-tool-709-retry-2026-12-16",
+      "revision_reason": "Educational rewrite requested after feedback on the short caption; new post ID ensures the corrected publisher selects this revised copy only.",
+      "retry_reason": "Replacement educational caption for a post in the batch whose delivery was not confirmed; the prior workflow run 49834140919 was cancelled before the next planned 12-minute slot. Do not rerun that workflow."
     },
     {
-      "post_id": "telegram-tool-1263-retry-2026-12-16",
+      "post_id": "telegram-tool-1263-edu-retry-2026-12-16",
       "tool_id": 1263,
       "tool_name": "Warp",
       "status": "approved",
@@ -92,7 +97,7 @@
         "https://docs.warp.dev/support-and-community/privacy-and-security/privacy/",
         "https://docs.warp.dev/support-and-community/plans-and-billing/pricing-faqs/"
       ],
-      "photo_caption": "🧩 افهم الأمر قبل تشغيله\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Warp: رسالة خطأ ومشروع تحت الفحص، ثم شخص يراجع اقتراحًا.\n\nما الفكرة التعليمية؟\nاطلب تفسير الخطأ وأمر تشخيص محدودًا؛ افحص المسار والصلاحيات والأثر قبل التنفيذ، ثم تحقق من النتيجة.\n\nقيد البيانات:\nترسل المطالبات والسياق إلى مزود النموذج المختار. سجل الطرفية الشخصية يتبع إعداد المزامنة، وعمليات Warp Factories السحابية تحفظ النصوص والمرفقات والمخرجات؛ لا تعمم ZDR على كل إعداد.\n\nالمصدر الرسمي:\nhttps://docs.warp.dev/agents/getting-started/faqs/\n#الطرفية #مراجعة_الأوامر",
+      "photo_caption": "🎓 درس: شخّص خطأ الطرفية قبل تنفيذ إصلاح\n\nالصورة رسم توضيحي لا واجهة Warp: خطأ ثم فحص للمشروع فاقتراح يراجعه شخص.\n\nابدأ بتفسير الخطأ، واطلب أمرًا للقراءة فقط. مثال: عند «رفض الإذن»، افحص المسار والصلاحية قبل تغيير إعدادات النظام.\n١) احذف المفاتيح والأسرار من السجل قبل إرساله.\n٢) اقرأ الأمر المقترح وافهم أثره؛ لا تشغّل حذفًا أو تغيير صلاحيات واسعًا لمجرد أن الوكيل اقترحه.\n٣) نفّذ تشخيصًا محدودًا، ثم افحص المخرجات ورمز الخروج.\n٤) بعد فهم السبب، طبّق إصلاحًا ضيقًا وأعد الاختبار.\n\nتنبيه: المطالبة والسياق يذهبان إلى مزود النموذج المختار؛ لا تلصق بيانات حساسة.\nمصادر رسمية:\nhttps://docs.warp.dev/agents/getting-started/faqs/\nhttps://docs.warp.dev/support-and-community/privacy-and-security/privacy/\n#الطرفية #مراجعة_الأوامر",
       "verified_at": "2026-12-12",
       "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
       "visual_type": "illustration",
@@ -106,14 +111,16 @@
       "batch_date": "2026-12-16",
       "approval": {
         "approved_by": "User via Arena",
-        "approved_at": "2026-12-16T14:57:06Z",
-        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+        "approved_at": "2026-12-16T17:41:54Z",
+        "approval_ref": "Explicit user instruction in Arena to start publishing after the educational revisions were presented."
       },
       "retry_of": "telegram-tool-1263",
-      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
+      "revised_from": "telegram-tool-1263-retry-2026-12-16",
+      "revision_reason": "Educational rewrite requested after feedback on the short caption; new post ID ensures the corrected publisher selects this revised copy only.",
+      "retry_reason": "Replacement educational caption for a post in the batch whose delivery was not confirmed; the prior workflow run 49834140919 was cancelled before the next planned 12-minute slot. Do not rerun that workflow."
     },
     {
-      "post_id": "telegram-tool-1567-retry-2026-12-16",
+      "post_id": "telegram-tool-1567-edu-retry-2026-12-16",
       "tool_id": 1567,
       "tool_name": "CodeGeeX",
       "status": "approved",
@@ -124,7 +131,7 @@
         "https://github.com/CodeGeeX/codegeex-vscode-extension",
         "https://github.com/zai-org/CodeGeeX"
       ],
-      "photo_caption": "🧩 الترجمة البرمجية تحتاج اختبارًا\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة CodeGeeX: مقطع شيفرة يتحول إلى صيغة أخرى ثم يمر بالاختبار.\n\nما الفكرة التعليمية؟\nترجم دالة صغيرة، وقارن أنواع البيانات ومعالجة الأخطاء والحالات الحدّية؛ ثم شغّل اختبارات في اللغة الهدف. تطابق الشكل لا يثبت تطابق السلوك.\n\nقيد الإصدار:\nتعرض صفحة Marketplace الإصدار 2.27.6 وقت التحقق؛ لا يثبت ذلك أنه الأحدث أو أنه يصف النموذج الحالي.\n\nمصادر رسمية:\nhttps://marketplace.visualstudio.com/items?itemName=aminer.codegeex\nhttps://github.com/CodeGeeX/codegeex-vscode-extension\n#البرمجة #اختبار_الكود",
+      "photo_caption": "🎓 درس: ترجمة الكود لا تعني حفظ سلوكه\n\nالصورة رسم توضيحي لا واجهة CodeGeeX: شيفرة تنتقل إلى لغة أخرى ثم تُختبر.\n\nقد يقترح CodeGeeX ترجمة للشيفرة؛ لكن اختلاف اللغة قد يغيّر السلوك حتى لو تشابهت الصياغة.\n\nمثال تدريبي: عند ترجمة دالة تتحقق من قيمة إدخال، لا تقارن شكل الشيفرة فقط.\n١) ترجم دالة واحدة وحدد أنواع البيانات والقيم الفارغة صراحة.\n٢) اكتب حالات للاختبار: إدخال صحيح، فارغ، حدّي، وخاطئ.\n٣) شغّل الاختبارات باللغة الهدف وقارن النتائج والسلوك.\n٤) راجع تحويل الأنواع، والتقريب، ومعالجة الأخطاء؛ اختلاف صغير قد يغيّر النتيجة.\n\nالخلاصة: تعامل مع اقتراح الترجمة كمسودة، ثم أثبت تكافؤ السلوك بالاختبار.\nالمصدر الرسمي: https://marketplace.visualstudio.com/items?itemName=aminer.codegeex\n#البرمجة #اختبار_الكود",
       "verified_at": "2026-12-12",
       "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
       "visual_type": "illustration",
@@ -139,14 +146,16 @@
       "batch_date": "2026-12-16",
       "approval": {
         "approved_by": "User via Arena",
-        "approved_at": "2026-12-16T14:57:06Z",
-        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+        "approved_at": "2026-12-16T17:41:54Z",
+        "approval_ref": "Explicit user instruction in Arena to start publishing after the educational revisions were presented."
       },
       "retry_of": "telegram-tool-1567",
-      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
+      "revised_from": "telegram-tool-1567-retry-2026-12-16",
+      "revision_reason": "Educational rewrite requested after feedback on the short caption; new post ID ensures the corrected publisher selects this revised copy only.",
+      "retry_reason": "Replacement educational caption for a post in the batch whose delivery was not confirmed; the prior workflow run 49834140919 was cancelled before the next planned 12-minute slot. Do not rerun that workflow."
     },
     {
-      "post_id": "telegram-tool-2390-retry-2026-12-16",
+      "post_id": "telegram-tool-2390-edu-retry-2026-12-16",
       "tool_id": 2390,
       "tool_name": "Amazon Q Developer",
       "status": "approved",
@@ -158,7 +167,7 @@
         "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
         "https://kiro.dev/docs/upgrade-guides/migrating-from-q-developer/"
       ],
-      "photo_caption": "🧩 خطّط للانتقال قبل نهاية دعم إضافات IDE\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة AWS: بيئة تطوير ومسار انتقال ينتهي بقائمة تحقق.\n\nما الفكرة التعليمية؟\nحدّث جرد الإضافات وسير العمل، واختبر دليل الانتقال إلى Kiro في مشروع تجريبي. تقول AWS إن دعم إضافات IDE والاشتراكات المدفوعة ينتهي 30 أبريل 2027؛ ووقف التسجيلات الجديدة بدأ 15 مايو 2026.\n\nقيد النطاق:\nAWS Console وبعض تجارب AWS الأولى غير متأثرة؛ لا يعني الإعلان توقف جميع خدمات Amazon Q.\n\nمصادر رسمية:\nhttps://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/\nhttps://kiro.dev/docs/upgrade-guides/migrating-from-q-developer/\n#تطوير_البرمجيات #AWS",
+      "photo_caption": "🎓 درس: خطّط لهجرة إضافة IDE دون تعطيل الفريق\n\nالصورة رسم توضيحي لا واجهة AWS أو Kiro: جرد، اختبار انتقال، وقائمة تحقق.\n\nتقول AWS إن دعم إضافات Amazon Q Developer في IDE والاشتراكات المدفوعة ينتهي 30 أبريل 2027؛ ولا يعني ذلك توقف كل Amazon Q، فبعض خدمات Console والتجارب الأولى مستثناة.\n\nمثال تدريبي: اختر مهمة يستخدمها فريقك، مثل إنشاء اختبار لوحدة.\nخطة الانتقال:\n١) اجرد المحررات والإضافات والإعدادات وسير العمل المرتبط بها.\n٢) اتبع دليل الانتقال إلى Kiro في مشروع تجريبي.\n٣) أعد تنفيذ مهمة واحدة، وقارن التغييرات وشغّل الاختبارات.\n٤) سجّل الفروق وخطة الرجوع قبل نقل بقية الفريق.\n\nالدرس: اختبر التوافق قبل التعميم؛ تشابه اسمَي الأداتين لا يضمن تطابق سير العمل.\nمصادر رسمية:\nhttps://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/\nhttps://kiro.dev/docs/upgrade-guides/migrating-from-q-developer/\n#AWS #تطوير_البرمجيات",
       "verified_at": "2026-12-12",
       "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
       "visual_type": "illustration",
@@ -174,14 +183,16 @@
       "batch_date": "2026-12-16",
       "approval": {
         "approved_by": "User via Arena",
-        "approved_at": "2026-12-16T14:57:06Z",
-        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+        "approved_at": "2026-12-16T17:41:54Z",
+        "approval_ref": "Explicit user instruction in Arena to start publishing after the educational revisions were presented."
       },
       "retry_of": "telegram-tool-2390",
-      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
+      "revised_from": "telegram-tool-2390-retry-2026-12-16",
+      "revision_reason": "Educational rewrite requested after feedback on the short caption; new post ID ensures the corrected publisher selects this revised copy only.",
+      "retry_reason": "Replacement educational caption for a post in the batch whose delivery was not confirmed; the prior workflow run 49834140919 was cancelled before the next planned 12-minute slot. Do not rerun that workflow."
     },
     {
-      "post_id": "telegram-tool-1880-retry-2026-12-16",
+      "post_id": "telegram-tool-1880-edu-retry-2026-12-16",
       "tool_id": 1880,
       "tool_name": "Replit",
       "status": "approved",
@@ -194,7 +205,7 @@
         "https://docs.replit.com/help/pricing-and-plans",
         "https://replit.com/pricing"
       ],
-      "photo_caption": "🧩 من الفكرة إلى نموذج أولي قابل للاختبار\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Replit: فكرة تمر بالتخطيط والبناء والفحص ثم النشر مع علامة تكلفة.\n\nما الفكرة التعليمية؟\nابدأ بخطة قصيرة، راجع المهام ونقاط الحفظ والاختبارات قبل نشر النموذج.\n\nقيد التكلفة:\nFree Mode ضمن حصة الخطة؛ أوضاع Power وMax مدفوعة بتسعير يتبع جهد الطلب وتطلب Replit تأكيد العمل المدفوع. التخطيط فيها يُحتسب كطلب حتى دون تغييرات في الشيفرة؛ افحص الحصة والميزانية قبل المتابعة.\n\nالمصدر الرسمي:\nhttps://docs.replit.com/billing/ai-billing\n#تطوير_الويب #مراجعة_التكلفة",
+      "photo_caption": "🎓 درس: ابنِ أصغر نسخة قابلة للاختبار قبل النشر\n\nالصورة رسم توضيحي لا واجهة Replit: فكرة ثم خطة وبناء وفحص وتكلفة.\n\nمثال تدريبي: قائمة مهام بثلاث حالات. اطلب من Agent عرض خطة قبل البناء، ثم:\n١) راجع الحقول والصفحات والمهام المقترحة وصحح النطاق.\n٢) اختبر إضافة مهمة، ورفض العنوان الفارغ، وتغيير الحالة.\n٣) افحص المعاينة والاختبارات قبل قرار النشر؛ لا يكفي أن تبدو الصفحة جيدة.\n٤) راجع الحصة والتكلفة قبل متابعة العمل المدفوع.\n\nقيد مهم: Free Mode محدود بحصة الخطة؛ Power وMax يعتمدان على جهد المهمة، وقد تُحتسب الخطة حتى دون تعديل الشيفرة.\nمصادر رسمية:\nhttps://docs.replit.com/features/agent/overview\nhttps://docs.replit.com/billing/ai-billing\n#تطوير_الويب #اختبار_البرمجيات",
       "verified_at": "2026-12-12",
       "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
       "visual_type": "illustration",
@@ -209,14 +220,16 @@
       "batch_date": "2026-12-16",
       "approval": {
         "approved_by": "User via Arena",
-        "approved_at": "2026-12-16T14:57:06Z",
-        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+        "approved_at": "2026-12-16T17:41:54Z",
+        "approval_ref": "Explicit user instruction in Arena to start publishing after the educational revisions were presented."
       },
       "retry_of": "telegram-tool-1880",
-      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
+      "revised_from": "telegram-tool-1880-retry-2026-12-16",
+      "revision_reason": "Educational rewrite requested after feedback on the short caption; new post ID ensures the corrected publisher selects this revised copy only.",
+      "retry_reason": "Replacement educational caption for a post in the batch whose delivery was not confirmed; the prior workflow run 49834140919 was cancelled before the next planned 12-minute slot. Do not rerun that workflow."
     },
     {
-      "post_id": "telegram-tool-1583-retry-2026-12-16",
+      "post_id": "telegram-tool-1583-edu-retry-2026-12-16",
       "tool_id": 1583,
       "tool_name": "Factory",
       "status": "approved",
@@ -227,7 +240,7 @@
         "https://factory.com/pricing",
         "https://docs.factory.com/pricing/individuals"
       ],
-      "photo_caption": "🧩 استدعاء الأدوات داخل Script معزول\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Factory: وكيل ينسّق فروعًا وأدوات ثم يعيد النتائج إلى مرحلة المراجعة.\n\nما الفكرة التعليمية؟\nيشرح Droid 1.0 استدعاء الأدوات برمجيًا: يكتب الوكيل JavaScript في sandbox بلا وصول مباشر للملفات أو الشبكة أو النظام؛ ينفذ استدعاءات الأدوات المصرّح بها ثم يلخّصها. راجع الأدوات والناتج والاختبارات.\n\nقيد التكلفة:\nخطة Free تتطلب BYO inference؛ قد يحاسبك مزود النموذج. نتائج الأداء المنشورة من الشركة وليست مقارنة مستقلة.\n\nمصادر رسمية:\nhttps://factory.com/news/frontier-harness\nhttps://factory.com/pricing\n#وكلاء_البرمجة #مراجعة_الكود",
+      "photo_caption": "🎓 درس: ماذا يعني استدعاء الأدوات داخل Script؟\n\nالصورة رسم توضيحي لا واجهة Factory: وكيل ينسّق أدوات ثم يعيد النتائج للمراجعة.\n\nفي Droid 1.0 يكتب الوكيل JavaScript داخل sandbox لاستدعاء الأدوات المصرّح بها ثم يلخّص النتائج؛ لا يملك الـScript وصولًا مباشرًا للملفات أو الشبكة أو النظام.\n\nتعلّمها بمثال: إن كانت الأدوات المسموح بها تفحص التذاكر والاختبارات، اطلب تقريرًا عن تذكرة محددة ثم تحقق من نتيجة الاختبار.\n١) راجع الأدوات المصرّح بها قبل التشغيل.\n٢) افحص المدخلات والاستدعاءات والنتائج، لا الملخص وحده.\n٣) شغّل الاختبارات وراجع التغييرات قبل الدمج.\n\nالعزل يقيّد الـScript، لكنه لا يلغي ضرورة ضبط صلاحيات الأدوات التي يستدعيها.\nالمصدر الرسمي: https://factory.com/news/frontier-harness\n#وكلاء_البرمجة #مراجعة_الكود",
       "verified_at": "2026-12-12",
       "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
       "visual_type": "illustration",
@@ -242,14 +255,16 @@
       "batch_date": "2026-12-16",
       "approval": {
         "approved_by": "User via Arena",
-        "approved_at": "2026-12-16T14:57:06Z",
-        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+        "approved_at": "2026-12-16T17:41:54Z",
+        "approval_ref": "Explicit user instruction in Arena to start publishing after the educational revisions were presented."
       },
       "retry_of": "telegram-tool-1583",
-      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
+      "revised_from": "telegram-tool-1583-retry-2026-12-16",
+      "revision_reason": "Educational rewrite requested after feedback on the short caption; new post ID ensures the corrected publisher selects this revised copy only.",
+      "retry_reason": "Replacement educational caption for a post in the batch whose delivery was not confirmed; the prior workflow run 49834140919 was cancelled before the next planned 12-minute slot. Do not rerun that workflow."
     },
     {
-      "post_id": "telegram-tool-1723-retry-2026-12-16",
+      "post_id": "telegram-tool-1723-edu-retry-2026-12-16",
       "tool_id": 1723,
       "tool_name": "TRAE",
       "status": "approved",
@@ -263,7 +278,7 @@
         "https://docs.trae.ai/ide/privacy-mode",
         "https://docs.trae.ai/solo/privacy-mode"
       ],
-      "photo_caption": "🧩 اختر بين التحرير المباشر وتفويض المهمة\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة TRAE: مساران للعمل يلتقيان عند الاختبار والمراجعة.\n\nما الفكرة التعليمية؟\nفي IDE mode تحتفظ بالتحكم بالملفات والتنفيذ؛ في SOLO يخطط الوكيل المهمة ويمر بخطوات إنشاء واختبار ومعاينة. راجع التغييرات قبل اعتمادها.\n\nقيد الإتاحة والخصوصية:\nتسرد وثيقة الإتاحة العامة اليمن، لكن قائمة الخدمات المدفوعة لا تدرجه. Privacy Mode يتطلب تسجيل الدخول؛ وقد ترفع الفهرسة الملفات مؤقتًا لحساب embeddings ثم تحذف النص الصريح.\n\nمصادر رسمية:\nhttps://docs.trae.ai/ide/what-is-trae\nhttps://docs.trae.ai/ide/supported-countries-and-regions\nhttps://docs.trae.ai/ide/new-plans-and-billing\nhttps://docs.trae.ai/ide/privacy-mode\n#بيئات_التطوير #الخصوصية",
+      "photo_caption": "🎓 درس: اختر نمط العمل بحسب حجم المهمة\n\nالصورة رسم توضيحي لا واجهة TRAE: مسارا تحرير وتفويض يلتقيان عند الاختبار والمراجعة.\n\nفي IDE mode تتحكم مباشرة بالتحرير والتشغيل؛ أما SOLO mode فيخطط الوكيل المهمة وينفذ خطوات بمساعدته.\n\nمثال: لتعديل تسمية صغيرة استخدم التحرير المباشر. لإضافة فلتر يغيّر عدة ملفات، حدّد شروط القبول، واطلب خطة SOLO ثم راجعها قبل التنفيذ.\n١) افحص diff بعد التعديل.\n٢) اختبر الحالة المعتادة والحالة الحدّية.\n٣) راجع المعاينة قبل الاعتماد.\n\nللخصوصية: Privacy Mode يتطلب تسجيل الدخول؛ وقد ترفع الفهرسة الملفات مؤقتًا لحساب embeddings، فلا تفترض أن الشيفرة لا تغادر الجهاز مطلقًا.\nمصادر رسمية:\nhttps://docs.trae.ai/ide/what-is-trae\nhttps://docs.trae.ai/ide/privacy-mode\n#بيئات_التطوير #الخصوصية",
       "verified_at": "2026-12-12",
       "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
       "visual_type": "illustration",
@@ -278,14 +293,16 @@
       "batch_date": "2026-12-16",
       "approval": {
         "approved_by": "User via Arena",
-        "approved_at": "2026-12-16T14:57:06Z",
-        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+        "approved_at": "2026-12-16T17:41:54Z",
+        "approval_ref": "Explicit user instruction in Arena to start publishing after the educational revisions were presented."
       },
       "retry_of": "telegram-tool-1723",
-      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
+      "revised_from": "telegram-tool-1723-retry-2026-12-16",
+      "revision_reason": "Educational rewrite requested after feedback on the short caption; new post ID ensures the corrected publisher selects this revised copy only.",
+      "retry_reason": "Replacement educational caption for a post in the batch whose delivery was not confirmed; the prior workflow run 49834140919 was cancelled before the next planned 12-minute slot. Do not rerun that workflow."
     },
     {
-      "post_id": "telegram-tool-1502-retry-2026-12-16",
+      "post_id": "telegram-tool-1502-edu-retry-2026-12-16",
       "tool_id": 1502,
       "tool_name": "Augment Code / Cosmos",
       "status": "approved",
@@ -297,7 +314,7 @@
         "https://www.augmentcode.com/blog/augment-code-next-chapter",
         "https://www.harness.io/press-and-news/harness-acquires-augment-code"
       ],
-      "photo_caption": "🧩 من تذكرة إلى تغيير مع مراجعة بشرية\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Cosmos: تذكرة تمر بالتحقيق والتغيير والفحص حتى موافقة شخص.\n\nما الفكرة التعليمية؟\nتصف Augment سيرًا يربط التذكرة بالتغيير والمراجعة والتحقق؛ أبقِ بوابة بشرية قبل دمج أو نشر أي تعديل.\n\nتحديث الحالة:\nأعلنت Augment اتفاقًا لبيع أصول مختارة تشمل Cosmos إلى Harness؛ وما زال موقعها يعرض Cosmos. لا تستنتج بيع الشركة كلها أو ثبات جهة الدعم؛ تحقق من مزود الخدمة.\n\nمصادر رسمية:\nhttps://www.augmentcode.com/\nhttps://www.augmentcode.com/blog/augment-code-next-chapter\n#وكلاء_البرمجة #مراجعة_الكود",
+      "photo_caption": "🎓 درس: حوّل تذكرة إلى تغيير يمكن التحقق منه\n\nالصورة رسم توضيحي لا واجهة Cosmos: تذكرة ثم تحليل وتغيير واختبار ومراجعة.\n\nفي Cosmos، يربط سير العمل التذكرة بتحليل سياق المشروع والتغيير والتحقق؛ وتبقى المراجعة البشرية بوابة قبل الدمج أو النشر.\n\nمثال تدريبي: «البحث يتعطل عند صفر نتائج».\n١) حدّد النتيجة المتوقعة: قائمة فارغة ورسالة واضحة.\n٢) راجع الملفات والتغييرات المقترحة، وتأكد أنها تخدم التذكرة.\n٣) اختبر حالة صفر نتائج وحالة وجود نتائج.\n٤) افحص diff قبل الموافقة؛ لا تعتمد على عنوان التذكرة وحده.\n\nملاحظة الحالة: أعلنت Augment اتفاق بيع أصول مختارة تشمل Cosmos إلى Harness؛ تحقق من جهة التشغيل والدعم الحالية قبل الاعتماد.\nمصادر رسمية:\nhttps://www.augmentcode.com/\nhttps://www.augmentcode.com/blog/augment-code-next-chapter\n#وكلاء_البرمجة #مراجعة_الكود",
       "verified_at": "2026-12-12",
       "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
       "visual_type": "illustration",
@@ -312,14 +329,16 @@
       "batch_date": "2026-12-16",
       "approval": {
         "approved_by": "User via Arena",
-        "approved_at": "2026-12-16T14:57:06Z",
-        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+        "approved_at": "2026-12-16T17:41:54Z",
+        "approval_ref": "Explicit user instruction in Arena to start publishing after the educational revisions were presented."
       },
       "retry_of": "telegram-tool-1502",
-      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
+      "revised_from": "telegram-tool-1502-retry-2026-12-16",
+      "revision_reason": "Educational rewrite requested after feedback on the short caption; new post ID ensures the corrected publisher selects this revised copy only.",
+      "retry_reason": "Replacement educational caption for a post in the batch whose delivery was not confirmed; the prior workflow run 49834140919 was cancelled before the next planned 12-minute slot. Do not rerun that workflow."
     },
     {
-      "post_id": "telegram-tool-2180-retry-2026-12-16",
+      "post_id": "telegram-tool-2180-edu-retry-2026-12-16",
       "tool_id": 2180,
       "tool_name": "Qoder",
       "status": "approved",
@@ -332,7 +351,7 @@
         "https://docs.qoder.com/Credits",
         "https://blog.qoder.com/qoder-community"
       ],
-      "photo_caption": "🧩 قسّم المهمة المعقدة ثم راجع الخطة\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Qoder: مهمة تتوزع على البحث والشيفرة والاختبار ثم يعود الناتج للمراجعة البشرية.\n\nما الفكرة التعليمية؟\nيقسم Experts Mode العمل بين Lead Agent وخبراء متوازيين؛ راجع الخطة، وأكّد التنفيذ، وافحص التغييرات والاختبارات. تأكيد أوامر الطرفية يتبع أذوناتك.\n\nقيد التكلفة:\nCredits تتغير حسب المهمة والنموذج، وتقديرات الصفحة إرشادية. Credits الخطة تنتهي بنهاية دورة الفوترة؛ لا تعدد ثابتًا للطلبات.\n\nمصادر رسمية:\nhttps://docs.qoder.com/user-guide/editor/experts-mode\nhttps://docs.qoder.com/Credits\n#وكلاء_البرمجة #اختبار_البرمجيات",
+      "photo_caption": "🎓 درس: تقسيم المهمة بين وكلاء لا يلغي مراجعة الدمج\n\nالصورة رسم توضيحي لا واجهة Qoder: مهمة تتفرع للبحث والشيفرة والاختبار ثم تعود للمراجعة.\n\nفي Experts Mode يجزّئ Lead Agent المهمة ويجدول خبراء مثل Researcher وFull-Stack Engineer وQA وCode Reviewer بالتوازي. راجع الخطة قبل تأكيد التنفيذ؛ وأوامر الطرفية تتبع أذوناتك.\n\nمثال تدريبي: إضافة تصدير CSV.\n١) تحقق أن الخطة تحدد الأعمدة ومصدر البيانات.\n٢) راجع تطبيق التصدير واختبر ملفًا فارغًا وقيمًا خاصة.\n٣) افحص diff بعد دمج النتائج؛ قد تتعارض تغييرات العمل المتوازي.\n٤) شغّل الاختبارات قبل الاعتماد.\n\nقيد التكلفة: Credits تتغير حسب المهمة والنموذج والتقديرات تقريبية؛ لا يوجد عدد طلبات ثابت مضمون.\nمصادر رسمية:\nhttps://docs.qoder.com/user-guide/editor/experts-mode\nhttps://docs.qoder.com/Credits\n#وكلاء_البرمجة #اختبار_البرمجيات",
       "verified_at": "2026-12-12",
       "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
       "visual_type": "illustration",
@@ -348,11 +367,13 @@
       "batch_date": "2026-12-16",
       "approval": {
         "approved_by": "User via Arena",
-        "approved_at": "2026-12-16T14:57:06Z",
-        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+        "approved_at": "2026-12-16T17:41:54Z",
+        "approval_ref": "Explicit user instruction in Arena to start publishing after the educational revisions were presented."
       },
       "retry_of": "telegram-tool-2180",
-      "retry_reason": "The previous auto-publish run failed while parsing the upload timestamp, before dispatching any Telegram request; the user confirmed that no posts reached the channel."
+      "revised_from": "telegram-tool-2180-retry-2026-12-16",
+      "revision_reason": "Educational rewrite requested after feedback on the short caption; new post ID ensures the corrected publisher selects this revised copy only.",
+      "retry_reason": "Replacement educational caption for a post in the batch whose delivery was not confirmed; the prior workflow run 49834140919 was cancelled before the next planned 12-minute slot. Do not rerun that workflow."
     }
   ],
   "record_id_scope_note": "Descript tool_id 9108 in the photo batch is local-only and is not a database Tool_ID; database_tool_id is null and no catalog update is authorized or performed.",
@@ -384,7 +405,7 @@
       ]
     }
   },
-  "queue_scope_note": "The active queue contains ten user-approved coding-tool photo posts under fresh recovery IDs for UTC batch_date 2026-12-16. The prior workflow run failed while parsing the upload timestamp, before dispatching a Telegram request; the user confirmed none reached the channel. Earlier R8 posts and the cancelled photo batch remain excluded, and the old daily history and cancellation records are preserved. No Telegram messages were deleted. The corrected publisher derives upload time from the pushed commit timestamp. Check Actions and the Telegram channel before any manual rerun if a result is ever ambiguous.",
+  "queue_scope_note": "The user explicitly authorized publication of the educationally revised coding-tool captions on 2026-12-16T17:41:54Z. The Tabnine recovery post telegram-tool-199-retry-2026-12-16 was confirmed by the user and is marked confirmed_published; it will not be resent. The nine short-caption recovery IDs were superseded and archived; nine educational replacements with fresh IDs are now approved for UTC batch_date 2026-12-16. Merging this queue update to main will trigger one auto-publish run; it sends the nine new IDs in queue order at intervals of about 12 minutes inside the three-hour window. Do not rerun the cancelled workflow 49834140919. No other delivery from that cancelled run is claimed. Earlier R8 posts and the cancelled 2026-12-14 photo batch remain excluded; prior daily history is preserved. Verify the Actions result after this authorized run.",
   "cancelled_batches": [
     {
       "batch_id": "telegram-photo-tools-2026-12-14",
@@ -419,6 +440,29 @@
       "related_workflow_run_ids": [
         49381438216,
         49706070694
+      ]
+    },
+    {
+      "batch_id": "telegram-coding-tools-short-captions-superseded-2026-12-16",
+      "cancelled_from_active_queue_post_ids": [
+        "telegram-tool-709-retry-2026-12-16",
+        "telegram-tool-1263-retry-2026-12-16",
+        "telegram-tool-1567-retry-2026-12-16",
+        "telegram-tool-2390-retry-2026-12-16",
+        "telegram-tool-1880-retry-2026-12-16",
+        "telegram-tool-1583-retry-2026-12-16",
+        "telegram-tool-1723-retry-2026-12-16",
+        "telegram-tool-1502-retry-2026-12-16",
+        "telegram-tool-2180-retry-2026-12-16"
+      ],
+      "user_confirmed_published_post_ids": [
+        "telegram-tool-199-retry-2026-12-16"
+      ],
+      "delivery_unverified_post_ids": [],
+      "reason": "After the user reported that the first Tabnine post appeared, the user requested educational rewrites before publication resumed. The old short-caption IDs were superseded; the approved educational revisions use new IDs.",
+      "safety_note": "Do not rerun workflow 49834140919 or reuse these superseded IDs. The confirmed Tabnine post remains in the active queue as confirmed_published and is excluded from the new send.",
+      "related_workflow_run_ids": [
+        49834140919
       ]
     }
   ],
@@ -467,5 +511,40 @@
       "telegram-tool-2180-retry-2026-12-16"
     ],
     "reason": "The failure occurred during timestamp parsing, before the Telegram dispatch function; use new IDs so the corrected main-branch push selects this batch as a new upload."
+  },
+  "educational_revision": {
+    "authorized_by": "User via Arena",
+    "authorized_at": "2026-12-16T17:41:54Z",
+    "authorization_ref": "Explicit instruction: start publishing after the educational drafts were presented.",
+    "source_draft": "publishing/drafts/telegram_tools_2026-12-12.json",
+    "superseded_post_ids": [
+      "telegram-tool-709-retry-2026-12-16",
+      "telegram-tool-1263-retry-2026-12-16",
+      "telegram-tool-1567-retry-2026-12-16",
+      "telegram-tool-2390-retry-2026-12-16",
+      "telegram-tool-1880-retry-2026-12-16",
+      "telegram-tool-1583-retry-2026-12-16",
+      "telegram-tool-1723-retry-2026-12-16",
+      "telegram-tool-1502-retry-2026-12-16",
+      "telegram-tool-2180-retry-2026-12-16"
+    ],
+    "new_post_ids": [
+      "telegram-tool-709-edu-retry-2026-12-16",
+      "telegram-tool-1263-edu-retry-2026-12-16",
+      "telegram-tool-1567-edu-retry-2026-12-16",
+      "telegram-tool-2390-edu-retry-2026-12-16",
+      "telegram-tool-1880-edu-retry-2026-12-16",
+      "telegram-tool-1583-edu-retry-2026-12-16",
+      "telegram-tool-1723-edu-retry-2026-12-16",
+      "telegram-tool-1502-edu-retry-2026-12-16",
+      "telegram-tool-2180-edu-retry-2026-12-16"
+    ],
+    "confirmed_published_post_ids": [
+      "telegram-tool-199-retry-2026-12-16"
+    ],
+    "prior_cancelled_workflow_run_id": 49834140919,
+    "prior_run_conclusion": "cancelled",
+    "batch_date": "2026-12-16",
+    "note": "The revised Tabnine draft is not enqueued; its shorter version is already published and will not be duplicated."
   }
 }
