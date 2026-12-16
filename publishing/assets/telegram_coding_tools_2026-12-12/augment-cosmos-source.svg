@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#20334f"/></marker>
+    <marker id="loopArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3f8584"/></marker>
+  </defs>
+  <rect width="1200" height="900" fill="#f7f0e3"/>
+  <rect x="48" y="48" width="1104" height="804" rx="38" fill="#fbf7ef" stroke="#e6dac7" stroke-width="3"/>
+  <!-- connected delivery loop -->
+  <path d="M1105 514C1105 687 1046 727 899 727H224C119 727 84 684 84 542" fill="none" stroke="#8ebbb1" stroke-width="15" stroke-linecap="round" marker-end="url(#loopArrow)"/>
+  <!-- workflow arrows -->
+  <path d="M195 428h47M324 428h51M521 428h50M672 428h42M850 428h45M1014 428h31" fill="none" stroke="#20334f" stroke-width="8" marker-end="url(#arrow)"/>
+  <!-- issue card -->
+  <rect x="64" y="343" width="132" height="171" rx="22" fill="#f4d5c9" stroke="#20334f" stroke-width="8"/>
+  <circle cx="166" cy="370" r="14" fill="#fff9ef" stroke="#20334f" stroke-width="6"/>
+  <path d="M92 397h75M92 428h50M92 461h75M92 492h50" stroke="#3a526e" stroke-width="8" stroke-linecap="round"/>
+  <!-- investigation -->
+  <circle cx="281" cy="410" r="43" fill="#e2ede6" stroke="#20334f" stroke-width="8"/>
+  <path d="M312 442l34 36" stroke="#20334f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M263 410l14 14 25-29" fill="none" stroke="#3f8584" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- code change card -->
+  <rect x="376" y="351" width="146" height="156" rx="19" fill="#d9e6e1" stroke="#20334f" stroke-width="8"/>
+  <path d="M402 386h92M402 418h57M402 450h92M402 482h58" stroke="#3a526e" stroke-width="8" stroke-linecap="round"/>
+  <rect x="459" y="409" width="34" height="18" rx="4" fill="#e9907c"/>
+  <!-- review shield -->
+  <path d="M621 351l55 22v48c0 47-28 79-55 97-27-18-55-50-55-97v-48z" fill="#e9e8dc" stroke="#20334f" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M594 420l20 20 36-42" fill="none" stroke="#3f8584" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- verification checklist -->
+  <rect x="714" y="351" width="137" height="156" rx="19" fill="#e2ede6" stroke="#20334f" stroke-width="8"/>
+  <circle cx="745" cy="391" r="9" fill="#3f8584"/><path d="M767 391h56M738 425l8 9 15-18M767 430h56M738 462l8 9 15-18M767 467h56" fill="none" stroke="#20334f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- human approval gate -->
+  <path d="M899 502v-144M1011 502v-144M899 362h112" fill="none" stroke="#20334f" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="955" cy="392" r="25" fill="#f1c5b5" stroke="#20334f" stroke-width="7"/>
+  <path d="M918 490c4-47 17-73 37-73s33 26 37 73" fill="#c7dcd5" stroke="#20334f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M938 448l16 15 27-31" fill="none" stroke="#3f8584" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- final merge / approval mark -->
+  <circle cx="1090" cy="428" r="43" fill="#f4d5c9" stroke="#20334f" stroke-width="8"/>
+  <path d="M1069 428l15 15 29-35" fill="none" stroke="#3f8584" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

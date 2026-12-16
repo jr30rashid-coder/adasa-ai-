@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#20334f"/></marker>
+  </defs>
+  <rect width="1200" height="900" fill="#f7f0e3"/>
+  <rect x="48" y="48" width="1104" height="804" rx="38" fill="#fbf7ef" stroke="#e6dac7" stroke-width="3"/>
+  <rect x="270" y="146" width="650" height="610" rx="44" fill="#f5f4ec" stroke="#3f8584" stroke-width="5" stroke-dasharray="15 14"/>
+  <!-- agent -->
+  <g stroke="#20334f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M109 401v-46c0-31 25-56 56-56h70c31 0 56 25 56 56v46" fill="#d4e4df"/>
+    <rect x="122" y="356" width="158" height="119" rx="33" fill="#e5eeea"/>
+    <circle cx="170" cy="409" r="11" fill="#20334f" stroke="none"/><circle cx="231" cy="409" r="11" fill="#20334f" stroke="none"/>
+    <path d="M177 445h47" fill="none"/>
+    <path d="M200 298v-41m-19 0h38" fill="none"/>
+    <circle cx="200" cy="251" r="12" fill="#e9917c"/>
+    <path d="M142 474v68m117-68v68M142 529h117" fill="none"/>
+  </g>
+  <path d="M276 421h67" fill="none" stroke="#20334f" stroke-width="8" marker-end="url(#arrow)"/>
+  <!-- orchestration node -->
+  <g stroke="#20334f" stroke-width="8" stroke-linejoin="round">
+    <path d="M416 382l45 39-45 39-45-39z" fill="#e9907c"/>
+    <circle cx="461" cy="421" r="17" fill="#fff9ef"/>
+  </g>
+  <path d="M461 421C510 421 510 270 565 270M461 421h104M461 421c49 0 49 151 104 151" fill="none" stroke="#20334f" stroke-width="7"/>
+  <path d="M565 270h46m-46 151h46m-46 151h46" fill="none" stroke="#20334f" stroke-width="7" marker-end="url(#arrow)"/>
+  <!-- three tool icons -->
+  <g stroke="#20334f" stroke-width="8" stroke-linejoin="round">
+    <rect x="625" y="215" width="94" height="110" rx="15" fill="#e2ede6"/><path d="M691 215v30h28" fill="#bad5cb"/>
+    <circle cx="672" cy="421" r="48" fill="#e8eff0"/><path d="M650 421l15 16 31-35" fill="none" stroke="#3f8584" stroke-width="10"/>
+    <circle cx="669" cy="572" r="35" fill="#f3d3c7"/><path d="M694 598l32 32" fill="none" stroke-width="13"/>
+  </g>
+  <!-- tool results converge to summary -->
+  <path d="M719 270C770 270 766 390 807 407M721 421h86M727 604C770 604 766 484 807 463" fill="none" stroke="#3f8584" stroke-width="7"/>
+  <path d="M807 435h32" fill="none" stroke="#20334f" stroke-width="7" marker-end="url(#arrow)"/>
+  <rect x="850" y="347" width="123" height="177" rx="20" fill="#f3d4c9" stroke="#20334f" stroke-width="8"/>
+  <path d="M878 382h67M878 408h48M878 459h67M878 485h48" stroke="#3a526e" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="890" cy="434" r="7" fill="#e9907c"/>
+  <!-- reviewer -->
+  <path d="M974 435h52" stroke="#20334f" stroke-width="7" marker-end="url(#arrow)"/>
+  <g stroke="#20334f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1080" cy="362" r="36" fill="#d6e5df"/>
+    <path d="M1029 520c7-72 29-109 51-109s45 37 52 109" fill="#c5d9d2"/>
+    <path d="M1048 455l25 22 43-50" fill="none" stroke="#3f8584" stroke-width="11"/>
+  </g>
+  <circle cx="1080" cy="638" r="48" fill="#fff8ed" stroke="#20334f" stroke-width="8"/>
+  <path d="M1056 638l18 18 34-38" fill="none" stroke="#3f8584" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "campaign": "Adasa AI — Telegram ten AI-tools photo posts (source batch 2026-12-14)",
+  "campaign": "Adasa AI — Telegram coding-tool photo batch (2026-12-16)",
   "platform": "telegram",
   "timezone": "UTC",
   "schedule": "Daily publication cap: 10 posts per UTC date. Send approved new IDs on queue upload, in queue order, at intervals up to 12 minutes and within three hours. Posts held by the daily cap are eligible only on their assigned batch_date; no late catch-up and no automatic retry of previously known IDs.",
@@ -9,7 +9,332 @@
     "sha256": "c1a3d509fb92848567d5b5189285e09134d0a8f5f551dc9cddfaef0f63c81c1b",
     "audit_date": "2026-12-12"
   },
-  "posts": [],
+  "posts": [
+    {
+      "post_id": "telegram-tool-199",
+      "tool_id": 199,
+      "tool_name": "Tabnine",
+      "status": "approved",
+      "approved_for_publication": true,
+      "official_url": "https://docs.tabnine.com/main/getting-started/tabnine-agent/agent-settings",
+      "source_urls": [
+        "https://docs.tabnine.com/main/getting-started/tabnine-agent",
+        "https://docs.tabnine.com/main/getting-started/tabnine-agent/agent-settings",
+        "https://docs.tabnine.com/main/welcome/readme/privacy",
+        "https://docs.tabnine.com/main/welcome/readme/ai-models",
+        "https://www.tabnine.com/blog/a-new-chapter-for-tabnine/",
+        "https://www.tricentis.com/news/tricentis-acquires-tabnine",
+        "https://docs.tabnine.com/main/getting-started/tabnine-cli"
+      ],
+      "photo_caption": "🧩 من سياق المشروع إلى خطوة تراجعها بنفسك\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Tabnine: ملفات ومسارات تنتهي بمهمة وصلاحية يراجعها شخص.\n\nما الفكرة التعليمية؟\nحدّد تغييرًا صغيرًا، راجع خطة الوكيل ثم افحص diff والاختبارات. يمكن ضبط كل أداة على «اسأل أولًا» أو «موافقة تلقائية» أو «تعطيل»؛ لا تفترض أن كل أمر يتطلب موافقة.\n\nالمصدر الرسمي:\nhttps://docs.tabnine.com/main/getting-started/tabnine-agent/agent-settings\n#مساعدات_البرمجة #مراجعة_الكود",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لملفات ومسارات مشروع تمر عبر بطاقة مهمة إلى بوابة مراجعة بشرية؛ لا يعرض واجهة Tabnine.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/tabnine.png",
+      "photo_sha256": "d30252e0a9ca69fd5cdc66f66f159c5bef34f7735f841cebd88207c350b8ce6a",
+      "official_urls": [
+        "https://docs.tabnine.com/",
+        "https://www.tabnine.com/",
+        "https://www.tricentis.com/"
+      ],
+      "publish_mode": "auto_within_3h",
+      "batch_date": "2026-12-16",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-16T14:57:06Z",
+        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+      }
+    },
+    {
+      "post_id": "telegram-tool-709",
+      "tool_id": 709,
+      "tool_name": "Grok Build (formerly Cursor)",
+      "status": "approved",
+      "approved_for_publication": true,
+      "official_url": "https://docs.grok.com/build/agents-window/get-started/quickstart.md",
+      "source_urls": [
+        "https://grok.com/news/cursor-is-now-grok-build",
+        "https://docs.grok.com/build/agents-window/get-started/quickstart.md"
+      ],
+      "photo_caption": "🧩 اطلب خطة قبل تعديل متعدد الملفات\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Grok Build: مجلد مشروع وبطاقات خطة تتبعها تغييرات وفحص.\n\nما الفكرة التعليمية؟\nفي Plan Mode يبحث الوكيل في المستودع، يطرح أسئلة توضيحية ويضع خطة تنتظر موافقتك قبل التنفيذ؛ راجع diff وشغّل الاختبارات بعد ذلك.\n\nالمصدر الرسمي:\nhttps://docs.grok.com/build/agents-window/get-started/quickstart.md\n#مساعدات_البرمجة #مراجعة_الكود",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لمجلد مشروع وبطاقات خطة وتغييرات رمزية تنتهي بفحص؛ لا يعرض واجهة Grok Build.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/grok-build.png",
+      "photo_sha256": "94409bdff8d7217f48d2206f979633d1bf62d0de8baa98f690b5a2d3f272f7cd",
+      "official_urls": [
+        "https://docs.grok.com/",
+        "https://grok.com/"
+      ],
+      "publish_mode": "auto_within_3h",
+      "batch_date": "2026-12-16",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-16T14:57:06Z",
+        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+      }
+    },
+    {
+      "post_id": "telegram-tool-1263",
+      "tool_id": 1263,
+      "tool_name": "Warp",
+      "status": "approved",
+      "approved_for_publication": true,
+      "official_url": "https://docs.warp.dev/agents/getting-started/faqs/",
+      "source_urls": [
+        "https://docs.warp.dev/agents/getting-started/faqs/",
+        "https://docs.warp.dev/support-and-community/privacy-and-security/privacy/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/pricing-faqs/"
+      ],
+      "photo_caption": "🧩 افهم الأمر قبل تشغيله\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Warp: رسالة خطأ ومشروع تحت الفحص، ثم شخص يراجع اقتراحًا.\n\nما الفكرة التعليمية؟\nاطلب تفسير الخطأ وأمر تشخيص محدودًا؛ افحص المسار والصلاحيات والأثر قبل التنفيذ، ثم تحقق من النتيجة.\n\nقيد البيانات:\nترسل المطالبات والسياق إلى مزود النموذج المختار. سجل الطرفية الشخصية يتبع إعداد المزامنة، وعمليات Warp Factories السحابية تحفظ النصوص والمرفقات والمخرجات؛ لا تعمم ZDR على كل إعداد.\n\nالمصدر الرسمي:\nhttps://docs.warp.dev/agents/getting-started/faqs/\n#الطرفية #مراجعة_الأوامر",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لخطأ وعدسة تفحص بنية مشروع وشخص يراجع أمرًا؛ لا يعرض واجهة Warp.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/warp.png",
+      "photo_sha256": "785c07000dc35e04f7ac99037b90b56d468cd9a67bd110feb0a497fa7b7b97ab",
+      "official_urls": [
+        "https://docs.warp.dev/"
+      ],
+      "publish_mode": "auto_within_3h",
+      "batch_date": "2026-12-16",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-16T14:57:06Z",
+        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+      }
+    },
+    {
+      "post_id": "telegram-tool-1567",
+      "tool_id": 1567,
+      "tool_name": "CodeGeeX",
+      "status": "approved",
+      "approved_for_publication": true,
+      "official_url": "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex",
+      "source_urls": [
+        "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex",
+        "https://github.com/CodeGeeX/codegeex-vscode-extension",
+        "https://github.com/zai-org/CodeGeeX"
+      ],
+      "photo_caption": "🧩 الترجمة البرمجية تحتاج اختبارًا\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة CodeGeeX: مقطع شيفرة يتحول إلى صيغة أخرى ثم يمر بالاختبار.\n\nما الفكرة التعليمية؟\nترجم دالة صغيرة، وقارن أنواع البيانات ومعالجة الأخطاء والحالات الحدّية؛ ثم شغّل اختبارات في اللغة الهدف. تطابق الشكل لا يثبت تطابق السلوك.\n\nقيد الإصدار:\nتعرض صفحة Marketplace الإصدار 2.27.6 وقت التحقق؛ لا يثبت ذلك أنه الأحدث أو أنه يصف النموذج الحالي.\n\nمصادر رسمية:\nhttps://marketplace.visualstudio.com/items?itemName=aminer.codegeex\nhttps://github.com/CodeGeeX/codegeex-vscode-extension\n#البرمجة #اختبار_الكود",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لشيفرة رمزية تتحول بين صيغ ثم تمر ببطاقة اختبار؛ لا يعرض واجهة CodeGeeX.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/codegeex.png",
+      "photo_sha256": "ff0f9aa49a0556c061e274e2abfd11eccd6894d639c9c9f2071d43de990306df",
+      "official_urls": [
+        "https://marketplace.visualstudio.com/",
+        "https://github.com/"
+      ],
+      "publish_mode": "auto_within_3h",
+      "batch_date": "2026-12-16",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-16T14:57:06Z",
+        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+      }
+    },
+    {
+      "post_id": "telegram-tool-2390",
+      "tool_id": 2390,
+      "tool_name": "Amazon Q Developer",
+      "status": "approved",
+      "approved_for_publication": true,
+      "official_url": "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
+      "source_urls": [
+        "https://aws.amazon.com/q/developer",
+        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html",
+        "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
+        "https://kiro.dev/docs/upgrade-guides/migrating-from-q-developer/"
+      ],
+      "photo_caption": "🧩 خطّط للانتقال قبل نهاية دعم إضافات IDE\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة AWS: بيئة تطوير ومسار انتقال ينتهي بقائمة تحقق.\n\nما الفكرة التعليمية؟\nحدّث جرد الإضافات وسير العمل، واختبر دليل الانتقال إلى Kiro في مشروع تجريبي. تقول AWS إن دعم إضافات IDE والاشتراكات المدفوعة ينتهي 30 أبريل 2027؛ ووقف التسجيلات الجديدة بدأ 15 مايو 2026.\n\nقيد النطاق:\nAWS Console وبعض تجارب AWS الأولى غير متأثرة؛ لا يعني الإعلان توقف جميع خدمات Amazon Q.\n\nمصادر رسمية:\nhttps://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/\nhttps://kiro.dev/docs/upgrade-guides/migrating-from-q-developer/\n#تطوير_البرمجيات #AWS",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لمحطة تطوير وتقويم ومسار انتقال ينتهي بقائمة تحقق؛ لا يعرض واجهة AWS.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/amazon-q.png",
+      "photo_sha256": "571363a6c495320b2deb82ea4b8c1999879ed94404f5656e31ef2e1abc1a3ee4",
+      "official_urls": [
+        "https://aws.amazon.com/",
+        "https://docs.aws.amazon.com/",
+        "https://kiro.dev/"
+      ],
+      "publish_mode": "auto_within_3h",
+      "batch_date": "2026-12-16",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-16T14:57:06Z",
+        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+      }
+    },
+    {
+      "post_id": "telegram-tool-1880",
+      "tool_id": 1880,
+      "tool_name": "Replit",
+      "status": "approved",
+      "approved_for_publication": true,
+      "official_url": "https://docs.replit.com/billing/ai-billing",
+      "source_urls": [
+        "https://replit.com/",
+        "https://docs.replit.com/features/agent/overview",
+        "https://docs.replit.com/billing/ai-billing",
+        "https://docs.replit.com/help/pricing-and-plans",
+        "https://replit.com/pricing"
+      ],
+      "photo_caption": "🧩 من الفكرة إلى نموذج أولي قابل للاختبار\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Replit: فكرة تمر بالتخطيط والبناء والفحص ثم النشر مع علامة تكلفة.\n\nما الفكرة التعليمية؟\nابدأ بخطة قصيرة، راجع المهام ونقاط الحفظ والاختبارات قبل نشر النموذج.\n\nقيد التكلفة:\nFree Mode ضمن حصة الخطة؛ أوضاع Power وMax مدفوعة بتسعير يتبع جهد الطلب وتطلب Replit تأكيد العمل المدفوع. التخطيط فيها يُحتسب كطلب حتى دون تغييرات في الشيفرة؛ افحص الحصة والميزانية قبل المتابعة.\n\nالمصدر الرسمي:\nhttps://docs.replit.com/billing/ai-billing\n#تطوير_الويب #مراجعة_التكلفة",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لفكرة تنتقل إلى خطة ونموذج واختبارات ثم نشر سحابي مع رمز تكلفة؛ لا يعرض واجهة Replit.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/replit.png",
+      "photo_sha256": "9a11d7a518af1d73a851c676c5c456a081eac16a52c7238bb459e30e232e530b",
+      "official_urls": [
+        "https://docs.replit.com/",
+        "https://replit.com/"
+      ],
+      "publish_mode": "auto_within_3h",
+      "batch_date": "2026-12-16",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-16T14:57:06Z",
+        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+      }
+    },
+    {
+      "post_id": "telegram-tool-1583",
+      "tool_id": 1583,
+      "tool_name": "Factory",
+      "status": "approved",
+      "approved_for_publication": true,
+      "official_url": "https://factory.com/news/frontier-harness",
+      "source_urls": [
+        "https://factory.com/news/frontier-harness",
+        "https://factory.com/pricing",
+        "https://docs.factory.com/pricing/individuals"
+      ],
+      "photo_caption": "🧩 استدعاء الأدوات داخل Script معزول\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Factory: وكيل ينسّق فروعًا وأدوات ثم يعيد النتائج إلى مرحلة المراجعة.\n\nما الفكرة التعليمية؟\nيشرح Droid 1.0 استدعاء الأدوات برمجيًا: يكتب الوكيل JavaScript في sandbox بلا وصول مباشر للملفات أو الشبكة أو النظام؛ ينفذ استدعاءات الأدوات المصرّح بها ثم يلخّصها. راجع الأدوات والناتج والاختبارات.\n\nقيد التكلفة:\nخطة Free تتطلب BYO inference؛ قد يحاسبك مزود النموذج. نتائج الأداء المنشورة من الشركة وليست مقارنة مستقلة.\n\nمصادر رسمية:\nhttps://factory.com/news/frontier-harness\nhttps://factory.com/pricing\n#وكلاء_البرمجة #مراجعة_الكود",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لوكيل ينسّق فروعًا وأدوات ثم يجمع النتائج في قائمة مراجعة؛ لا يعرض واجهة Factory.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/factory.png",
+      "photo_sha256": "1f5f3062d4a9fee9b1bf7f9431986869f9d5876dba5840b5f6b2ba629a562507",
+      "official_urls": [
+        "https://factory.com/",
+        "https://docs.factory.com/"
+      ],
+      "publish_mode": "auto_within_3h",
+      "batch_date": "2026-12-16",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-16T14:57:06Z",
+        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+      }
+    },
+    {
+      "post_id": "telegram-tool-1723",
+      "tool_id": 1723,
+      "tool_name": "TRAE",
+      "status": "approved",
+      "approved_for_publication": true,
+      "official_url": "https://docs.trae.ai/ide/what-is-trae",
+      "source_urls": [
+        "https://www.trae.ai/",
+        "https://docs.trae.ai/ide/what-is-trae",
+        "https://docs.trae.ai/ide/new-plans-and-billing",
+        "https://docs.trae.ai/ide/supported-countries-and-regions",
+        "https://docs.trae.ai/ide/privacy-mode",
+        "https://docs.trae.ai/solo/privacy-mode"
+      ],
+      "photo_caption": "🧩 اختر بين التحرير المباشر وتفويض المهمة\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة TRAE: مساران للعمل يلتقيان عند الاختبار والمراجعة.\n\nما الفكرة التعليمية؟\nفي IDE mode تحتفظ بالتحكم بالملفات والتنفيذ؛ في SOLO يخطط الوكيل المهمة ويمر بخطوات إنشاء واختبار ومعاينة. راجع التغييرات قبل اعتمادها.\n\nقيد الإتاحة والخصوصية:\nتسرد وثيقة الإتاحة العامة اليمن، لكن قائمة الخدمات المدفوعة لا تدرجه. Privacy Mode يتطلب تسجيل الدخول؛ وقد ترفع الفهرسة الملفات مؤقتًا لحساب embeddings ثم تحذف النص الصريح.\n\nمصادر رسمية:\nhttps://docs.trae.ai/ide/what-is-trae\nhttps://docs.trae.ai/ide/supported-countries-and-regions\nhttps://docs.trae.ai/ide/new-plans-and-billing\nhttps://docs.trae.ai/ide/privacy-mode\n#بيئات_التطوير #الخصوصية",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لمساري تحرير وتفويض مهمة يلتقيان عند الاختبار والمراجعة؛ لا يعرض واجهة TRAE.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/trae.png",
+      "photo_sha256": "a4a019f18b5813fbd5324e69c751e454f3723a8c4e5e99b0cf497f1db2ef985b",
+      "official_urls": [
+        "https://docs.trae.ai/",
+        "https://www.trae.ai/"
+      ],
+      "publish_mode": "auto_within_3h",
+      "batch_date": "2026-12-16",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-16T14:57:06Z",
+        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+      }
+    },
+    {
+      "post_id": "telegram-tool-1502",
+      "tool_id": 1502,
+      "tool_name": "Augment Code / Cosmos",
+      "status": "approved",
+      "approved_for_publication": true,
+      "official_url": "https://www.augmentcode.com/",
+      "source_urls": [
+        "https://www.augmentcode.com/",
+        "https://www.augmentcode.com/pricing",
+        "https://www.augmentcode.com/blog/augment-code-next-chapter",
+        "https://www.harness.io/press-and-news/harness-acquires-augment-code"
+      ],
+      "photo_caption": "🧩 من تذكرة إلى تغيير مع مراجعة بشرية\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Cosmos: تذكرة تمر بالتحقيق والتغيير والفحص حتى موافقة شخص.\n\nما الفكرة التعليمية؟\nتصف Augment سيرًا يربط التذكرة بالتغيير والمراجعة والتحقق؛ أبقِ بوابة بشرية قبل دمج أو نشر أي تعديل.\n\nتحديث الحالة:\nأعلنت Augment اتفاقًا لبيع أصول مختارة تشمل Cosmos إلى Harness؛ وما زال موقعها يعرض Cosmos. لا تستنتج بيع الشركة كلها أو ثبات جهة الدعم؛ تحقق من مزود الخدمة.\n\nمصادر رسمية:\nhttps://www.augmentcode.com/\nhttps://www.augmentcode.com/blog/augment-code-next-chapter\n#وكلاء_البرمجة #مراجعة_الكود",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لمسار من تذكرة عبر التحقيق والتغيير والفحص إلى موافقة بشرية؛ لا يعرض واجهة Cosmos.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/augment-cosmos.png",
+      "photo_sha256": "da75ccbc33f0a4d9b4e2fe206283ca2889a5753137a11ab7c867d179502a3476",
+      "official_urls": [
+        "https://www.augmentcode.com/",
+        "https://www.harness.io/"
+      ],
+      "publish_mode": "auto_within_3h",
+      "batch_date": "2026-12-16",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-16T14:57:06Z",
+        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+      }
+    },
+    {
+      "post_id": "telegram-tool-2180",
+      "tool_id": 2180,
+      "tool_name": "Qoder",
+      "status": "approved",
+      "approved_for_publication": true,
+      "official_url": "https://docs.qoder.com/user-guide/editor/experts-mode",
+      "source_urls": [
+        "https://qoder.com/",
+        "https://docs.qoder.com/user-guide/editor/experts-mode",
+        "https://docs.qoder.com/account/pricing",
+        "https://docs.qoder.com/Credits",
+        "https://blog.qoder.com/qoder-community"
+      ],
+      "photo_caption": "🧩 قسّم المهمة المعقدة ثم راجع الخطة\n\nما الذي نراه؟\nرسم توضيحي لا يمثّل واجهة Qoder: مهمة تتوزع على البحث والشيفرة والاختبار ثم يعود الناتج للمراجعة البشرية.\n\nما الفكرة التعليمية؟\nيقسم Experts Mode العمل بين Lead Agent وخبراء متوازيين؛ راجع الخطة، وأكّد التنفيذ، وافحص التغييرات والاختبارات. تأكيد أوامر الطرفية يتبع أذوناتك.\n\nقيد التكلفة:\nCredits تتغير حسب المهمة والنموذج، وتقديرات الصفحة إرشادية. Credits الخطة تنتهي بنهاية دورة الفوترة؛ لا تعدد ثابتًا للطلبات.\n\nمصادر رسمية:\nhttps://docs.qoder.com/user-guide/editor/experts-mode\nhttps://docs.qoder.com/Credits\n#وكلاء_البرمجة #اختبار_البرمجيات",
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "visual_type": "illustration",
+      "image_description": "رسم توضيحي لمهمة تتفرع إلى البحث والشيفرة والاختبار ثم تعود للمراجعة البشرية؛ لا يعرض واجهة Qoder.",
+      "photo_path": "publishing/assets/telegram_coding_tools_2026-12-12/qoder.png",
+      "photo_sha256": "ac8598de107f334998dfeeb73bfd2b6fbd35db69550fa73ba509004f5122e1ea",
+      "official_urls": [
+        "https://docs.qoder.com/",
+        "https://qoder.com/",
+        "https://blog.qoder.com/"
+      ],
+      "publish_mode": "auto_within_3h",
+      "batch_date": "2026-12-16",
+      "approval": {
+        "approved_by": "User via Arena",
+        "approved_at": "2026-12-16T14:57:06Z",
+        "approval_ref": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue."
+      }
+    }
+  ],
   "record_id_scope_note": "Descript tool_id 9108 in the photo batch is local-only and is not a database Tool_ID; database_tool_id is null and no catalog update is authorized or performed.",
   "daily_post_limit": 10,
   "daily_published_history": {
@@ -39,7 +364,7 @@
       ]
     }
   },
-  "queue_scope_note": "The active queue is intentionally empty: the user cancelled the latest photo batch and the earlier R8 entries. Claude Code remains recorded as user-confirmed published in daily history; the other nine photo deliveries are unverified and must not be retried without checking Telegram. No Telegram messages were deleted.",
+  "queue_scope_note": "The active queue contains the ten explicitly user-approved programming-tool photo posts for batch_date 2026-12-16, in the reviewed order. Earlier R8 entries and the cancelled photo batch remain excluded; prior daily history and cancellation records are preserved. No Telegram messages were deleted. The auto-publisher processes these new IDs only when the queue change reaches main. Check GitHub Actions and the Telegram channel before any retry if a delivery result is ambiguous.",
   "cancelled_batches": [
     {
       "batch_id": "telegram-photo-tools-2026-12-14",
@@ -75,6 +400,19 @@
         49381438216,
         49706070694
       ]
+    }
+  ],
+  "content_revision": {
+    "authorized_by": "User via Arena",
+    "authorized_date": "2026-12-16",
+    "reference": "Explicit user confirmation in Arena to approve the ten current programming-tool posts and add them to the Telegram publishing queue. The source draft bundle remains draft; these separately approved copies are recorded in posts[].approval."
+  },
+  "additional_source_snapshots": [
+    {
+      "campaign": "Adasa AI — Telegram coding-tool photo batch (2026-12-16)",
+      "file_name": "publishing/research/ai-coding-tools-current-2026-12-12.md",
+      "sha256": "4b424ab5720b8ee9b2679571298495b8d86d4a0eeb64c4197b783188ed7983d7",
+      "audit_date": "2026-12-12"
     }
   ]
 }
