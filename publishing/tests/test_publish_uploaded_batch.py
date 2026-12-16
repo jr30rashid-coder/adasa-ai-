@@ -6,7 +6,7 @@ import json
 import sys
 import unittest
 from contextlib import redirect_stdout
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -48,6 +48,7 @@ def approved_post(post_id: str, tool_id: int = 1) -> dict[str, object]:
         "approved_for_publication": True,
         "verified_at": "2026-12-12",
         "publish_mode": "auto_within_3h",
+        "batch_date": "2026-12-12",
         "approval": {
             "approved_by": "owner",
             "approved_at": "2026-12-12T09:00:00Z",
@@ -74,6 +75,21 @@ class UploadBatchSelectionTests(unittest.TestCase):
             [post["post_id"] for post in newly_added_auto_posts(previous, current)],
             ["new-auto"],
         )
+
+    def test_held_auto_posts_resume_only_on_their_assigned_utc_date(self) -> None:
+        previous = {"posts": [{"post_id": "held-15"}, {"post_id": "confirmed-15"}]}
+        held = approved_post("held-15")
+        held.update({"batch_date": "2026-12-15", "delivery_state": "held_for_next_utc_day"})
+        confirmed = approved_post("confirmed-15", 2)
+        confirmed.update({"batch_date": "2026-12-15", "delivery_state": "confirmed_published"})
+        future = approved_post("held-16", 3)
+        future.update({"batch_date": "2026-12-16", "delivery_state": "held_for_next_utc_day"})
+        current = {"posts": [held, confirmed, future]}
+        self.assertEqual(
+            [post["post_id"] for post in newly_added_auto_posts(previous, current, batch_date=date(2026, 12, 15))],
+            ["held-15"],
+        )
+        self.assertEqual(newly_added_auto_posts(previous, current, batch_date=date(2026, 12, 14)), [])
 
     def test_auto_entry_is_valid_without_manual_publish_at(self) -> None:
         document = copy.deepcopy(BASE_QUEUE)
@@ -136,6 +152,24 @@ class UploadBatchSelectionTests(unittest.TestCase):
         uploaded_at = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
         with self.assertRaisesRegex(PublishError, "at or before upload"):
             _validate_auto_post_freshness([post], uploaded_at)
+
+    def test_auto_batch_rejects_batch_date_not_equal_to_upload_utc_date(self) -> None:
+        post = approved_post("auto-1")
+        post["batch_date"] = "2026-12-13"
+        uploaded_at = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
+        with self.assertRaisesRegex(PublishError, "batch_date must match"):
+            _validate_auto_post_freshness([post], uploaded_at)
+
+    def test_queue_daily_cap_counts_scheduled_auto_and_published_history(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        document["daily_published_history"] = {
+            "2026-12-12": {"count": 9, "note": "Nine previously published posts."}
+        }
+        document["posts"] = [approved_post("auto-1", 1)]
+        self.assertEqual(validate_queue(document), [])
+        document["posts"].append(approved_post("auto-2", 2))
+        errors = validate_queue(document)
+        self.assertTrue(any("above the daily limit of 10" in error for error in errors))
 
 
 class UploadBatchTimingTests(unittest.TestCase):
