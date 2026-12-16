@@ -276,6 +276,34 @@ class UploadBatchTimingTests(unittest.TestCase):
             ],
         )
 
+    def test_cancelled_empty_queue_live_push_makes_no_telegram_request(self) -> None:
+        current = copy.deepcopy(BASE_QUEUE)
+        current["posts"] = []
+        previous = copy.deepcopy(BASE_QUEUE)
+        previous["posts"] = [{"post_id": "cancelled-photo"}]
+        output = io.StringIO()
+        args = [
+            "--base-sha",
+            "a" * 40,
+            "--head-sha",
+            "b" * 40,
+            "--uploaded-at",
+            "2026-12-12T10:00:00Z",
+            "--live",
+        ]
+        with (
+            mock.patch("publish_uploaded_batch._load_current_queue", return_value=current),
+            mock.patch("publish_uploaded_batch.read_queue_at_revision", return_value=previous),
+            mock.patch("publish_uploaded_batch.send_telegram", side_effect=AssertionError("must not send")) as send,
+            mock.patch("publish_uploaded_batch.send_telegram_photo", side_effect=AssertionError("must not send")) as send_photo,
+            redirect_stdout(output),
+        ):
+            result = main(args)
+        self.assertEqual(result, 0)
+        send.assert_not_called()
+        send_photo.assert_not_called()
+        self.assertIn("No newly added or eligible held auto-publish posts", output.getvalue())
+
     def test_dry_run_never_sends_to_telegram(self) -> None:
         current = copy.deepcopy(BASE_QUEUE)
         current["posts"] = [approved_post("auto-1")]
