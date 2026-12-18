@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "campaign": "الدفعة التعليمية الجديدة — خمس أدوات (مسودة للمراجعة)",
+  "platform": "telegram",
+  "language": "ar",
+  "expected_tool_ids": [
+    9,
+    24,
+    21,
+    26,
+    64
+  ],
+  "source_snapshot": {
+    "file_name": "Google Drive/file1_processed_UPDATED_2026-12-13_R8.zip::file1_processed_UPDATED_2026-12-13_R8.csv",
+    "sha256": "f19329b2ee7e0002b9fb703f8b21c79796fd1d254c357e483a9e89632418ff40",
+    "audit_date": "2026-12-12"
+  },
+  "posts": [
+    {
+      "post_id": "telegram-tool-9-n8n-guide-2026-12-12",
+      "tool_id": 9,
+      "tool_name": "n8n",
+      "post_type": "guide",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://n8n.io/",
+      "source_urls": [
+        "https://docs.n8n.io/build-your-first-workflow",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.manualworkflowtrigger",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.set",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.datatable",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.datatable/rows",
+        "https://docs.n8n.io/build/understand-workflows/understand-executions/types-of-executions"
+      ],
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/next-educational-batch-2026-12-12.md",
+      "review_notes": [
+        "اكتملت مطابقة خطوات المنشور مع دليل n8n الحالي: بيانات Mockingbird التجريبية عبر HTTP Request، ثم Edit Fields، ثم Insert row في Data Table.",
+        "تمييز مهم: الدليل الرسمي يعرض مشغّلًا مجدولًا وينشر المثال بعد الاختبار؛ النص هنا يوضح أن هذا مثال تعليمي غير منشور، ويستند إلى توثيق Manual Trigger للاختبار اليدوي.",
+        "لا يدّعي النص أن سير عمل أُنشئ في حساب المستخدم، ولا يتضمن أسعارًا أو حدود خطة أو وعودًا بدقة النتائج."
+      ],
+      "text": "📘 دليل n8n: ابنِ التدفق وافحصه خطوةً خطوة\n\nفي n8n، يتصل سير العمل بعُقد؛ تنفذ كل عقدة مهمة وتنقل بياناتها إلى التالية. للاختبار ابدأ بمحفّز يدوي، ولا تنشر التدفق أو تفعّل جدولة قبل مراجعته.\n\nمثال الطقس في دليل n8n:\n١) استخدم HTTP Request لجلب بيانات تجريبية من Mockingbird.\n٢) أضف Edit Fields لصياغة تقرير من المدينة والحرارة والحالة؛ افحص الحقول والتعبيرات.\n٣) أضف Data Table واختر Insert row لحفظ التقرير.\n٤) شغّل المسار وافحص مخرجات كل عقدة والصف المحفوظ.\n٥) عند ظهور خطأ، تتبع انتقال البيانات والتوصيلات بدل إضافة خطوات عشوائية.\n\nنجاح عقدة واحدة لا يثبت صحة المسار كله. الدليل الرسمي يبني أيضًا نسخة بجدولة يومية ثم ينشرها؛ المثال هنا للتعلم فقط، ولا ننشئ عملية فعلية في حسابك.\n\nالمصدر الرسمي: https://n8n.io/\nدليل بناء سير العمل: https://docs.n8n.io/build-your-first-workflow\n#أتمتة #سير_العمل #التحقق"
+    },
+    {
+      "post_id": "telegram-tool-9-n8n-practice-2026-12-12",
+      "tool_id": 9,
+      "tool_name": "n8n",
+      "post_type": "practice",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://n8n.io/",
+      "source_urls": [
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.manualworkflowtrigger",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.set",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.datatable",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.datatable/tables",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.datatable/rows",
+        "https://docs.n8n.io/build/work-with-data/data-tables",
+        "https://docs.n8n.io/build/understand-workflows/understand-executions/types-of-executions"
+      ],
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/next-educational-batch-2026-12-12.md",
+      "review_notes": [
+        "خطوات Manual Trigger وEdit Fields وData Table/Insert row موثقة رسميًا؛ يجب إنشاء الجدول في المشروع نفسه الذي يحتوي سير العمل.",
+        "أضيف شرط مطابقة أسماء أعمدة الجدول وحقول الإدخال حرفيًا عند اختيار Map Automatically؛ التعيين اليدوي بديل موثق.",
+        "التمرين محلي وتوضيحي، ولا يتطلب خدمة خارجية أو جدولة أو نشرًا. لم يُنشأ أو يُشغّل داخل حساب n8n."
+      ],
+      "text": "🧪 تطبيق n8n: احفظ بطاقة مراجعة في جدول\n\nالهدف: إضافة صف تجريبي بلا خدمة خارجية أو جدولة.\n\n١) أنشئ سير عمل جديدًا وأضف Manual Trigger؛ يبدأ عند اختيار Execute Workflow.\n٢) أضف Edit Fields وأنشئ حقلين نصيين باسم topic وquestion.\n٣) أنشئ Data Table في المشروع نفسه بعمودين نصيين بالاسمين نفسيهما.\n٤) أضف عقدة Data Table، واختر Row ثم Insert وحدد الجدول. جرّب Map Automatically؛ يجب أن تتطابق أسماء الحقول والأعمدة تمامًا، أو عيّنها يدويًا.\n٥) اختر Execute Workflow، وافحص مخرجات العقد والصف في الجدول. غيّر السؤال وأعد التشغيل؛ ينبغي أن يظهر صف جديد.\n\nإذا غابت قيمة، راجع اسم العمود وطريقة التعيين. لا تضف Schedule Trigger ولا تنشر هذا التمرين.\n\nالمصدر الرسمي: https://n8n.io/\nشرح Manual Trigger وData Table: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.datatable\n#تطبيق_عملي #أتمتة #اختبار"
+    },
+    {
+      "post_id": "telegram-tool-24-gamma-guide-2026-12-12",
+      "tool_id": 24,
+      "tool_name": "Gamma",
+      "post_type": "guide",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://gamma.app/",
+      "source_urls": [
+        "https://help.gamma.app/en/articles/15002203-how-do-i-create-with-agent-in-gamma",
+        "https://help.gamma.app/en/articles/8033284-how-do-i-edit-my-content-with-ai",
+        "https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma",
+        "https://help.gamma.app/en/articles/11016396-what-are-slides-in-gamma-and-how-do-they-work"
+      ],
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/next-educational-batch-2026-12-12.md",
+      "review_notes": [
+        "تحققت خطوات Plan من صفحة Agent الحالية: أسئلة عن الغرض والجمهور، مراجعة الخطة، ثم انتظار موافقة المستخدم قبل الإنشاء.",
+        "تحققت مقارنة Restyle بإعادة التوليد من صفحة Agent؛ Restyle يحافظ على المحتوى والبنية، بينما إعادة التوليد تبدأ المحتوى من جديد. وثيقة التحرير تؤكد التعديلات المحددة والمراجعة اليدوية.",
+        "لا توجد في المنشور دعوى بأن مخرجات Gamma صحيحة تلقائيًا أو أن عدد الشرائح مضمون؛ يطلب من القارئ التحقق من الحقائق والمصادر."
+      ],
+      "text": "📘 دليل Gamma: راجع الخطة قبل إنشاء العرض\n\nيتيح Agent إنشاء عرض أو مستند أو صفحة من وصف أو ملاحظات أو ملفات. في وضع Plan يطرح أسئلة قصيرة عن الهدف والجمهور، يعرض خطة ثم ينتظر موافقتك قبل البناء.\n\n١) اكتب الموضوع والجمهور وما ينبغي أن يفهمه القارئ؛ أرفق ملاحظات أو اطلب الحفاظ على نصك.\n٢) اختر Plan وأجب عن الأسئلة.\n٣) راجع تسلسل الأفكار والمحتوى والأسلوب، وعدّل الخطة قبل الموافقة.\n٤) بعد الإنشاء، راجع كل شريحة وصحح الحقائق والمصادر يدويًا.\n٥) إذا كان المحتوى سليمًا لكن المظهر لا يناسبك، اطلب Restyle؛ توثيق Gamma يقول إنه يحتفظ بالمحتوى والبنية. أما إعادة التوليد فتبدأ المحتوى من جديد. ولتغيير جزئي، اطلب تعديلًا محددًا.\n\nمثال: اطلب عرضًا عن دورة الماء، ثم راجع الشروح في مصدر تعليمي موثوق قبل المشاركة. الخطة تساعد على تنظيم المسودة، لكنها لا تثبت صحة الحقائق.\n\nالمصدر الرسمي: https://gamma.app/\nشرح الإنشاء مع Agent: https://help.gamma.app/en/articles/15002203-how-do-i-create-with-agent-in-gamma\n#عروض_تقديمية #تعلم #مراجعة_المحتوى"
+    },
+    {
+      "post_id": "telegram-tool-24-gamma-practice-2026-12-12",
+      "tool_id": 24,
+      "tool_name": "Gamma",
+      "post_type": "practice",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://gamma.app/",
+      "source_urls": [
+        "https://help.gamma.app/en/articles/15002203-how-do-i-create-with-agent-in-gamma",
+        "https://help.gamma.app/en/articles/8033284-how-do-i-edit-my-content-with-ai",
+        "https://help.gamma.app/en/articles/11016396-what-are-slides-in-gamma-and-how-do-they-work"
+      ],
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/next-educational-batch-2026-12-12.md",
+      "review_notes": [
+        "الممارسة تتبع Plan ثم بناءً ومراجعة؛ سُجلت خمس شرائح كهدف للتمرين لا كضمان من الأداة، مع خطوة لفحص العدد الناتج.",
+        "تعليمات مراجعة Original/Modified والتعديل المحدد/Restyle متوافقة مع وثيقة Gamma الحالية لتحرير AI.",
+        "كل فحص حقائق يدوي؛ لم تُرفع ملفات أو تُنشأ عروض فعلية، ولم تذكر المسودة أسعارًا أو أرصدة أو جودة مضمونة."
+      ],
+      "text": "🧪 تطبيق Gamma: حوّل ملاحظات درس إلى عرض تراجعه بنفسك\n\nاختر موضوعًا تعرفه، ولا ترفع ملفًا خاصًا. اطلب عرضًا من خمس شرائح، ثم افحص العدد الناتج بدل افتراض أنه مطابق للطلب.\n\n١) اكتب الهدف والجمهور، مثل: «طلاب مبتدئون؛ اشرح المفهوم في خمس شرائح وأضف مثالًا».\n٢) اختر Plan وأجب عن أسئلة Agent. راجع الخطة: تعريف، خطوات، مثال وخلاصة؟\n٣) بعد البناء، قارن الوقائع بملاحظاتك أو بمصدر موثوق، وصحح النص يدويًا.\n٤) اطلب تعديلًا محددًا لعنصر أو شريحة، وراجع مقارنة Original/Modified. إذا كان المحتوى صحيحًا وتريد تغيير الشكل فقط، جرّب Restyle.\n٥) اسأل نفسك: هل كل شريحة تخدم الهدف؟ وهل بقي ادعاء بلا مصدر؟ لا تعتبر جودة التصميم برهانًا على دقة المعلومات.\n\nالمصدر الرسمي: https://gamma.app/\nدليل Plan والتحرير: https://help.gamma.app/en/articles/15002203-how-do-i-create-with-agent-in-gamma\n#تطبيق_عملي #عروض_تقديمية #التدقيق"
+    },
+    {
+      "post_id": "telegram-tool-21-meshy-guide-2026-12-12",
+      "tool_id": 21,
+      "tool_name": "Meshy",
+      "post_type": "guide",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://www.meshy.ai/",
+      "source_urls": [
+        "https://help.meshy.ai/en/articles/9996860-how-to-use-meshy-image-to-3d",
+        "https://help.meshy.ai/en/articles/16103158-when-is-meshy-the-right-tool-for-your-3d-workflow",
+        "https://help.meshy.ai/en/articles/10137554-what-is-the-ownership-of-the-generated-models",
+        "https://help.meshy.ai/en/articles/16102098-can-i-use-meshy-assets-commercially",
+        "https://www.meshy.ai/terms-of-use",
+        "https://www.meshy.ai/privacy-policy"
+      ],
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/next-educational-batch-2026-12-12.md",
+      "review_notes": [
+        "تطابق Image to 3D، خيارات Standard/Smart Topology، فحص الشبكة وإضافة Texture مع دليل Meshy الرسمي؛ الأجزاء المحجوبة قد تُخمّن.",
+        "Multi-View موثق لإصداري Meshy 7.5 و7.1 فقط في صفحة المساعدة المفتوحة بتاريخ 2026-12-12؛ لم يُصغ كميزة عامة لكل إصدار.",
+        "صفحة الاستخدام توصي بفحوص الطباعة وتوضح أن الأداة ليست لتفاوتات تصنيع ملليمترية. لم نزعم أن النموذج جاهز للطباعة أو الإنتاج.",
+        "المنشور يطلب مراجعة الترخيص دون تعميم حق تجاري؛ الشروط تتباين بين CC BY 4.0 والخيار الخاص المدفوع، وحقوق الصورة المصدرية تبقى شرطًا على المستخدم.",
+        "أُضيف تنبيه خصوصية متحفظ: Terms of Use تسمح باستخدام مدخلات/مخرجات عملاء غير Enterprise للتدريب أو الاختبار أو التحسين ما لم يُتفق خلاف ذلك، وتذكر طلب الاستثناء من الدعم. لم نزعم أن خيار Private يمنع المعالجة."
+      ],
+      "text": "📘 دليل Meshy: من صورة إلى نموذج تفحصه بنفسك\n\nمسار Image to 3D يحوّل صورة مرجعية إلى شبكة ثلاثية الأبعاد. ما لا يظهر في الصورة قد يخمّنه النموذج، فلا تفترض تطابق الجزء الخلفي أو الداخلي.\n\n١) اختر صورة واضحة لموضوع واحد وخلفية بسيطة، ثم افتح Model وارفعها.\n٢) اختر Standard للتفاصيل وكثافة أعلى، أو Smart Topology لشبكة أخف تلائم غالبًا الألعاب والعرض الآني.\n٣) أنشئ النموذج ودوّره في العارض؛ افحص السطح الخلفي والفجوات والتفاصيل الرفيعة.\n٤) أضف Texture إذا احتجت، ثم اختر صيغة التصدير المناسبة لبرنامجك.\n٥) للطباعة، افحص الأبعاد وسماكة الجدران والدعامات في أداة مناسبة؛ Meshy ليس CAD لضبط تحمّلات ملليمترية.\n\nميزة Multi-View لصور زوايا متعددة متاحة في Meshy 7.5 و7.1؛ اختر زوايا متميزة ومقياسًا وإضاءة متسقين. لا تُدخل بيانات شخصية أو مواد سرية: شروط Meshy تقول إن محتوى غير Enterprise قد يُستخدم للتدريب أو تحسين الخدمة ما لم تطلب الاستثناء عبر الدعم. راجع حق الصورة والترخيص قبل المشاركة.\n\nالمصدر الرسمي: https://www.meshy.ai/\nدليل Image to 3D: https://help.meshy.ai/en/articles/9996860-how-to-use-meshy-image-to-3d\n#نمذجة_ثلاثية_الأبعاد #تصميم #مراجعة_النموذج"
+    },
+    {
+      "post_id": "telegram-tool-21-meshy-practice-2026-12-12",
+      "tool_id": 21,
+      "tool_name": "Meshy",
+      "post_type": "practice",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://www.meshy.ai/",
+      "source_urls": [
+        "https://help.meshy.ai/en/articles/9996860-how-to-use-meshy-image-to-3d",
+        "https://help.meshy.ai/en/articles/16103158-when-is-meshy-the-right-tool-for-your-3d-workflow",
+        "https://help.meshy.ai/en/articles/10137554-what-is-the-ownership-of-the-generated-models",
+        "https://help.meshy.ai/en/articles/16102098-can-i-use-meshy-assets-commercially",
+        "https://www.meshy.ai/terms-of-use",
+        "https://www.meshy.ai/privacy-policy"
+      ],
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/next-educational-batch-2026-12-12.md",
+      "review_notes": [
+        "التمرين يستخدم رسمًا أصليًا لموضوع واحد، ويركز على مقارنة الجزء المرئي بما استنتجه النموذج؛ هذا يتفق مع تحذير Meshy من الهندسة المخفية.",
+        "إيضاح Multi-View مقيد رسميًا بإصداري 7.5 و7.1؛ وهو اختياري وليس ضمانًا للنتيجة.",
+        "التصدير للطباعة مشروط بفحص الأبعاد وسماكة الجدران والدعامات. لا نذكر حقًا تجاريًا أو ترخيصًا محددًا دون معرفة الخطة وإعداد المشاركة.",
+        "حدود معالجة بيانات Meshy موثقة تفصيلًا في مذكرة البحث؛ التنبيه في التمرين يمنع إدخال البيانات الشخصية ولا يعد بسرية الرفع."
+      ],
+      "text": "🧪 تطبيق Meshy: ميّز ما يظهر مما استنتجه النموذج\n\nارسم عنصرًا بسيطًا واحدًا بنفسك، مثل صندوق، بخلفية نظيفة. لا تُدخل بيانات شخصية أو مرجعًا لا تملك حق استعماله.\n\n١) افتح Model وارفع الرسم الواضح.\n٢) اختر Standard للتفاصيل الأعلى، أو Smart Topology لشبكة أخف للألعاب والعرض الآني، ثم ولّد النموذج.\n٣) أدره دورة كاملة وسجّل: ما طابق الرسم؟ ما استنتجه من الخلف؟ وهل ظهرت فجوة أو تفصيل زائد؟\n٤) جرّب Texture اختياريًا. وإذا كان لديك Meshy 7.5 أو 7.1، جرّب Multi-View بزوايا مختلفة ومقياس متقارب، ثم قارن النتيجة.\n٥) قبل الطباعة افحص الأبعاد وسماكة الجدران والدعامات في برنامج مناسب. راجع الترخيص وحقوق الصورة قبل المشاركة؛ النموذج ليس CAD دقيقًا للتصنيع.\n\nالمخرج: ملاحظة قصيرة تفرّق بين ما ظهر في المرجع وما استنتجه النموذج.\n\nالمصدر الرسمي: https://www.meshy.ai/\nخطوات Image to 3D: https://help.meshy.ai/en/articles/9996860-how-to-use-meshy-image-to-3d\n#تطبيق_عملي #3D #التحقق"
+    },
+    {
+      "post_id": "telegram-tool-26-yoodli-guide-2026-12-12",
+      "tool_id": 26,
+      "tool_name": "Yoodli AI",
+      "post_type": "guide",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://yoodli.ai/",
+      "source_urls": [
+        "https://support.yoodli.ai/en/articles/9550465-practice-with-yoodli",
+        "https://support.yoodli.ai/en/articles/15346192-yoodli-language-localization-overview",
+        "https://support.yoodli.ai/en/articles/9613585-recording-library",
+        "https://yoodli.ai/privacy-policy"
+      ],
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/next-educational-batch-2026-12-12.md",
+      "review_notes": [
+        "تحققت أوضاع الخطاب والمقابلة والمحادثة، السيناريو الجاهز/المخصص، وView Analysis من مركز مساعدة Yoodli.",
+        "تصحيح لغوي مهم: العربية مدرجة كلغة للممارسة المنطوقة، لكن واجهة Yoodli العربية غير متاحة؛ ولا يترجم محتوى المشرفين تلقائيًا. النص يميز ذلك صراحة.",
+        "الميكروفون مطلوب، والكاميرا اختيارية لملاحظات لغة الجسد. View Analysis يحفظ الجلسة؛ حذف التسجيل تلقائيًا متاح فقط لبعض الخطط/المؤسسات، لذلك أضيف تنبيه الخصوصية دون تعميم.",
+        "اطلعت على سياسة الخصوصية الرسمية (تاريخ نفاذها الظاهر 2024-09-10)، لكنها لا تُستخدم لتقديم ضمان خصوصية حديث؛ النص يقتصر على تحذير التسجيل والاحتفاظ المدعوم بمركز المساعدة."
+      ],
+      "text": "📘 دليل Yoodli: تدرّب على الحديث قبل الموقف الحقيقي\n\nتتيح Yoodli ممارسة خطاب أو مقابلة أو محادثة تمثيل أدوار؛ اختر سيناريو جاهزًا أو خصّص موقفًا. العربية مدرجة لغةً للممارسة المنطوقة، لكن واجهة المنصة ليست متاحة بالعربية.\n\n١) اختر وضع التدريب المناسب، ثم افتح قائمة اللغة أسفل يسار معاينة الفيديو واختر لغة الجلسة.\n٢) اسمح بالميكروفون للتسجيل؛ الكاميرا اختيارية إذا أردت ملاحظات عن لغة الجسد.\n٣) ابدأ وتحدث، ثم أوقف الجلسة واختر View Analysis لعرض الملاحظات وحفظ التسجيل. وفي وضع الخطاب يمكنك بدلًا من ذلك الدخول في سؤال متابعة بالذكاء الاصطناعي.\n٤) اختر ملاحظة واحدة قابلة للتطبيق وجرّب جولة ثانية. تعامل مع التحليل كأداة تدريب، لا حكم نهائي على أدائك.\n\nتنبيه: خيار إعداد الحذف التلقائي للتسجيلات متاح لبعض الخطط أو المؤسسات فقط، وليس مضمونًا أو افتراضيًا للجميع. استخدم موضوعًا غير حساس وراجع إعدادات مكتبتك قبل تسجيل موقف حقيقي.\n\nالمصدر الرسمي: https://yoodli.ai/\nإرشادات الممارسة واللغة: https://support.yoodli.ai/en/articles/9550465-practice-with-yoodli\n#تدريب_التواصل #الممارسة #التعلم"
+    },
+    {
+      "post_id": "telegram-tool-26-yoodli-practice-2026-12-12",
+      "tool_id": 26,
+      "tool_name": "Yoodli AI",
+      "post_type": "practice",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://yoodli.ai/",
+      "source_urls": [
+        "https://support.yoodli.ai/en/articles/9550465-practice-with-yoodli",
+        "https://support.yoodli.ai/en/articles/15346192-yoodli-language-localization-overview",
+        "https://support.yoodli.ai/en/articles/9613585-recording-library",
+        "https://yoodli.ai/privacy-policy"
+      ],
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/next-educational-batch-2026-12-12.md",
+      "review_notes": [
+        "التمرين يتبع صفحة ممارسة الخطاب: اختيار اللغة، تسجيل دقيقة، ثم View Analysis لحفظ الجلسة وعرض الملاحظات، أو أسئلة المتابعة.",
+        "أُدرجت العربية كلغة ممارسة لا كلغة لواجهة المستخدم؛ لا يوجد ادعاء بأن النصوص التي يكتبها مسؤول المؤسسة تُترجم تلقائيًا.",
+        "سياسة الحذف التلقائي ليست متاحة لكل الخطط، وقد تضبط المؤسسة مدة الاحتفاظ؛ لذلك يستخدم التمرين موضوعًا غير حساس ويحذر من اعتبار التقييم مستقلًا.",
+        "اطلعت على سياسة الخصوصية الرسمية (تاريخ نفاذها الظاهر 2024-09-10)، لكنها لا تُستخدم لتقديم ضمان خصوصية حديث؛ النص يقتصر على تحذير التسجيل والاحتفاظ المدعوم بمركز المساعدة."
+      ],
+      "text": "🧪 تطبيق Yoodli: حسّن عرضًا قصيرًا مع مراجعة شخصية\n\nاختر موضوعًا خياليًا غير حساس. إذا أردت التدريب بالعربية، فهي مدرجة لغةً للممارسة؛ واجهة الموقع نفسها ليست معرّبة.\n\n١) افتح ممارسة الخطاب، واختر العربية من قائمة اللغة أسفل يسار معاينة الفيديو. فعّل الميكروفون؛ لا تمنح الكاميرا إلا إذا أردت ملاحظات لغة الجسد.\n٢) اشرح فكرة مشروع بسيط خلال دقيقة: المشكلة، الحل، والخطوة التالية.\n٣) اختر View Analysis لحفظ الجلسة في المكتبة وعرض الملاحظات، أو جرّب سؤال متابعة بالذكاء الاصطناعي.\n٤) اختر ملاحظة واحدة قابلة للتطبيق، ثم أعد العرض وقارن التسجيلين بنفسك.\n٥) قبل تسجيل موقف حقيقي، تذكّر أن خيار إعداد الحذف التلقائي متاح لبعض الخطط/المؤسسات فقط، وليس افتراضيًا للجميع؛ راجع إعدادات الاحتفاظ ولا تستخدم بيانات عملاء أو أسرارًا.\n\nلا تتعامل مع تحليل الأداة كتقييم مستقل أو نهائي للأداء.\n\nالمصدر الرسمي: https://yoodli.ai/\nدليل ممارسة الخطاب: https://support.yoodli.ai/en/articles/9550465-practice-with-yoodli\n#تطبيق_عملي #العرض_التقديمي #التواصل"
+    },
+    {
+      "post_id": "telegram-tool-64-transkriptor-guide-2026-12-12",
+      "tool_id": 64,
+      "tool_name": "Transkriptor",
+      "post_type": "guide",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://transkriptor.com/",
+      "source_urls": [
+        "https://transkriptor.com/video-to-text/",
+        "https://transkriptor.com/speech-to-text/",
+        "https://developer.transkriptor.com/docs/upload-through-a-url",
+        "https://developer.transkriptor.com/docs/exporting-a-transcription"
+      ],
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/next-educational-batch-2026-12-12.md",
+      "review_notes": [
+        "راجعت المسار في صفحة Video to Text: رفع ملف/إدخال رابط مدعوم، اختيار اللغة والإعدادات، المعالجة، ثم تنزيل النص. التمييز بين الملف والرابط المدعوم مقصود لتجنب تعميم أنواع الروابط.",
+        "تحققت تسميات المتحدثين وتعديلها وصيغ SRT وDOCX وتوقيت SRT من صفحات المنتج ووثائق التصدير الرسمية.",
+        "الموقع يعلن عن «حتى 99%» ودعاوى تسويقية أخرى؛ لم يُجر اختبار دقة مستقل، لذلك لم ترد النسبة أو التسعير أو ادعاء امتثال/خصوصية في الرسالة."
+      ],
+      "text": "📘 دليل Transkriptor: حوّل تسجيلًا إلى مسودة قابلة للتحرير\n\nيقبل مسار Video to Text رفع فيديو أو رابطًا يدعمه المنتج، ثم يتيح مراجعة النص وتصديره. تعامل مع التفريغ الآلي كمسودة، لا كنص مضمون الدقة.\n\n١) اختر مادة تملك حق استخدامها، وخذ موافقة المشاركين عند الحاجة.\n٢) ارفع الملف أو الصق الرابط المدعوم، واختر لغة الكلام والإعدادات المناسبة.\n٣) بعد المعالجة، راجع النص مقابل الصوت، خصوصًا الأسماء والأرقام والمصطلحات والكلام المتداخل.\n٤) قارن تسميات المتحدثين بالأصوات وأعد تسميتها عند الحاجة.\n٥) صدّر SRT للترجمة المصاحبة والتوقيت، أو DOCX للمراجعة النصية، ثم افتح الملف وتأكد من الترتيب والتنسيق.\n\nالتفريغ يسرّع إعداد المسودة، لكنه لا يغني عن الاستماع والتدقيق ولا يمنح إذنًا لإعادة نشر المادة.\n\nالمصدر الرسمي: https://transkriptor.com/\nدليل الفيديو إلى نص: https://transkriptor.com/video-to-text/\n#تفريغ_صوتي #ترجمة_مصاحبة #مراجعة"
+    },
+    {
+      "post_id": "telegram-tool-64-transkriptor-practice-2026-12-12",
+      "tool_id": 64,
+      "tool_name": "Transkriptor",
+      "post_type": "practice",
+      "status": "draft",
+      "approved_for_publication": false,
+      "official_url": "https://transkriptor.com/",
+      "source_urls": [
+        "https://transkriptor.com/video-to-text/",
+        "https://transkriptor.com/speech-to-text/",
+        "https://developer.transkriptor.com/docs/upload-through-a-url",
+        "https://developer.transkriptor.com/docs/exporting-a-transcription"
+      ],
+      "verified_at": "2026-12-12",
+      "research_ref": "publishing/research/next-educational-batch-2026-12-12.md",
+      "review_notes": [
+        "خطوات الرفع واختيار اللغة والمعالجة والتحرير والتصدير متوافقة مع الشرح الرسمي لمسار الفيديو/الصوت.",
+        "تسمية المتحدثين والتوقيت وخيارات SRT/DOCX متحققة رسميًا؛ أخطاء التفريغ لا تُقاس هنا ولم يُختبر ملف حقيقي.",
+        "شروط حق الاستخدام وموافقة المشاركين إرشاد مسؤول للمستخدم، وليست ميزة من Transkriptor. لا توجد دعوى دقة مئوية أو تسعير في النص."
+      ],
+      "text": "🧪 تطبيق Transkriptor: دقّق مقطعًا قصيرًا\n\nاختر تسجيلًا غير حساس تملك حق استخدامه؛ احصل على موافقة المشاركين عند الحاجة.\n\n١) ارفع الملف أو أدخل رابط فيديو مدعومًا في Video to Text، واختر اللغة.\n٢) بعد اكتمال التفريغ، شغّل المقطع وتابع النص؛ صحح جملتين على الأقل، خصوصًا اسمًا أو رقمًا إن وُجد.\n٣) إذا تعدد المتحدثون، طابق التسميات مع الأصوات وأعد تسمية أي متحدث ملتبس.\n٤) صدّر SRT أو DOCX، ثم افتح الملف وتأكد من ترتيب النص والتوقيت.\n٥) سجّل خطأً واحدًا ظهر لتحدد المقاطع التي تحتاج تدقيقًا إضافيًا قبل المشاركة.\n\nالناتج: مسودة مفرغة روجعت مقابل الصوت، لا نصًا يُعتمد دون تدقيق.\n\nالمصدر الرسمي: https://transkriptor.com/\nطريقة العمل: https://transkriptor.com/video-to-text/\n#تطبيق_عملي #التفريغ #التدقيق"
+    }
+  ]
+}

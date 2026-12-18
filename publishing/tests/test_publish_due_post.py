@@ -78,8 +78,8 @@ def approved_photo_post(post_id: str = "telegram-photo-post") -> dict[str, objec
 class PublishQueueValidationTests(unittest.TestCase):
     def test_cancelled_photo_batch_stays_excluded_from_active_coding_tool_queue(self) -> None:
         document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
-        active_posts = document["posts"]
         tool_ids = [199, 709, 1263, 1567, 2390, 1880, 1583, 1723, 1502, 2180]
+        active_posts = [post for post in document["posts"] if post.get("tool_id") in tool_ids]
         self.assertEqual([post["tool_id"] for post in active_posts], tool_ids)
         expected_ids = [
             "telegram-tool-199-retry-2026-12-16",
@@ -96,6 +96,8 @@ class PublishQueueValidationTests(unittest.TestCase):
         self.assertTrue(all(post["batch_date"] == "2026-12-16" for post in active_posts))
         self.assertEqual(active_posts[0]["delivery_state"], "confirmed_published")
         self.assertEqual(active_posts[0]["delivery_workflow_run_id"], 49834140919)
+        self.assertTrue(all(post["delivery_state"] == "confirmed_published" for post in active_posts[1:]))
+        self.assertTrue(all(post["delivery_workflow_run_id"] == 49862791624 for post in active_posts[1:]))
         self.assertTrue(document["delivery_retry"]["confirmed_no_delivery_by_user"])
         self.assertEqual(document["daily_post_limit"], 10)
         self.assertEqual(document["daily_published_history"]["2026-12-14"]["count"], 10)
@@ -129,7 +131,40 @@ class PublishQueueValidationTests(unittest.TestCase):
             expected_ids[1:],
         )
         self.assertEqual(document["educational_revision"]["prior_cancelled_workflow_run_id"], 49834140919)
-        self.assertIn("nine new IDs", document["queue_scope_note"])
+        self.assertIn("new ten-post guide/practice batch", document["queue_scope_note"])
+        self.assertEqual(validate_queue(document), [])
+
+    def test_new_educational_batch_is_release_authorized_but_not_marked_published(self) -> None:
+        document = json.loads(DEFAULT_QUEUE.read_text(encoding="utf-8"))
+        batch = document["staged_educational_batch"]
+        batch_ids = set(batch["post_ids"])
+        batch_posts = [post for post in document["posts"] if post["post_id"] in batch_ids]
+
+        self.assertEqual(batch["status"], "release_authorized_pending_merge")
+        self.assertTrue(batch["user_confirmed_zero_deliveries_on_batch_date"])
+        self.assertTrue(batch["user_confirmed_no_prior_publication_of_batch"])
+        self.assertEqual(len(batch_posts), 10)
+        self.assertEqual([post["post_id"] for post in batch_posts], batch["post_ids"])
+        self.assertEqual(
+            [post["tool_id"] for post in batch_posts],
+            [9, 9, 24, 24, 21, 21, 26, 26, 64, 64],
+        )
+        self.assertEqual(
+            [post["post_type"] for post in batch_posts],
+            ["guide", "practice"] * 5,
+        )
+        self.assertTrue(
+            all(
+                post["status"] == "approved"
+                and post["approved_for_publication"] is True
+                and post["batch_date"] == batch["batch_date"]
+                and post["approval"]["approved_at"] == batch["approved_at"]
+                and "delivery_state" not in post
+                for post in batch_posts
+            )
+        )
+        approved_at = datetime.fromisoformat(batch["approved_at"].replace("Z", "+00:00"))
+        self.assertEqual(approved_at.astimezone(timezone.utc).date().isoformat(), batch["batch_date"])
         self.assertEqual(validate_queue(document), [])
 
     def test_daily_post_limit_must_be_an_integer_ten(self) -> None:
@@ -226,6 +261,76 @@ class PublishQueueValidationTests(unittest.TestCase):
         errors = validate_queue(document)
         self.assertTrue(any("more than 30 days" in error for error in errors))
 
+    def test_auto_batch_accepts_five_guide_practice_tool_pairs(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        posts: list[dict[str, object]] = []
+        for tool_id in range(12, 17):
+            guide = approved_post(f"telegram-tool-{tool_id}-guide")
+            practice = approved_post(f"telegram-tool-{tool_id}-practice")
+            for post, post_type in ((guide, "guide"), (practice, "practice")):
+                post.pop("publish_at")
+                post.update(
+                    {
+                        "tool_id": tool_id,
+                        "tool_name": f"Tool {tool_id}",
+                        "publish_mode": "auto_within_3h",
+                        "batch_date": "2026-12-12",
+                        "post_type": post_type,
+                    }
+                )
+                posts.append(post)
+        document["posts"] = posts
+        self.assertEqual(validate_queue(document), [])
+
+    def test_auto_batch_requires_five_distinct_tool_pairs(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        posts: list[dict[str, object]] = []
+        for tool_id in range(12, 16):
+            for post_type in ("guide", "practice"):
+                post = approved_post(f"telegram-tool-{tool_id}-{post_type}")
+                post.pop("publish_at")
+                post.update(
+                    {
+                        "tool_id": tool_id,
+                        "tool_name": f"Tool {tool_id}",
+                        "publish_mode": "auto_within_3h",
+                        "batch_date": "2026-12-12",
+                        "post_type": post_type,
+                    }
+                )
+                posts.append(post)
+        document["posts"] = posts
+        errors = validate_queue(document)
+        self.assertTrue(any("exactly 5 tool pairs (10 posts)" in error for error in errors))
+
+    def test_auto_batch_rejects_an_incomplete_guide_practice_pair(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        guide = approved_post("telegram-tool-12-guide")
+        guide.pop("publish_at")
+        guide.update(
+            {
+                "publish_mode": "auto_within_3h",
+                "batch_date": "2026-12-12",
+                "post_type": "guide",
+            }
+        )
+        document["posts"] = [guide]
+        errors = validate_queue(document)
+        self.assertTrue(any("lone guide post" in error for error in errors))
+
+    def test_auto_batch_rejects_duplicate_pair_roles(self) -> None:
+        document = copy.deepcopy(BASE_QUEUE)
+        first = approved_post("telegram-tool-12-guide")
+        second = approved_post("telegram-tool-12-practice")
+        for post in (first, second):
+            post.pop("publish_at")
+            post.update({"publish_mode": "auto_within_3h", "batch_date": "2026-12-12"})
+        first["post_type"] = "guide"
+        second["post_type"] = "guide"
+        document["posts"] = [first, second]
+        errors = validate_queue(document)
+        self.assertTrue(any("exactly one 'guide' and one 'practice'" in error for error in errors))
+
     def test_only_one_post_may_use_a_utc_12_minute_slot(self) -> None:
         document = copy.deepcopy(BASE_QUEUE)
         first = approved_post("telegram-tool-12")
@@ -314,7 +419,12 @@ class DuePostSelectionTests(unittest.TestCase):
                     ["--queue", str(queue_path), "--live", "--post-id", "telegram-tool-12"]
                 )
             self.assertEqual(result, 0)
-            send.assert_called_once_with(self.queue["posts"][0]["text"], "TEST_TOKEN", "@test")
+            send.assert_called_once_with(
+                self.queue["posts"][0]["text"],
+                "TEST_TOKEN",
+                "@test",
+                preview_url=self.queue["posts"][0]["official_url"],
+            )
             self.assertIn("Published telegram-tool-12", output.getvalue())
 
     def test_live_manual_post_sends_approved_photo_caption_and_asset(self) -> None:
@@ -413,14 +523,26 @@ class TelegramApiTests(unittest.TestCase):
         def read(self) -> bytes:
             return self.body
 
-    def test_send_telegram_uses_api_response_but_is_mocked(self) -> None:
+    def test_send_telegram_enables_preview_for_the_official_url(self) -> None:
         response = self.FakeResponse(b'{"ok":true,"result":{"message_id":41}}')
+        preview_url = "https://agpt.co/"
         with mock.patch("urllib.request.urlopen", return_value=response) as open_url:
-            message_id = send_telegram("hello", "TEST_BOT_TOKEN", "@test-channel")
+            message_id = send_telegram(
+                f"hello {preview_url}",
+                "TEST_BOT_TOKEN",
+                "@test-channel",
+                preview_url=preview_url,
+            )
         self.assertEqual(message_id, 41)
         request = open_url.call_args.args[0]
         self.assertIn("TEST_BOT_TOKEN", request.full_url)
-        self.assertEqual(json.loads(request.data.decode("utf-8"))["chat_id"], "@test-channel")
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(payload["chat_id"], "@test-channel")
+        self.assertEqual(
+            payload["link_preview_options"],
+            {"is_disabled": False, "url": preview_url},
+        )
+        self.assertNotIn("disable_web_page_preview", payload)
 
     def test_send_telegram_photo_uses_multipart_and_api_response(self) -> None:
         post = approved_photo_post()

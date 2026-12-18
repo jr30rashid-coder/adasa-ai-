@@ -20,7 +20,9 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 PUBLISHING_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_BUNDLE = PUBLISHING_DIR / "drafts" / "telegram_tools_2026-12-12.json"
 PHOTO_TOOLS_BUNDLE = PUBLISHING_DIR / "drafts" / "telegram_photo_tools_2026-12-14.json"
-DEFAULT_BUNDLES = (DEFAULT_BUNDLE, PHOTO_TOOLS_BUNDLE)
+NEXT_EDUCATIONAL_BATCH_BUNDLE = PUBLISHING_DIR / "drafts" / "telegram_tools_next_batch_2026-12-12.json"
+DEFAULT_BUNDLES = (DEFAULT_BUNDLE, PHOTO_TOOLS_BUNDLE, NEXT_EDUCATIONAL_BATCH_BUNDLE)
+EXPECTED_EDUCATIONAL_BATCH_TOOL_COUNT = 5
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -105,8 +107,8 @@ def validate_document(document: object) -> list[str]:
         return errors + ["posts must be a non-empty array."]
 
     seen_post_ids: set[str] = set()
-    seen_tool_ids: set[int] = set()
     actual_tool_ids: set[int] = set()
+    posts_by_tool_id: dict[int, list[dict[str, object]]] = {}
 
     for index, post in enumerate(posts, start=1):
         prefix = f"posts[{index}]"
@@ -127,9 +129,7 @@ def validate_document(document: object) -> list[str]:
             errors.append(f"{prefix}.tool_id must be an integer.")
         else:
             actual_tool_ids.add(tool_id)
-            if tool_id in seen_tool_ids:
-                errors.append(f"{prefix}.tool_id is duplicated: {tool_id}.")
-            seen_tool_ids.add(tool_id)
+            posts_by_tool_id.setdefault(tool_id, []).append(post)
 
         if not isinstance(post.get("tool_name"), str) or not post["tool_name"].strip():
             errors.append(f"{prefix}.tool_name is required.")
@@ -256,6 +256,24 @@ def validate_document(document: object) -> list[str]:
         if not isinstance(review_notes, list) or not all(isinstance(note, str) for note in review_notes):
             errors.append(f"{prefix}.review_notes must be an array of strings.")
 
+    educational_pair_mode = any(
+        isinstance(post, dict) and "post_type" in post
+        for post in posts
+    )
+    if educational_pair_mode:
+        if len(actual_tool_ids) != EXPECTED_EDUCATIONAL_BATCH_TOOL_COUNT:
+            errors.append(
+                f"educational draft batch must contain exactly {EXPECTED_EDUCATIONAL_BATCH_TOOL_COUNT} distinct tools."
+            )
+        for tool_id, tool_posts in posts_by_tool_id.items():
+            post_types = [post.get("post_type") for post in tool_posts]
+            if len(tool_posts) != 2 or post_types.count("guide") != 1 or post_types.count("practice") != 1:
+                errors.append(f"tool_id {tool_id} must have exactly one guide and one practice draft.")
+    else:
+        for tool_id, tool_posts in posts_by_tool_id.items():
+            if len(tool_posts) > 1:
+                errors.append(f"post bundle has duplicate tool_id {tool_id}; add guide/practice post_type roles for pairs.")
+
     if actual_tool_ids != expected_tool_ids:
         missing = sorted(expected_tool_ids - actual_tool_ids)
         unexpected = sorted(actual_tool_ids - expected_tool_ids)
@@ -291,7 +309,7 @@ def main(argv: list[str] | None = None) -> int:
         "bundles",
         nargs="*",
         type=Path,
-        help="Draft JSON bundle(s). Defaults to the local programming and AI-tools photo bundles.",
+        help="Draft JSON bundle(s). Defaults to the programming, AI-tools photo, and next educational batch bundles.",
     )
     args = parser.parse_args(argv)
     bundles = args.bundles or list(DEFAULT_BUNDLES)

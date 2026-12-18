@@ -85,13 +85,22 @@ def _telegram_api_request(endpoint: str, body: bytes, content_type: str, timeout
     return message_id
 
 
-def send_telegram(text: str, bot_token: str, channel_id: str, timeout: int = 20) -> int | None:
+def send_telegram(
+    text: str,
+    bot_token: str,
+    channel_id: str,
+    timeout: int = 20,
+    preview_url: str | None = None,
+) -> int | None:
     if not bot_token or not channel_id:
         raise PublishError("TELEGRAM_BOT_TOKEN and TELEGRAM_CHANNEL_ID are required for a live send.")
 
     endpoint = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+    link_preview_options: dict[str, bool | str] = {"is_disabled": False}
+    if preview_url is not None:
+        link_preview_options["url"] = preview_url
     body = json.dumps(
-        {"chat_id": channel_id, "text": text, "disable_web_page_preview": True},
+        {"chat_id": channel_id, "text": text, "link_preview_options": link_preview_options},
         ensure_ascii=False,
     ).encode("utf-8")
     return _telegram_api_request(endpoint, body, "application/json; charset=utf-8", timeout)
@@ -228,7 +237,12 @@ def main(argv: list[str] | None = None) -> int:
                 expected_sha256=post["photo_sha256"],
             )
         else:
-            message_id = send_telegram(post["text"], bot_token, channel_id)
+            message_id = send_telegram(
+                post["text"],
+                bot_token,
+                channel_id,
+                preview_url=post["official_url"],
+            )
     except PublishError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

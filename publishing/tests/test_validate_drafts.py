@@ -12,6 +12,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from validate_drafts import (  # noqa: E402
     DEFAULT_BUNDLE,
     DEFAULT_BUNDLES,
+    NEXT_EDUCATIONAL_BATCH_BUNDLE,
     PHOTO_TOOLS_BUNDLE,
     telegram_lengths,
     validate_document,
@@ -64,6 +65,30 @@ class DraftValidationTests(unittest.TestCase):
         self.assertTrue(all(post["visual_type"] == "illustration" for post in document["posts"]))
         self.assertTrue(all(post.get("photo_path") and post.get("photo_caption") for post in document["posts"]))
         self.assertEqual(validate_document(document), [])
+
+    def test_next_educational_batch_has_five_unapproved_guide_practice_pairs(self) -> None:
+        document = json.loads(NEXT_EDUCATIONAL_BATCH_BUNDLE.read_text(encoding="utf-8"))
+        self.assertEqual(len(document["posts"]), 10)
+        self.assertEqual(len({post["tool_id"] for post in document["posts"]}), 5)
+        self.assertTrue(all(post["status"] == "draft" for post in document["posts"]))
+        self.assertTrue(all(post["approved_for_publication"] is False for post in document["posts"]))
+        for index in range(0, 10, 2):
+            guide, practice = document["posts"][index : index + 2]
+            self.assertEqual(guide["tool_id"], practice["tool_id"])
+            self.assertEqual([guide["post_type"], practice["post_type"]], ["guide", "practice"])
+        self.assertEqual(validate_document(document), [])
+
+    def test_educational_draft_pair_rejects_duplicate_roles(self) -> None:
+        document = json.loads(NEXT_EDUCATIONAL_BATCH_BUNDLE.read_text(encoding="utf-8"))
+        document["posts"][1]["post_type"] = "guide"
+        errors = validate_document(document)
+        self.assertTrue(any("exactly one guide and one practice draft" in error for error in errors))
+
+    def test_educational_draft_requires_five_distinct_tools(self) -> None:
+        document = json.loads(NEXT_EDUCATIONAL_BATCH_BUNDLE.read_text(encoding="utf-8"))
+        document["posts"] = [post for post in document["posts"] if post["tool_id"] != 64]
+        errors = validate_document(document)
+        self.assertTrue(any("exactly 5 distinct tools" in error for error in errors))
 
     def test_photo_draft_requires_image_caption_and_truthful_visual_label(self) -> None:
         document = json.loads(PHOTO_TOOLS_BUNDLE.read_text(encoding="utf-8"))
