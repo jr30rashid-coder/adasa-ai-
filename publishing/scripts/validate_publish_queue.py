@@ -21,6 +21,7 @@ URL_RE = re.compile(r"https?://[^\s<>]+")
 MAX_VERIFICATION_AGE_DAYS = 30
 MAX_DAILY_POSTS = 10
 SLOT_INTERVAL_MINUTES = 12
+EXPECTED_TOOL_PAIRS_PER_BATCH = 5
 AUTO_PUBLISH_MODE = "auto_within_3h"
 TRAILING_URL_PUNCTUATION = ".,!?;:)]}»،؛؟"
 
@@ -133,7 +134,8 @@ def validate_queue(document: object) -> list[str]:
         return errors + ["posts must be an array."]
 
     seen_post_ids: set[str] = set()
-    seen_tool_ids: set[int] = set()
+    tool_groups: dict[tuple[date, int], list[dict[str, object]]] = {}
+    educational_auto_tool_ids: dict[date, set[int]] = {}
     seen_slots: set[datetime] = set()
 
     for index, post in enumerate(posts, start=1):
@@ -153,10 +155,6 @@ def validate_queue(document: object) -> list[str]:
         tool_id = post.get("tool_id")
         if isinstance(tool_id, bool) or not isinstance(tool_id, int):
             errors.append(f"{prefix}.tool_id must be an integer.")
-        elif tool_id in seen_tool_ids:
-            errors.append(f"{prefix}.tool_id is duplicated: {tool_id}.")
-        else:
-            seen_tool_ids.add(tool_id)
 
         if not isinstance(post.get("tool_name"), str) or not post["tool_name"].strip():
             errors.append(f"{prefix}.tool_name is required.")
@@ -215,6 +213,10 @@ def validate_queue(document: object) -> list[str]:
                         )
         if planned_day is not None:
             daily_counts[planned_day] = daily_counts.get(planned_day, 0) + 1
+            if isinstance(tool_id, int) and not isinstance(tool_id, bool):
+                tool_groups.setdefault((planned_day, tool_id), []).append(post)
+                if publish_mode == AUTO_PUBLISH_MODE and "post_type" in post:
+                    educational_auto_tool_ids.setdefault(planned_day, set()).add(tool_id)
 
         approval = post.get("approval")
         if not isinstance(approval, dict):
@@ -340,6 +342,43 @@ def validate_queue(document: object) -> list[str]:
                     errors.append(f"{prefix}.{field_name} may contain only HTTPS links.")
                 elif official_urls and not _matches_any_official_site(text_url, official_urls):
                     errors.append(f"{prefix}.{field_name} contains a non-official link: {text_url}.")
+
+    for (day, tool_id), tool_posts in tool_groups.items():
+        if len(tool_posts) == 1:
+            if "post_type" in tool_posts[0]:
+                post_type = tool_posts[0].get("post_type")
+                if post_type != "guide" and post_type != "practice":
+                    errors.append(
+                        f"Tool {tool_id} on {day.isoformat()} has an invalid post_type; use 'guide' or 'practice'."
+                    )
+                else:
+                    errors.append(
+                        f"Tool {tool_id} on {day.isoformat()} has a lone {post_type} post; its guide/practice pair is incomplete."
+                    )
+            continue
+        if len(tool_posts) > 2:
+            errors.append(
+                f"Tool {tool_id} on {day.isoformat()} has {len(tool_posts)} posts; at most one guide/practice pair is allowed."
+            )
+            continue
+
+        post_types = [post.get("post_type") for post in tool_posts]
+        if post_types.count("guide") != 1 or post_types.count("practice") != 1:
+            errors.append(
+                f"Tool {tool_id} on {day.isoformat()} must have exactly one 'guide' and one 'practice' post."
+            )
+        if any(post.get("tool_name") != tool_posts[0].get("tool_name") for post in tool_posts[1:]):
+            errors.append(f"Tool {tool_id} on {day.isoformat()} must use one consistent tool_name across its pair.")
+        publish_modes = [get_publish_mode(post) for post in tool_posts]
+        if any(mode != publish_modes[0] for mode in publish_modes[1:]):
+            errors.append(f"Tool {tool_id} on {day.isoformat()} must use one publish_mode across its pair.")
+
+    for day, tool_ids in sorted(educational_auto_tool_ids.items()):
+        if len(tool_ids) != EXPECTED_TOOL_PAIRS_PER_BATCH:
+            errors.append(
+                f"Educational auto-publish batch on {day.isoformat()} must contain exactly "
+                f"{EXPECTED_TOOL_PAIRS_PER_BATCH} tool pairs ({EXPECTED_TOOL_PAIRS_PER_BATCH * 2} posts)."
+            )
 
     for day, count in sorted(daily_counts.items()):
         if count > MAX_DAILY_POSTS:

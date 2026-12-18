@@ -31,6 +31,8 @@ from validate_publish_queue import (
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 REVISION_RE = re.compile(r"^[0-9a-f]{40,64}$")
 AUTO_WINDOW = timedelta(hours=3)
+EXPECTED_TOOL_PAIRS_PER_BATCH = 5
+TOOL_PAIR_INTERVAL = timedelta(minutes=15)
 
 
 def _queue_repo_path(queue_path: Path) -> str:
@@ -174,6 +176,32 @@ def _validate_auto_post_freshness(posts: list[dict[str, Any]], uploaded_at: date
             raise PublishError(f"{post_id}: a valid approval timestamp at or before upload is required.")
 
 
+def _group_posts_by_tool(posts: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
+    groups: dict[int, list[dict[str, Any]]] = {}
+    for post in posts:
+        tool_id = post.get("tool_id")
+        if isinstance(tool_id, bool) or not isinstance(tool_id, int):
+            raise PublishError("Every auto-publish post must have an integer tool_id.")
+        group = groups.setdefault(tool_id, [])
+        group.append(post)
+        if len(group) > 2:
+            raise PublishError(f"Tool {tool_id} has more than one guide/practice pair in this batch.")
+
+    ordered_groups = list(groups.values())
+    for group in ordered_groups:
+        if len(group) != 2:
+            raise PublishError(
+                f"Tool {group[0]['tool_id']} must have exactly one guide and one practice post in a new batch."
+            )
+        post_types = [post.get("post_type") for post in group]
+        if post_types.count("guide") != 1 or post_types.count("practice") != 1:
+            raise PublishError(
+                f"Tool {group[0]['tool_id']} must have exactly one guide and one practice post."
+            )
+        group.sort(key=lambda post: 0 if post.get("post_type") == "guide" else 1)
+    return ordered_groups
+
+
 def plan_send_times(
     posts: list[dict[str, Any]], uploaded_at: datetime, now: datetime
 ) -> list[tuple[dict[str, Any], datetime]]:
@@ -192,11 +220,25 @@ def plan_send_times(
     if now >= deadline:
         raise PublishError("The three-hour auto-publish window has expired; no late catch-up will be sent.")
 
+    tool_groups = _group_posts_by_tool(posts)
+    if len(tool_groups) != EXPECTED_TOOL_PAIRS_PER_BATCH:
+        raise PublishError(
+            f"A new educational batch must contain exactly {EXPECTED_TOOL_PAIRS_PER_BATCH} tool pairs "
+            f"({EXPECTED_TOOL_PAIRS_PER_BATCH * 2} posts); no messages will be sent."
+        )
     start_at = max(uploaded_at, now)
-    spacing = min(timedelta(minutes=12), (deadline - start_at) / len(posts))
-    if spacing < timedelta(seconds=30):
-        raise PublishError("The batch is too large to space safely inside the remaining three-hour window.")
-    return [(post, start_at + spacing * index) for index, post in enumerate(posts)]
+    last_group_at = start_at + TOOL_PAIR_INTERVAL * (len(tool_groups) - 1)
+    if last_group_at >= deadline:
+        raise PublishError(
+            "The full batch cannot fit at 15-minute tool-pair intervals inside the remaining three-hour window; "
+            "no posts will be sent."
+        )
+
+    plan: list[tuple[dict[str, Any], datetime]] = []
+    for group_index, group in enumerate(tool_groups):
+        group_at = start_at + TOOL_PAIR_INTERVAL * group_index
+        plan.extend((post, group_at) for post in group)
+    return plan
 
 
 def dispatch_batch(
@@ -207,7 +249,7 @@ def dispatch_batch(
     *,
     now_fn: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
     sleep_fn: Callable[[float], None] = time.sleep,
-    send_fn: Callable[[str, str, str], int | None] = send_telegram,
+    send_fn: Callable[..., int | None] = send_telegram,
     send_photo_fn: Callable[[str, str, str, str, str | None], int | None] = send_telegram_photo,
 ) -> list[int | None]:
     plan = plan_send_times(posts, uploaded_at, now_fn())
@@ -229,7 +271,12 @@ def dispatch_batch(
                 post["photo_sha256"],
             )
         else:
-            message_id = send_fn(post["text"], bot_token, channel_id)
+            message_id = send_fn(
+                post["text"],
+                bot_token,
+                channel_id,
+                preview_url=post["official_url"],
+            )
         sent_ids.append(message_id)
         suffix = "" if message_id is None else f" (Telegram message id {message_id})"
         print(f"Published {post['post_id']} to the configured Telegram channel{suffix}.")

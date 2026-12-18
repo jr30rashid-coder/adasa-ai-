@@ -62,6 +62,14 @@ def approved_post(post_id: str, tool_id: int = 1) -> dict[str, object]:
     }
 
 
+def guide_practice_pair(tool_id: int, batch_prefix: str = "tool") -> list[dict[str, object]]:
+    guide = approved_post(f"{batch_prefix}-{tool_id}-guide", tool_id)
+    practice = approved_post(f"{batch_prefix}-{tool_id}-practice", tool_id)
+    guide["post_type"] = "guide"
+    practice["post_type"] = "practice"
+    return [guide, practice]
+
+
 class UploadBatchSelectionTests(unittest.TestCase):
     def test_commit_timestamp_is_parsed_as_the_upload_time_fallback(self) -> None:
         with mock.patch("publish_uploaded_batch._run_git", return_value="2026-12-16T15:30:00+00:00"):
@@ -191,33 +199,92 @@ class UploadBatchTimingTests(unittest.TestCase):
     def setUp(self) -> None:
         self.uploaded_at = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
 
-    def test_batch_is_spread_evenly_before_three_hour_deadline(self) -> None:
-        posts = [approved_post(f"auto-{index}", index) for index in range(5)]
+    def test_batch_uses_15_minute_intervals_between_tool_pairs(self) -> None:
+        posts = [post for tool_id in range(1, 6) for post in guide_practice_pair(tool_id, "timed")]
         now = self.uploaded_at
         plan = plan_send_times(posts, self.uploaded_at, now)
-        self.assertEqual(len(plan), 5)
+        self.assertEqual(len(plan), 10)
         self.assertEqual(plan[0][1], self.uploaded_at)
-        self.assertEqual(plan[-1][1], self.uploaded_at + timedelta(minutes=48))
+        self.assertEqual(plan[-1][1], self.uploaded_at + timedelta(minutes=60))
         self.assertLess(plan[-1][1], self.uploaded_at + timedelta(hours=3))
 
+    def test_guide_and_practice_posts_are_sent_together_before_next_tool(self) -> None:
+        posts = []
+        for tool_id in range(1, 6):
+            guide, practice = guide_practice_pair(tool_id)
+            posts.extend([practice, guide])
+
+        plan = plan_send_times(posts, self.uploaded_at, self.uploaded_at)
+        self.assertEqual(len(plan), 10)
+        for pair_index in range(5):
+            guide_post, guide_time = plan[pair_index * 2]
+            practice_post, practice_time = plan[pair_index * 2 + 1]
+            pair_time = self.uploaded_at + timedelta(minutes=15 * pair_index)
+            self.assertEqual(guide_post["post_type"], "guide")
+            self.assertEqual(practice_post["post_type"], "practice")
+            self.assertEqual(guide_post["tool_id"], practice_post["tool_id"])
+            self.assertEqual(guide_time, pair_time)
+            self.assertEqual(practice_time, pair_time)
+
     def test_late_workflow_replans_only_inside_remaining_window(self) -> None:
-        posts = [approved_post("auto-1"), approved_post("auto-2", 2)]
-        now = self.uploaded_at + timedelta(hours=2)
+        posts = [post for tool_id in range(1, 6) for post in guide_practice_pair(tool_id, "late")]
+        now = self.uploaded_at + timedelta(hours=1)
         plan = plan_send_times(posts, self.uploaded_at, now)
-        self.assertEqual(plan[0][1], now)
-        self.assertEqual(plan[1][1], self.uploaded_at + timedelta(hours=2, minutes=12))
+        expected_times = [now + timedelta(minutes=15 * pair_index) for pair_index in range(5) for _ in range(2)]
+        self.assertEqual([when for _post, when in plan], expected_times)
 
     def test_expired_batch_is_not_caught_up(self) -> None:
-        posts = [approved_post("auto-1")]
+        posts = guide_practice_pair(1, "expired")
         now = self.uploaded_at + timedelta(hours=3)
         with self.assertRaisesRegex(PublishError, "window has expired"):
             plan_send_times(posts, self.uploaded_at, now)
 
-    def test_live_dispatch_sleeps_between_posts_and_sends_in_order(self) -> None:
-        posts = [approved_post("auto-1"), approved_post("auto-2", 2)]
+    def test_batch_that_cannot_fit_is_rejected_before_any_message(self) -> None:
+        posts = [post for tool_id in range(1, 6) for post in guide_practice_pair(tool_id, "late-fit")]
+        now = self.uploaded_at + timedelta(hours=2, minutes=15)
+        send_fn = mock.Mock()
+        with self.assertRaisesRegex(PublishError, "cannot fit at 15-minute tool-pair intervals"):
+            dispatch_batch(
+                posts,
+                self.uploaded_at,
+                "TEST_TOKEN",
+                "@test",
+                now_fn=lambda: now,
+                send_fn=send_fn,
+            )
+        send_fn.assert_not_called()
+
+    def test_incomplete_tool_pair_is_rejected_before_any_message(self) -> None:
+        send_fn = mock.Mock()
+        with self.assertRaisesRegex(PublishError, "exactly one guide and one practice post"):
+            dispatch_batch(
+                [approved_post("single-auto-post")],
+                self.uploaded_at,
+                "TEST_TOKEN",
+                "@test",
+                now_fn=lambda: self.uploaded_at,
+                send_fn=send_fn,
+            )
+        send_fn.assert_not_called()
+
+    def test_new_daily_batch_requires_exactly_five_tool_pairs(self) -> None:
+        send_fn = mock.Mock()
+        with self.assertRaisesRegex(PublishError, "exactly 5 tool pairs \(10 posts\)"):
+            dispatch_batch(
+                guide_practice_pair(1, "one-pair"),
+                self.uploaded_at,
+                "TEST_TOKEN",
+                "@test",
+                now_fn=lambda: self.uploaded_at,
+                send_fn=send_fn,
+            )
+        send_fn.assert_not_called()
+
+    def test_live_dispatch_sleeps_between_tool_pairs_and_sends_in_order(self) -> None:
+        posts = [post for tool_id in range(1, 6) for post in guide_practice_pair(tool_id, "live")]
         clock = {"now": self.uploaded_at}
         sleeps: list[float] = []
-        sent: list[tuple[str, datetime]] = []
+        sent: list[tuple[str, datetime, str]] = []
 
         def now_fn() -> datetime:
             return clock["now"]
@@ -226,8 +293,8 @@ class UploadBatchTimingTests(unittest.TestCase):
             sleeps.append(seconds)
             clock["now"] += timedelta(seconds=seconds)
 
-        def send_fn(text: str, token: str, channel: str) -> int:
-            sent.append((text, clock["now"]))
+        def send_fn(text: str, token: str, channel: str, *, preview_url: str) -> int:
+            sent.append((text, clock["now"], preview_url))
             self.assertEqual(token, "TEST_TOKEN")
             self.assertEqual(channel, "@test")
             return len(sent)
@@ -242,15 +309,19 @@ class UploadBatchTimingTests(unittest.TestCase):
                 sleep_fn=sleep_fn,
                 send_fn=send_fn,
             )
-        self.assertEqual(result, [1, 2])
-        self.assertEqual(len(sent), 2)
-        self.assertEqual(sent[0][0], posts[0]["text"])
-        self.assertEqual(sent[1][0], posts[1]["text"])
-        self.assertEqual(sent[1][1], self.uploaded_at + timedelta(minutes=12))
-        self.assertEqual(sleeps, [720.0])
+        self.assertEqual(result, list(range(1, 11)))
+        self.assertEqual(len(sent), 10)
+        expected_times = [
+            self.uploaded_at + timedelta(minutes=15 * pair_index)
+            for pair_index in range(5)
+            for _ in range(2)
+        ]
+        self.assertEqual([when for _text, when, _url in sent], expected_times)
+        self.assertEqual([url for _text, _when, url in sent], [post["official_url"] for post in posts])
+        self.assertEqual(sleeps, [900.0] * 4)
 
     def test_batch_dispatch_sends_photo_posts_with_photo_callback(self) -> None:
-        post = approved_post("auto-photo")
+        post, practice = guide_practice_pair(1, "auto-photo")
         del post["text"]
         post.update(
             {
@@ -259,25 +330,32 @@ class UploadBatchTimingTests(unittest.TestCase):
                 "photo_sha256": "a" * 64,
             }
         )
+        posts = [post, practice]
+        posts.extend(post for tool_id in range(2, 6) for post in guide_practice_pair(tool_id, "auto-photo"))
         calls: list[tuple[object, ...]] = []
+        text_calls: list[tuple[str, str]] = []
         clock = {"now": self.uploaded_at}
 
         def photo_send(path: str, caption: str, token: str, channel: str, digest: str | None) -> int:
             calls.append((path, caption, token, channel, digest))
             return 77
 
+        def text_send(text: str, token: str, channel: str, *, preview_url: str) -> int:
+            text_calls.append((text, preview_url))
+            return 77 + len(text_calls)
+
         with redirect_stdout(io.StringIO()):
             result = dispatch_batch(
-                [post],
+                posts,
                 self.uploaded_at,
                 "TEST_TOKEN",
                 "@test",
                 now_fn=lambda: clock["now"],
                 sleep_fn=lambda _seconds: None,
-                send_fn=lambda *_args: self.fail("photo post must not use sendMessage"),
+                send_fn=text_send,
                 send_photo_fn=photo_send,
             )
-        self.assertEqual(result, [77])
+        self.assertEqual(result, [77, *range(78, 87)])
         self.assertEqual(
             calls,
             [
@@ -290,6 +368,8 @@ class UploadBatchTimingTests(unittest.TestCase):
                 )
             ],
         )
+        self.assertEqual(len(text_calls), 9)
+        self.assertEqual(text_calls[0], (practice["text"], practice["official_url"]))
 
     def test_cancelled_empty_queue_live_push_makes_no_telegram_request(self) -> None:
         current = copy.deepcopy(BASE_QUEUE)
@@ -321,7 +401,7 @@ class UploadBatchTimingTests(unittest.TestCase):
 
     def test_dry_run_never_sends_to_telegram(self) -> None:
         current = copy.deepcopy(BASE_QUEUE)
-        current["posts"] = [approved_post("auto-1")]
+        current["posts"] = [post for tool_id in range(1, 6) for post in guide_practice_pair(tool_id, "dry-run")]
         previous = copy.deepcopy(BASE_QUEUE)
         output = io.StringIO()
         args = [
@@ -344,7 +424,7 @@ class UploadBatchTimingTests(unittest.TestCase):
         send.assert_not_called()
         self.assertIn("DRY RUN", output.getvalue())
         self.assertIn("no Telegram request was made", output.getvalue())
-        self.assertIn("auto-1", output.getvalue())
+        self.assertIn("dry-run-1-guide", output.getvalue())
 
     def test_live_mode_rejects_a_test_time_override(self) -> None:
         error = io.StringIO()
